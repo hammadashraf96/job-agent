@@ -3,10 +3,14 @@
 > **Applies to 10 engineering jobs per day — automatically.**
 > Scrapes LinkedIn, skips Easy Apply, fills full ATS forms, tailors your resume with Claude AI, and generates a custom cover letter for every application.
 
+[![Live Demo](https://img.shields.io/badge/Live-Demo-6c63ff?style=for-the-badge&logo=github)](https://hammadashraf96.github.io/job-agent)
+&nbsp;
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![Playwright](https://img.shields.io/badge/Browser-Playwright-green.svg)](https://playwright.dev/)
 [![Claude AI](https://img.shields.io/badge/AI-Claude%20API-orange.svg)](https://anthropic.com)
+
+🌐 **[View landing page →](https://hammadashraf96.github.io/job-agent)**
 
 ---
 
