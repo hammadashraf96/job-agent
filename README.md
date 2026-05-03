@@ -1,98 +1,182 @@
-# Job Agent v2 — Hammad Ashraf
+# 🤖 Job Agent
 
-Automated LinkedIn job application agent. Runs daily, finds non-Easy-Apply jobs in
-semiconductor/ATE engineering roles, screens them with Claude, optimizes your resume
-per-JD, generates a cover letter, and submits the full application form.
+> **Applies to 10 engineering jobs per day — automatically.**
+> Scrapes LinkedIn, skips Easy Apply, fills full ATS forms, tailors your resume with Claude AI, and generates a custom cover letter for every application.
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
+[![Playwright](https://img.shields.io/badge/Browser-Playwright-green.svg)](https://playwright.dev/)
+[![Claude AI](https://img.shields.io/badge/AI-Claude%20API-orange.svg)](https://anthropic.com)
+
+---
+
+## What it does
+
+Every day at 9 AM, Job Agent:
+
+1. **Scrapes LinkedIn** across 8 search queries × 5 target locations — only collects jobs with a full external application (no Easy Apply)
+2. **Screens each JD with Claude** — scores 1-10 against your resume, auto-skips citizenship/clearance requirements
+3. **Tailors your resume** — Claude rewrites bullet points to mirror the JD's language and saves a dated DOCX version
+4. **Writes a cover letter** — 3-paragraph, role-specific, never generic
+5. **Fills the application form** — supports Workday, Greenhouse, Lever, iCIMS, SmartRecruiters, and a generic fallback
+6. **Signs in with Google** — uses "Continue with Google" OAuth wherever available, falls back to email/password
+7. **Tracks everything** in a local SQLite database with a live dashboard
+
+---
+
+## Supported ATS Platforms
+
+| ATS | Example Companies |
+|---|---|
+| **Workday** | Intel, AMD, NVIDIA, Marvell, NXP, Renesas, Infineon |
+| **Greenhouse** | Many mid-size tech companies |
+| **Lever** | Many startups |
+| **iCIMS** | Celestica, Jabil, Sanmina, Delta Electronics |
+| **SmartRecruiters** | Various |
+| **Generic** | Any company career page |
 
 ---
 
 ## Quick Start
 
+### 1. Clone and setup
 ```bash
-# 1. Install dependencies
+git clone https://github.com/YOUR_USERNAME/job-agent.git
+cd job-agent
 python setup.py
+```
 
-# 2. Edit your LinkedIn credentials
-#    Open: data/credentials.csv
-#    Fill in: linkedin,your_email,your_password
+### 2. Add your credentials
+Edit `data/credentials.csv`:
+```csv
+service,email,password
+linkedin,you@gmail.com,your_password
+google,you@gmail.com,your_google_password
+```
 
-# 3. Set your Anthropic API key (PowerShell)
+### 3. Set your API key
+```powershell
+# Windows PowerShell
 $env:ANTHROPIC_API_KEY = "sk-ant-..."
 
-# 4. Run
-python main.py              # GUI mode (recommended)
-python main.py --once       # Run once immediately, then exit
-python main.py --cli        # Daemon mode (runs at 9 AM daily)
+# Or add it permanently in run_agent.bat (line 8)
+```
+
+### 4. Run
+```bash
+python main.py          # GUI dashboard (recommended)
+python main.py --once   # single run, then exit
+python main.py --cli    # headless daemon (runs at 9 AM daily)
+```
+
+**Windows users:** just double-click `run_setup.bat` then `run_agent.bat`.
+
+---
+
+## Configuration
+
+Everything lives in `config.py`:
+
+```python
+SEARCH_QUERIES = [
+    "Test Engineer semiconductor",
+    "ATE Engineer",
+    "Hardware Test Engineer",
+    # ... add or remove queries
+]
+
+SEARCH_LOCATIONS = [
+    "Austin, Texas",
+    "San Jose, California",
+    # ... your target cities
+]
+
+DAILY_APPLICATION_LIMIT = 10    # max applications per day
+MIN_RELEVANCE_SCORE = 6         # Claude score threshold (1-10)
+SCHEDULE_HOUR = 9               # run at 9 AM daily
+SKIP_EASY_APPLY = True          # always skip Easy Apply
+```
+
+Edit `profile.py` to update your personal info (name, phone, salary, EEO, etc.).
+
+---
+
+## Project Structure
+
+```
+job_agent/
+├── main.py                  # Entry point (GUI / CLI / --once)
+├── agent.py                 # Main orchestrator
+├── config.py                # Search settings, schedule, paths
+├── profile.py               # Your personal info for form-filling
+├── scheduler.py             # Built-in daily scheduler
+│
+├── core/
+│   ├── job_tracker.py       # SQLite DB (status state machine)
+│   ├── screener.py          # Claude-powered JD scorer
+│   ├── resume_parser.py     # PDF/DOCX text extractor
+│   └── google_auth.py       # Google OAuth handler
+│
+├── scrapers/
+│   └── linkedin.py          # LinkedIn search + job card scraper
+│
+├── ats_handlers/
+│   ├── workday.py           # Workday multi-step form filler
+│   ├── greenhouse.py        # Greenhouse handler
+│   ├── lever.py             # Lever handler
+│   ├── icims.py             # iCIMS handler
+│   ├── smartrecruiters.py   # SmartRecruiters handler
+│   ├── generic.py           # Fallback for unknown ATS
+│   └── router.py            # ATS auto-detection
+│
+├── cv_optimizer/
+│   └── optimizer.py         # Claude resume rewriter + cover letter
+│
+├── ui/
+│   └── app.py               # Tkinter dashboard
+│
+├── data/
+│   ├── credentials.csv      # Your logins (gitignored)
+│   ├── jobs.db              # SQLite tracker (gitignored)
+│   └── cv_versions/         # Tailored resume DOCXs (gitignored)
+│
+└── logs/
+    └── agent.log            # Full run log (gitignored)
 ```
 
 ---
 
-## What it does each day
+## Application Status Flow
 
-1. **Scrape** — Searches LinkedIn for 8 query × 5 location combinations.
-   Only collects jobs with an external "Apply" button (skips Easy Apply).
-2. **Screen** — Claude scores each JD 1–10 against your resume. Jobs below 6
-   are skipped. Jobs requiring citizenship/clearance are auto-skipped.
-3. **Optimize** — For approved jobs, Claude rewrites your bullet points to mirror
-   JD language (saved as a dated DOCX in `data/cv_versions/`).
-4. **Cover Letter** — Claude generates a tailored 3-paragraph cover letter.
-5. **Apply** — Opens the company career page, detects the ATS, and fills the form.
-   Supports: **Workday**, **Greenhouse**, **Lever**, **iCIMS**, **SmartRecruiters**,
-   and a generic fallback.
-6. **Track** — All results saved to `data/jobs.db` (SQLite).
-
----
-
-## Files to edit
-
-| File | What to change |
-|---|---|
-| `data/credentials.csv` | Your LinkedIn email/password |
-| `config.py` | Search queries, locations, daily limit, schedule time |
-| `profile.py` | Phone number, salary target, school, EEO |
-| `config.py` → `RESUME_PDF` | Path to your resume PDF |
-| `config.py` → `RESUME_DOCX` | Path to your resume DOCX (for CV optimizer) |
-
----
-
-## ATS Support
-
-| ATS | Companies that use it |
-|---|---|
-| Workday | Intel, AMD, NVIDIA, Marvell, Broadcom, Renesas, NXP |
-| Greenhouse | Many startups and mid-size tech companies |
-| Lever | Many startups and mid-size tech companies |
-| iCIMS | Celestica, Jabil, Sanmina, Delta Electronics |
-| SmartRecruiters | Various |
-| Generic | Any other company career page |
-
----
-
-## Troubleshooting
-
-**LinkedIn asks for CAPTCHA / 2FA:** The browser window will stay open —
-solve it manually and the agent resumes automatically.
-
-**"ANTHROPIC_API_KEY not set":** Set the environment variable before running.
-Without it, screening and CV-optimization are disabled (applications still go out
-with your original resume and no cover letter).
-
-**Application fails on a specific site:** Check `logs/agent.log` for details.
-The ATS handler may need selector updates — LinkedIn and ATS vendors change their DOM.
-
-**"Daily limit reached":** Normal — the agent stops after 10 applications per day.
-
----
-
-## Database
-
-The SQLite database at `data/jobs.db` has a `jobs` table.
-You can open it with any SQLite viewer (e.g., DB Browser for SQLite).
-
-Status flow:
 ```
-NEW → SCREENED → APPROVED → CV_OPTIMIZED → APPLYING → APPLIED
-                                                    ↘ FAILED
-                                                    ↘ SKIPPED
-                                                    ↘ CAPTCHA_BLOCKED
+NEW → SCREENED → APPROVED → CV_OPTIMIZED → APPLYING → APPLIED ✓
+                                                     ↘ FAILED ✗
+                                                     ↘ SKIPPED
+                                                     ↘ CAPTCHA_BLOCKED ⚠
 ```
+
+---
+
+## CAPTCHA Handling
+
+When a CAPTCHA is detected, the agent:
+1. Pauses and leaves the browser window open
+2. Waits 90 seconds for you to solve it manually
+3. Retries the application once after you solve it
+4. Marks as `CAPTCHA_BLOCKED` and moves on if not resolved
+
+---
+
+## Requirements
+
+- Python 3.10+
+- Anthropic API key ([get one here](https://console.anthropic.com/))
+- LinkedIn account
+- Google account (optional, for OAuth sign-in)
+- Your resume as PDF and DOCX
+
+---
+
+## License
+
+[MIT](LICENSE) — free to use, modify, and distribute.
