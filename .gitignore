@@ -1,0 +1,31 @@
+# Credentials — NEVER commit these
+data/credentials.csv
+data/browser_state.json
+
+# Generated data
+data/jobs.db
+data/cv_versions/
+logs/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
