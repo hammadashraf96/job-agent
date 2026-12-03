@@ -1,4 +1,4 @@
-# 🤖 Job Agent
+<p align="center"><img src="docs/banner.svg" alt="Job Agent: finds, screens and applies to engineering jobs with Claude" width="100%"></p>
 
 > **Applies to 10 engineering jobs per day — automatically.**
 > Scrapes LinkedIn, skips Easy Apply, fills full ATS forms, tailors your resume with Claude AI, and generates a custom cover letter for every application.
@@ -25,6 +25,19 @@ Every day at 9 AM, Job Agent:
 5. **Fills the application form** — supports Workday, Greenhouse, Lever, iCIMS, SmartRecruiters, and a generic fallback
 6. **Signs in with Google** — uses "Continue with Google" OAuth wherever available, falls back to email/password
 7. **Tracks everything** in a local SQLite database with a live dashboard
+
+
+### Pipeline
+
+```mermaid
+flowchart LR
+    A["🔎 Scrape LinkedIn<br/>8 queries × 5 locations"] --> B{"🧠 Claude screens JD<br/>score 1–10"}
+    B -- "low score / clearance" --> X["⏭️ Skip"]
+    B -- "good match" --> C["📝 Tailor resume<br/>(dated DOCX)"]
+    C --> D["✉️ Write cover letter"]
+    D --> E["🤖 Fill ATS form<br/>Workday · Greenhouse · Lever · iCIMS"]
+    E --> F[("🗄️ SQLite tracker<br/>+ live dashboard")]
+```
 
 ---
 
