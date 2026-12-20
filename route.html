@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#0c0f15" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0f15'/%3E%3Cpath d='M5 16h22' stroke='%23f3b524' stroke-width='3'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%230c0f15' stroke='%23f3b524' stroke-width='3'/%3E%3C/svg%3E" />
   <link rel="preload" href="fonts/chivo-mono.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=2" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -40,8 +40,9 @@
         <li class="stop"><button type="button" class="stop-btn" aria-pressed="false"><span class="n">7</span><span class="t">Track everything</span></button><div class="stop-body"><p>Results go into a local SQLite database. A live dashboard shows status, score, company, platform and application date.</p></div></li>
       </ol>
       <div class="plate">
-        <div class="plate-text" aria-live="polite"><p class="plate-n" id="stop-n">1</p><h3 id="stop-t">Scrape LinkedIn</h2><p id="stop-b">Searches 8 queries in 5 locations. Collects only jobs with a full external application. Easy Apply jobs are ignored entirely.</p></div>
+        <div class="plate-text" aria-live="polite"><p class="plate-n" id="stop-n">1</p><h2 class="sub" id="stop-t">Scrape LinkedIn</h2><p id="stop-b">Searches 8 queries in 5 locations. Collects only jobs with a full external application. Easy Apply jobs are ignored entirely.</p></div>
         <div class="figure-line" id="belt"></div>
+        <button type="button" class="btn tour" id="tour" hidden>Pause</button>
       </div>
     </div>
     <p class="next"><a class="btn" href="rules.html">Next: Rules</a></p>
@@ -61,6 +62,6 @@
   </div>
 </footer>
 <script src="pick.js?v=1"></script>
-<script src="site.js?v=3" defer></script>
+<script src="site.js?v=4" defer></script>
 </body>
 </html>
