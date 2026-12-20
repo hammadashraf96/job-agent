@@ -34,7 +34,8 @@
 cd job-agent</code></pre></div></div>
       <div data-name="2. Install"><div class="cmd"><p>Install dependencies and browser</p><pre tabindex="0"><code>python setup.py</code></pre></div></div>
       <div data-name="3. Add your key"><div class="cmd"><p>Set your Anthropic key</p><pre tabindex="0"><code>$env:ANTHROPIC_API_KEY = "sk-ant-..."</code></pre></div></div>
-      <div data-name="4. Add sign-ins"><div class="cmd"><p>Add your Gmail and LinkedIn to this file</p><pre tabindex="0"><code>data/credentials.csv</code></pre></div></div>
+      <div data-name="4. Add sign-ins"><div class="cmd"><p>Add your Gmail and LinkedIn to the first file, and your details for application forms to the second. Git ignores both.</p><pre tabindex="0"><code>data/credentials.csv
+data/profile.json</code></pre></div></div>
       <div data-name="5. Run"><div class="cmd"><p>GUI dashboard (recommended)</p><pre tabindex="0"><code>python main.py</code></pre></div><div class="cmd"><p>Run once immediately</p><pre tabindex="0"><code>python main.py --once</code></pre></div><div class="cmd"><p>Headless daemon (9 AM daily)</p><pre tabindex="0"><code>python main.py --cli</code></pre></div><div class="cmd"><p>Windows: just double-click</p><pre tabindex="0"><code>run_setup.bat
 run_agent.bat</code></pre></div></div>
     </div>

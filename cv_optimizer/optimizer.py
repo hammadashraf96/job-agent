@@ -49,8 +49,8 @@ End with a specific, confident call to action.
 CANDIDATE PROFILE:
 Name: {name}
 Current Role: {current_title} at {current_company}
-Skills: from your profile
-Highlights: from your profile
+Skills: {skills}
+Highlights: {highlights}
 
 TARGET JOB:
 Title: {job_title}
@@ -119,6 +119,8 @@ class CVOptimizer:
                         name=profile["full_name"],
                         current_title=profile["current_title"],
                         current_company=profile["current_company"],
+                        skills=profile.get("skills", ""),
+                        highlights=profile.get("highlights", ""),
                         job_title=job_title,
                         company=company,
                         jd=jd[:2000],
