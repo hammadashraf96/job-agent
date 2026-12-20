@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#0c0f15" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0f15'/%3E%3Cpath d='M5 16h22' stroke='%23f3b524' stroke-width='3'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%230c0f15' stroke='%23f3b524' stroke-width='3'/%3E%3C/svg%3E" />
   <link rel="preload" href="fonts/chivo-mono.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="style.css?v=4" />
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -29,13 +29,13 @@
   <section class="page container">
     <h1 class="title">Where it can apply</h1>
     <p class="lead">The platform is read from the URL and sent to the right handler. Pick one.</p>
-    <div class="side" data-pick="Platforms">
-      <div class="plate-card" data-name="Workday"><h2 class="sub">Workday</h2><dl><dt>Seen at</dt><dd>Intel, AMD, NVIDIA, Marvell, NXP, Renesas, Infineon</dd><dt>Handles</dt><dd>Multi-step form, full field coverage</dd></dl></div>
-      <div class="plate-card" data-name="Greenhouse"><h2 class="sub">Greenhouse</h2><dl><dt>Seen at</dt><dd>boards.greenhouse.io</dd><dt>Handles</dt><dd>Custom questions, EEO, resume upload, cover letter</dd></dl></div>
-      <div class="plate-card" data-name="Lever"><h2 class="sub">Lever</h2><dl><dt>Seen at</dt><dd>jobs.lever.co</dd><dt>Handles</dt><dd>Personal info, resume, custom questions, EEO section</dd></dl></div>
-      <div class="plate-card" data-name="iCIMS"><h2 class="sub">iCIMS</h2><dl><dt>Seen at</dt><dd>Celestica, Jabil, Sanmina, Delta</dd><dt>Handles</dt><dd>Multi-step portal, guest flow</dd></dl></div>
-      <div class="plate-card" data-name="SmartRecruiters"><h2 class="sub">SmartRecruiters</h2><dl><dt>Seen at</dt><dd>jobs.smartrecruiters.com</dd><dt>Handles</dt><dd>Single-page form, work authorization</dd></dl></div>
-      <div class="plate-card" data-name="Anything else"><h2 class="sub">Anything else</h2><dl><dt>Seen at</dt><dd>Any other company career page</dd><dt>Handles</dt><dd>Matches field labels and fills what it can find</dd></dl></div>
+    <div class="side" data-figures="platforms" data-pick="Platforms">
+      <div class="plate-card" data-name="Workday" data-figure="stack" data-figure-label="A stack of five frames that open one at a time: Workday's form comes in several steps."><h2 class="sub">Workday</h2><dl><dt>Seen at</dt><dd>Intel, AMD, NVIDIA, Marvell, NXP, Renesas, Infineon</dd><dt>Handles</dt><dd>Multi-step form, full field coverage</dd></dl></div>
+      <div class="plate-card" data-name="Greenhouse" data-figure="terrain" data-figure-label="A field of pillars rising like plants under glass: Greenhouse boards."><h2 class="sub">Greenhouse</h2><dl><dt>Seen at</dt><dd>boards.greenhouse.io</dd><dt>Handles</dt><dd>Custom questions, EEO, resume upload, cover letter</dd></dl></div>
+      <div class="plate-card" data-name="Lever" data-figure="patch" data-figure-label="A patch panel whose cables lift like levers under the pointer: Lever."><h2 class="sub">Lever</h2><dl><dt>Seen at</dt><dd>jobs.lever.co</dd><dt>Handles</dt><dd>Personal info, resume, custom questions, EEO section</dd></dl></div>
+      <div class="plate-card" data-name="iCIMS" data-figure="elevator" data-figure-label="A lift car travelling floor by floor: iCIMS walks through a multi-step portal."><h2 class="sub">iCIMS</h2><dl><dt>Seen at</dt><dd>Celestica, Jabil, Sanmina, Delta</dd><dt>Handles</dt><dd>Multi-step portal, guest flow</dd></dl></div>
+      <div class="plate-card" data-name="SmartRecruiters" data-figure="exploded" data-figure-label="One app window taken apart in layers: SmartRecruiters fits on a single page."><h2 class="sub">SmartRecruiters</h2><dl><dt>Seen at</dt><dd>jobs.smartrecruiters.com</dd><dt>Handles</dt><dd>Single-page form, work authorization</dd></dl></div>
+      <div class="plate-card" data-name="Anything else" data-figure="settle" data-figure-label="Crooked tiles that slide into place: on any other page it matches the labels it finds and fills them."><h2 class="sub">Anything else</h2><dl><dt>Seen at</dt><dd>Any other company career page</dd><dt>Handles</dt><dd>Matches field labels and fills what it can find</dd></dl></div>
     </div>
     <h2 class="sub states-head">Application status</h2>
       <ol class="states">
@@ -63,7 +63,8 @@
     </ul>
   </div>
 </footer>
-<script src="pick.js?v=1"></script>
-<script src="site.js?v=5" defer></script>
+<script src="pick.js?v=2"></script>
+<script src="site.js?v=6" defer></script>
+<script src="drawings.js?v=1" type="module"></script>
 </body>
 </html>
