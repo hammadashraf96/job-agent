@@ -14,51 +14,12 @@ if (route) {
     ["laptop", "A laptop whose lid follows the pointer: the application form being filled."],
     ["plot", "A bar chart whose bars lift under the pointer: every application tracked."],
   ];
-  let lib = null, shown = null, current = 0, drawn = -1, leaving = [];
+  let lib = null, show = null, current = 0;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const EASE = "cubic-bezier(0.65, 0, 0.35, 1)";
-
-  // One drawing turns into the next: the old one's lines retract while the new one's lines trace in, in the same place.
-  // pathLength="1" lets every line run 0 to 1 whatever its size; the figure keeps animating underneath.
-  function trace(fig, out) {
-    const paths = [...fig.querySelectorAll("svg path")];
-    const runs = paths.map((path, k) => {
-      path.setAttribute("pathLength", "1");
-      path.style.vectorEffect = "none";
-      path.style.strokeDasharray = "1 1";
-      const delay = (k / paths.length) * 260 + (out ? 0 : 320);
-      return path.animate(out
-        ? [{ strokeDashoffset: 0, fillOpacity: 1 }, { strokeDashoffset: -1, fillOpacity: 0 }]
-        : [{ strokeDashoffset: 1, fillOpacity: 0 }, { strokeDashoffset: 0, fillOpacity: 1 }],
-        { duration: 560, delay, easing: EASE, fill: "both" });
-    });
-    return Promise.all(runs.map((r) => r.finished)).then(() => {
-      if (out) return;
-      runs.forEach((r) => r.cancel());
-      paths.forEach((path) => { path.removeAttribute("pathLength"); path.style.vectorEffect = path.style.strokeDasharray = ""; });
-    }, () => {});
-  }
-
   function draw(i) {
-    if (!lib || i === drawn) return;
-    const first = drawn < 0;
-    drawn = i;
-    leaving.forEach((f) => f()); // a drawing still on its way out goes at once
-    leaving = [];
-    const old = shown, oldEl = belt.querySelector(".fig");
-    const next = document.createElement("div");
-    next.className = "fig";
-    belt.append(next);
+    if (!lib) return;
     const [name, label] = FIGURES[i];
-    shown = lib[name](next, { theme: "dark", label });
-    if (!oldEl) return;
-    let gone = false;
-    const done = () => { if (gone) return; gone = true; old && old.destroy(); oldEl.remove(); };
-    if (still || first) { done(); return; }
-    oldEl.setAttribute("aria-hidden", "true");
-    leaving.push(done);
-    trace(oldEl, true).then(done);
-    trace(next, false);
+    show(i, (div) => lib[name](div, { theme: "dark", label, play: true }));
   }
 
   function go(i) {
@@ -90,7 +51,10 @@ if (route) {
   new IntersectionObserver(async ([e], io) => {
     if (!e.isIntersecting) return;
     io.disconnect();
-    try { lib = await import("./vendor/hairline-route.js?v=1"); draw(current); }
+    try {
+      const [l, d] = await Promise.all([import("./vendor/hairline-route.js?v=1"), import("./drawings.js?v=1")]);
+      lib = l; show = d.stage(belt); draw(current);
+    }
     catch { belt.remove(); }
     tour.hidden = false;
     play(!still);
