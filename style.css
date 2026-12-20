@@ -193,6 +193,6 @@ h1.title { max-width: none; margin-bottom: var(--space-md); font-size: clamp(2re
 .footer { margin-top: 0; padding-block: var(--space-lg); font-size: var(--text-sm); } .footer .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-xs) var(--space-xl); } .footer .mast { margin: 0; font-size: var(--text-lg); } .footer ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-lg); } .footer br { display: none; }
 .plate-card { min-height: 360px; } .route .plate { min-height: 340px; }
 
-/* The route's drawings: the old one slides out as the next slides in, in the direction of travel */
+/* The route's drawings sit on top of each other while one redraws itself into the next */
 .figure-line > .fig { position: absolute; inset: 0; }
 .tour { grid-column: 1 / -1; justify-self: start; border-color: var(--color-rule); color: var(--color-paper); }
