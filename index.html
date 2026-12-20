@@ -8,18 +8,23 @@
   <meta name="theme-color" content="#0c0f15" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0f15'/%3E%3Cpath d='M5 16h22' stroke='%23f3b524' stroke-width='3'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%230c0f15' stroke='%23f3b524' stroke-width='3'/%3E%3C/svg%3E" />
   <link rel="preload" href="fonts/chivo-mono.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=1" />
+  <script>
+    // Links to the old one-page sections go to their own pages
+    const page = {"how-it-works": "route.html", "features": "rules.html", "ats": "platforms.html", "quickstart": "setup.html"}[location.hash.slice(1)];
+    if (page) location.replace(page + location.search);
+  </script>
+  <link rel="stylesheet" href="style.css?v=2" />
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="container">
-    <a class="brand" href="#main">Job Agent</a>
-    <nav aria-label="Sections">
-      <a href="#how-it-works">The route</a>
-      <a href="#features">Rules</a>
-      <a href="#ats">Platforms</a>
-      <a href="#quickstart">Set up</a>
+    <a class="brand" href="index.html">Job Agent</a>
+    <nav aria-label="Pages">
+      <a href="route.html">The route</a>
+      <a href="rules.html">Rules</a>
+      <a href="platforms.html">Platforms</a>
+      <a href="setup.html">Set up</a>
     </nav>
     <a class="btn" href="https://github.com/hammadashraf96/job-agent">GitHub</a>
   </div>
@@ -32,7 +37,7 @@
       <p class="lead">Job Agent finds engineering jobs, tailors your resume with Claude, and fills the company’s own form.</p>
       <div class="actions">
         <a class="btn btn--primary" href="https://github.com/hammadashraf96/job-agent">Get it on GitHub</a>
-        <a class="btn" href="#how-it-works">See the route</a>
+        <a class="btn" href="route.html">See the route</a>
       </div>
     </div>
     <div class="board">
@@ -50,108 +55,12 @@
       <p>Defaults. Change them in config.py.</p>
     </div>
   </section>
-
-  <section class="section container" id="how-it-works">
-    <div class="head"><h2>Seven stops, then it logs the result</h2><p class="lead">One run, every morning. You review the log.</p></div>
-    <div class="route" id="route">
-      <ol class="stops">
-        <li class="stop"><button type="button" class="stop-btn" aria-pressed="false"><span class="n">1</span><span class="t">Scrape LinkedIn</span></button><div class="stop-body"><p>Searches 8 queries in 5 locations. Collects only jobs with a full external application. Easy Apply jobs are ignored entirely.</p></div></li>
-        <li class="stop"><button type="button" class="stop-btn" aria-pressed="false"><span class="n">2</span><span class="t">Screen with Claude</span></button><div class="stop-body"><p>Claude scores each job description from 1 to 10 against your resume. Citizenship requirements, clearances and off-target roles are skipped.</p></div></li>
-        <li class="stop"><button type="button" class="stop-btn" aria-pressed="false"><span class="n">3</span><span class="t">Tailor your resume</span></button><div class="stop-body"><p>Claude rewrites your bullet points to mirror the job description’s language and keywords. Each version is saved as a dated DOCX.</p></div></li>
-        <li class="stop"><button type="button" class="stop-btn" aria-pressed="false"><span class="n">4</span><span class="t">Write a cover letter</span></button><div class="stop-body"><p>A three-paragraph letter for every application. It refers to your actual experience and the specific role.</p></div></li>
-        <li class="stop"><button type="button" class="stop-btn" aria-pressed="false"><span class="n">5</span><span class="t">Sign in with Google</span></button><div class="stop-body"><p>Uses “Continue with Google” wherever LinkedIn or a company portal offers it, and falls back to email and password.</p></div></li>
-        <li class="stop"><button type="button" class="stop-btn" aria-pressed="false"><span class="n">6</span><span class="t">Fill the form</span></button><div class="stop-body"><p>Detects the platform (Workday, Greenhouse, Lever, iCIMS) and fills every field, including work authorization, EEO, salary and LinkedIn URL.</p></div></li>
-        <li class="stop"><button type="button" class="stop-btn" aria-pressed="false"><span class="n">7</span><span class="t">Track everything</span></button><div class="stop-body"><p>Results go into a local SQLite database. A live dashboard shows status, score, company, platform and application date.</p></div></li>
-      </ol>
-      <div class="plate">
-        <div class="plate-text" aria-live="polite"><p class="plate-n" id="stop-n">1</p><h3 id="stop-t">Scrape LinkedIn</h3><p id="stop-b">Searches 8 queries in 5 locations. Collects only jobs with a full external application. Easy Apply jobs are ignored entirely.</p></div>
-        <div class="figure-line" id="belt"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section container rules" id="features">
-    <h2>Rules it keeps</h2>
-    <dl>
-      <div><dt>No Easy Apply</dt><dd>It only submits through the company’s own portal.</dd></div>
-      <div><dt>Relevance scoring</dt><dd>Claude reads every job description. Only jobs at or above your threshold get an application.</dd></div>
-      <div><dt>Daily scheduler</dt><dd>The built-in scheduler runs at 9 AM every day, without cron or Task Scheduler.</dd></div>
-      <div><dt>Google sign-in</dt><dd>The session is kept between runs, so you are not signing in each morning.</dd></div>
-      <div><dt>CAPTCHA pause</dt><dd>The browser stops so you can solve it, then carries on. Unsolved ones are marked blocked and skipped.</dd></div>
-      <div><dt>Resume versions</dt><dd>Every tailored resume is saved with the company name and date, so you can see exactly what was sent where.</dd></div>
-    </dl>
-  </section>
-
-  <section class="band" id="ats">
-    <div class="container">
-      <div class="head"><h2>Where it can apply</h2><p class="lead">The platform is read from the URL and sent to the right handler.</p></div>
-      <div class="table-wrap" tabindex="0" role="region" aria-label="Supported platforms">
-      <table class="lines">
-        <thead><tr><th scope="col">Platform</th><th scope="col">Seen at</th><th scope="col">Handles</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Workday</th><td>Intel, AMD, NVIDIA, Marvell, NXP, Renesas, Infineon</td><td>Multi-step form, full field coverage</td></tr>
-          <tr><th scope="row">Greenhouse</th><td>boards.greenhouse.io</td><td>Custom questions, EEO, resume upload, cover letter</td></tr>
-          <tr><th scope="row">Lever</th><td>jobs.lever.co</td><td>Personal info, resume, custom questions, EEO section</td></tr>
-          <tr><th scope="row">iCIMS</th><td>Celestica, Jabil, Sanmina, Delta</td><td>Multi-step portal, guest flow</td></tr>
-          <tr><th scope="row">SmartRecruiters</th><td>jobs.smartrecruiters.com</td><td>Single-page form, work authorization</td></tr>
-          <tr><th scope="row">Anything else</th><td>Any other company career page</td><td>Matches field labels and fills what it can find</td></tr>
-        </tbody>
-      </table>
-      </div>
-      <h3>Application status</h3>
-      <ol class="states">
-        <li>NEW</li>
-        <li>SCREENED</li>
-        <li>APPROVED</li>
-        <li>CV_OPTIMIZED</li>
-        <li>APPLYING</li>
-        <li>APPLIED</li>
-        <li class="failed">FAILED</li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="section container" id="quickstart">
-    <div class="head"><h2>Clone, configure, run</h2><p class="lead">No server required. Everything runs on your own machine.</p></div>
-    <div class="code">
-      <figure>
-        <figcaption>Set up and install</figcaption>
-<pre tabindex="0"><code><span># 1. Clone the repo</span>
-git clone https://github.com/hammadashraf96/job-agent.git
-cd job-agent
-
-<span># 2. Install dependencies and browser</span>
-python setup.py
-
-<span># 3. Set your Anthropic key</span>
-$env:ANTHROPIC_API_KEY = "sk-ant-..."
-
-<span># 4. Add your Gmail and LinkedIn to</span>
-<span>#    data/credentials.csv</span></code></pre>
-      </figure>
-      <figure>
-        <figcaption>Run options</figcaption>
-<pre tabindex="0"><code><span># GUI dashboard (recommended)</span>
-python main.py
-
-<span># Run once immediately</span>
-python main.py --once
-
-<span># Headless daemon (9 AM daily)</span>
-python main.py --cli
-
-<span># Windows: just double-click</span>
-run_setup.bat
-run_agent.bat</code></pre>
-      </figure>
-    </div>
-  </section>
 </main>
 
 <footer class="footer">
   <div class="container">
     <p class="mast">Job Agent</p>
-    <p>Open source, MIT licensed. Built with Python, Playwright and Claude.<br />Line drawing by <a href="https://github.com/lucasmarkes/hairline">Hairline</a>.</p>
+    <p>Open source, MIT licensed. Built with Python, Playwright and Claude. Line drawing by <a href="https://github.com/lucasmarkes/hairline">Hairline</a>.</p>
     <ul>
       <li><a href="https://github.com/hammadashraf96/job-agent">GitHub</a></li>
       <li><a href="https://github.com/hammadashraf96/job-agent/blob/main/LICENSE">License</a></li>
@@ -160,6 +69,5 @@ run_agent.bat</code></pre>
     </ul>
   </div>
 </footer>
-<script src="site.js?v=1" defer></script>
 </body>
 </html>
