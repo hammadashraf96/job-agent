@@ -146,9 +146,46 @@ code { font-family: var(--font-body); } pre span { color: var(--color-muted); }
   .figure-line { max-width: 300px; }
 }
 @media (max-width: 47rem) {
-  .nav nav { display: none; } .nav .btn { margin-left: auto; }
+  .nav .container { flex-wrap: wrap; gap: 0 var(--space-md); padding-top: var(--space-xs); } .nav .btn { margin-left: auto; }
+  .nav nav { order: 9; flex: 1 0 100%; gap: 0; justify-content: space-between; margin: 0; } .nav nav a { min-height: 44px; }
   .board { padding: var(--space-lg) var(--space-md); }
   .rules dl div { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); }
   .live .stops { grid-template-columns: repeat(7, minmax(0, 1fr)); } .n { width: 40px; height: 44px; }
   .states .failed { margin-left: 0; }
 }
+
+/* Pages: one per tab, each about a screen tall */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+body { display: flex; flex-direction: column; min-height: 100svh; }
+main { flex: 1 0 auto; width: 100%; }
+.page { padding-block: var(--space-2xl); }
+h1.title { max-width: none; margin-bottom: var(--space-md); font-size: clamp(2rem, 3vw + 1rem, 3.5rem); }
+.page > .lead { max-width: 60ch; }
+.sub { font-size: var(--text-2xl); line-height: 1.15; }
+.next { margin-top: var(--space-xl); }
+
+/* Pickers: choose one, see one */
+[data-pick] { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); margin-top: var(--space-xl); }
+[data-pick] > [hidden] { display: none; }
+.pick-tabs { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.pick-tabs button { min-height: 44px; padding: var(--space-xs) var(--space-md); font-size: var(--text-sm); text-align: left; cursor: pointer; }
+.pick-tabs button[hidden] { display: none; }
+@media (min-width: 60.01rem) {
+  .side.picked { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-2xl); align-items: start; }
+  .side > .pick-tabs { flex-direction: column; gap: 0; }
+  .side > .pick-tabs button { min-height: 52px; font-size: var(--text-md); }
+}
+
+.nav { view-transition-name: nav; }
+.nav nav a[aria-current] { color: var(--color-accent-2); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .4em; }
+.pick-tabs button { border: 2px solid var(--color-ink); background: var(--color-paper); color: var(--color-ink); font-weight: 500; }
+.pick-tabs button:hover { background: var(--color-paper-2); } .pick-tabs button:active { background: var(--color-rule); }
+.pick-tabs button[aria-selected="true"] { border-color: var(--color-accent); background: var(--color-accent); color: var(--color-accent-ink); font-weight: 800; }
+.route { margin-top: var(--space-xl); } .plate .sub { margin-block: var(--space-md); }
+.plate-card { min-height: 320px; padding: var(--space-xl); background: var(--color-ink); color: var(--color-paper); } .plate-card .sub { margin-bottom: var(--space-lg); color: var(--color-accent-2); } .plate-card p { max-width: 52ch; font-size: var(--text-lg); line-height: 1.5; }
+.plate-card dl { margin: 0; } .plate-card dt { color: var(--color-rule); font-size: var(--text-sm); } .plate-card dd { margin: 0 0 var(--space-lg); font-size: var(--text-lg); line-height: 1.5; }
+.states-head { margin: var(--space-2xl) 0 var(--space-lg); } .page .states li { border-color: var(--color-ink); } .page .states li:nth-child(6) { background: var(--color-accent-2); }
+.cmd + .cmd { margin-top: var(--space-lg); } .cmd p { display: flex; max-width: none; align-items: center; justify-content: space-between; gap: var(--space-md); margin-bottom: var(--space-xs); font-weight: 800; } .copy { min-height: 44px; padding-inline: var(--space-md); }
+@media (min-width: 60.01rem) { .side > .pick-tabs { gap: var(--space-xs); } }
+.footer { margin-top: 0; padding-block: var(--space-lg); font-size: var(--text-sm); } .footer .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-xs) var(--space-xl); } .footer .mast { margin: 0; font-size: var(--text-lg); } .footer ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-lg); } .footer br { display: none; }
+.plate-card { min-height: 360px; } .route .plate { min-height: 340px; }
