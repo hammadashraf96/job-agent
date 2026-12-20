@@ -1,6 +1,6 @@
 """
 Claude-powered job screener.
-Scores JDs 1-10 against Hammad's resume, flags citizenship/clearance traps.
+Scores JDs 1-10 against your resume, flags citizenship/clearance traps.
 """
 
 import json

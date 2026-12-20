@@ -29,7 +29,7 @@ class App(tk.Tk):
         self.agent = agent
         self.scheduler = scheduler
 
-        self.title("Job Agent — Hammad Ashraf")
+        self.title("Job Agent")
         self.geometry("1200x750")
         self.configure(bg="#1e1e2e")
         self._build_ui()

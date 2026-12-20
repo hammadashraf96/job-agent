@@ -5,6 +5,8 @@ Edit this file to change search targets, daily limits, scheduling, etc.
 
 import os
 
+from profile import PROFILE
+
 # ── Search Settings ──────────────────────────────────────────────────────────
 SEARCH_QUERIES = [
     "Test Engineer semiconductor",
@@ -43,8 +45,8 @@ BROWSER_STATE_FILE = "data/browser_state.json"   # Saved login session
 PAGE_TIMEOUT = 30_000               # ms
 
 # ── Paths ────────────────────────────────────────────────────────────────────
-RESUME_PDF  = r"C:\Personal\Snap Inc\Hammad Ashraf - Resume.pdf"
-RESUME_DOCX = r"C:\Personal\Snap Inc\HAMMAD_ASHRAF_Resume.docx"
+RESUME_PDF  = PROFILE.get("resume_pdf") or "data/resume.pdf"
+RESUME_DOCX = PROFILE.get("resume_docx") or "data/resume.docx"
 CREDENTIALS_FILE = "data/credentials.csv"
 DB_FILE = "data/jobs.db"
 LOG_FILE = "logs/agent.log"
@@ -55,10 +57,6 @@ ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY", "")
 CLAUDE_MODEL = "claude-opus-4-6"
 CV_OPTIMIZE = True                  # Rewrite resume bullets per JD
 GENERATE_COVER_LETTER = True        # Generate custom cover letter per job
-
-# ── Sponsorship ───────────────────────────────────────────────────────────────
-VISA_STATUS = "H1B"                 # Used in sponsorship questions
-REQUIRES_SPONSORSHIP = True
 
 # ── Target Companies (skip if already applied or blacklisted) ─────────────────
 BLACKLISTED_COMPANIES: list[str] = []   # e.g. ["Qualcomm"] to never apply

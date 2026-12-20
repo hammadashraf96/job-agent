@@ -49,8 +49,8 @@ End with a specific, confident call to action.
 CANDIDATE PROFILE:
 Name: {name}
 Current Role: {current_title} at {current_company}
-Skills: Python, C++, ATE (93K Verigy, T2K Advantest, Ultraflex), LabVIEW, root-cause analysis, test automation
-Highlights: Increased throughput by 43%, ATE platform expertise, H1B sponsored
+Skills: {skills}
+Highlights: {highlights}
 
 TARGET JOB:
 Title: {job_title}
@@ -119,6 +119,8 @@ class CVOptimizer:
                         name=profile["full_name"],
                         current_title=profile["current_title"],
                         current_company=profile["current_company"],
+                        skills=profile.get("skills", ""),
+                        highlights=profile.get("highlights", ""),
                         job_title=job_title,
                         company=company,
                         jd=jd[:2000],

@@ -49,6 +49,12 @@ def main():
     else:
         print("\n[4/4] credentials.csv already exists — skipping.")
 
+    # Create the applicant profile (git ignores it)
+    profile_path = Path("data/profile.json")
+    if not profile_path.exists():
+        profile_path.write_text(Path("data/profile.json.example").read_text(encoding="utf-8"), encoding="utf-8")
+        print(f"  Created: {profile_path}  (fill in your details)")
+
     # 5. Check ANTHROPIC_API_KEY
     print("\n[5/5] Checking ANTHROPIC_API_KEY…")
     if os.getenv("ANTHROPIC_API_KEY"):
@@ -63,8 +69,9 @@ def main():
     print("  Setup complete!")
     print("  Next steps:")
     print("  1. Edit data/credentials.csv")
-    print("  2. Edit config.py (search queries, schedule time, etc.)")
-    print("  3. Run: python main.py")
+    print("  2. Edit data/profile.json (your details, resume paths)")
+    print("  3. Edit config.py (search queries, schedule time, etc.)")
+    print("  4. Run: python main.py")
     print("=" * 60)
 
 
