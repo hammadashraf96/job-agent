@@ -2,6 +2,11 @@
 data/credentials.csv
 data/browser_state.json
 
+# Personal details and resumes, NEVER commit these
+data/profile.json
+data/*.pdf
+data/*.docx
+
 # Generated data
 data/jobs.db
 data/cv_versions/
