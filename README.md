@@ -114,7 +114,7 @@ SCHEDULE_HOUR = 9               # run at 9 AM daily
 SKIP_EASY_APPLY = True          # always skip Easy Apply
 ```
 
-Edit `profile.py` to update your personal info (name, phone, salary, EEO, etc.).
+Your personal info (name, phone, salary, EEO, resume paths) goes in `data/profile.json`, which git ignores. `python setup.py` creates it from `data/profile.json.example`.
 
 ---
 
@@ -125,7 +125,7 @@ job_agent/
 ├── main.py                  # Entry point (GUI / CLI / --once)
 ├── agent.py                 # Main orchestrator
 ├── config.py                # Search settings, schedule, paths
-├── profile.py               # Your personal info for form-filling
+├── profile.py               # Loads data/profile.json for form-filling
 ├── scheduler.py             # Built-in daily scheduler
 │
 ├── core/
