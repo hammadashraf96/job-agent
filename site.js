@@ -14,13 +14,24 @@ if (route) {
     ["laptop", "A laptop whose lid follows the pointer: the application form being filled."],
     ["plot", "A bar chart whose bars lift under the pointer: every application tracked."],
   ];
-  let lib = null, shown = null, current = 0;
+  let lib = null, shown = null, current = 0, drawn = -1;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   function draw(i) {
-    if (!lib) return;
-    if (shown) shown.destroy();
-    belt.replaceChildren();
+    if (!lib || i === drawn) return;
+    const dir = i > drawn ? 1 : -1, first = drawn < 0;
+    drawn = i;
+    const next = document.createElement("div");
+    next.className = "fig";
+    belt.append(next);
     const [name, label] = FIGURES[i];
-    shown = lib[name](belt, { theme: "dark", label });
+    const old = shown, oldEl = belt.firstElementChild !== next ? belt.firstElementChild : null;
+    shown = lib[name](next, { theme: "dark", label });
+    if (!oldEl) return;
+    const done = () => { old && old.destroy(); oldEl.remove(); };
+    if (still || first) { done(); return; }
+    const opts = { duration: 520, easing: "cubic-bezier(0.65, 0, 0.35, 1)" };
+    oldEl.animate([{ transform: "translateX(0)", opacity: 1 }, { transform: `translateX(${-60 * dir}%)`, opacity: 0 }], opts).finished.then(done, done);
+    next.animate([{ transform: `translateX(${60 * dir}%)`, opacity: 0 }, { transform: "translateX(0)", opacity: 1 }], opts);
   }
 
   function go(i) {
@@ -31,7 +42,21 @@ if (route) {
     set("stop-b", stops[i].querySelector(".stop-body p").textContent);
     draw(i);
   }
-  stops.forEach((s, i) => s.firstElementChild.addEventListener("click", () => go(i)));
+
+  // The route plays itself, one stop every few seconds, until someone picks a stop or presses Pause
+  const tour = document.getElementById("tour");
+  let timer = 0, playing = false;
+  function play(on) {
+    playing = on; clearInterval(timer);
+    tour.textContent = on ? "Pause" : "Play the route";
+    if (on) timer = setInterval(() => go((current + 1) % stops.length), 4500);
+  }
+  tour.addEventListener("click", () => play(!playing));
+  // touching a drawing stops the tour; a mouse over it holds the tour until it leaves
+  belt.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") play(false); });
+  belt.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse" && playing) clearInterval(timer); });
+  belt.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse" && playing) play(true); });
+  stops.forEach((s, i) => s.firstElementChild.addEventListener("click", () => { play(false); go(i); }));
   route.classList.add("live");
   go(0);
 
@@ -40,7 +65,9 @@ if (route) {
     io.disconnect();
     try { lib = await import("./vendor/hairline-route.js?v=1"); draw(current); }
     catch { belt.remove(); }
-  }, { rootMargin: "300px" }).observe(belt);
+    tour.hidden = false;
+    play(!still);
+  }, { rootMargin: "0px" }).observe(belt);
 }
 
 // Copy buttons on the set-up page
