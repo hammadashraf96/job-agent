@@ -3,7 +3,7 @@
  * axes: light/mono/cool · posture: committed · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V5 · weakest: H, the six feature cards became one ruled list */
 /* Hallmark · waive 64 · body and display are both Chivo Mono · the mono is the board's face and sets the whole page */
-/* Hallmark · waive 26b · the only buttons are the seven stops, which are never disabled · a stop can always be chosen */
+/* Hallmark · waive 26b · the buttons are the seven stops and the route's Pause / Play, never disabled · a stop can always be chosen */
 /* Token scale after Astryx (MIT). Theme adapted from Wayfind in Hallmark (MIT). */
 
 @font-face { font-family: "Chivo Mono"; src: url("fonts/chivo-mono.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
@@ -96,7 +96,10 @@ table { width: 100%; border-collapse: collapse; text-align: left; }
 .plate { display: none; }
 .live .stops { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0; }
 .live .stop { position: relative; } .live .stop-body { display: none; }
-.live .stop + .stop::before { content: ""; position: absolute; right: 100%; top: 21px; width: 100%; height: 2px; background: var(--color-ink); }
+.live .stop + .stop::before, .live .stop + .stop::after { content: ""; position: absolute; right: 100%; top: 21px; width: 100%; height: 2px; background: var(--color-ink); }
+/* the track fills up to the stop the route has reached, one segment at a time */
+.live .stop + .stop::after { height: 4px; top: 20px; background: var(--color-accent); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-long) var(--ease-in-out); }
+.live .stop.done + .stop::after { transform: scaleX(1); }
 .live .stop-btn { padding-right: var(--space-md); align-content: start; height: 100%; }
 .stop-btn:hover .n { background: var(--color-paper-2); } .stop-btn:hover .t { text-decoration: underline; text-underline-offset: .2em; }
 .stop-btn:active .n { background: var(--color-rule); }
@@ -107,7 +110,7 @@ table { width: 100%; border-collapse: collapse; text-align: left; }
 .plate-n { color: var(--color-accent-2); font-size: var(--text-display); font-weight: 800; line-height: 1; }
 .plate h3 { margin-block: var(--space-md); font-size: var(--text-2xl); }
 .plate-text p:last-child { max-width: 52ch; min-height: 6.2em; }
-.figure-line { width: 100%; max-width: 420px; margin-inline: auto; aspect-ratio: 5 / 4; --hairline-plate: var(--color-ink); --hairline-hi: var(--color-accent-2); --hairline-edge: var(--color-paper); --hairline-mid: var(--color-rule); --hairline-lo: var(--color-muted); --hairline-stroke: 1.3; }
+.figure-line { position: relative; overflow: hidden; width: 100%; max-width: 420px; margin-inline: auto; aspect-ratio: 5 / 4; --hairline-plate: var(--color-ink); --hairline-hi: var(--color-accent-2); --hairline-edge: var(--color-paper); --hairline-mid: var(--color-rule); --hairline-lo: var(--color-muted); --hairline-stroke: 1.3; }
 
 .rules { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-2xl); align-items: start; }
 .rules dl { margin: 0; border-top: 2px solid var(--color-ink); }
@@ -189,3 +192,7 @@ h1.title { max-width: none; margin-bottom: var(--space-md); font-size: clamp(2re
 @media (min-width: 60.01rem) { .side > .pick-tabs { gap: var(--space-xs); } }
 .footer { margin-top: 0; padding-block: var(--space-lg); font-size: var(--text-sm); } .footer .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-xs) var(--space-xl); } .footer .mast { margin: 0; font-size: var(--text-lg); } .footer ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-lg); } .footer br { display: none; }
 .plate-card { min-height: 360px; } .route .plate { min-height: 340px; }
+
+/* The route's drawings: the old one slides out as the next slides in, in the direction of travel */
+.figure-line > .fig { position: absolute; inset: 0; }
+.tour { grid-column: 1 / -1; justify-self: start; border-color: var(--color-rule); color: var(--color-paper); }
