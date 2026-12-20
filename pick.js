@@ -30,6 +30,7 @@ function pick(box) {
       tabs[i].setAttribute("aria-selected", x === item);
       tabs[i].tabIndex = x === item ? 0 : -1;
     });
+    box.dispatchEvent(new CustomEvent("picked", { detail: item }));
   }
   list.addEventListener("keydown", (e) => {
     const shown = tabs.filter((b) => !b.hidden), i = shown.indexOf(document.activeElement);
