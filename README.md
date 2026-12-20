@@ -200,4 +200,4 @@ When a CAPTCHA is detected, the agent:
 
 ## Site design
 
-The page in `index.html` and `style.css` uses a theme adapted from Wayfind in [Hallmark](https://github.com/Nutlope/hallmark) (MIT) and a token scale after [Astryx](https://github.com/meta/astryx) (MIT). The line drawing is [Hairline](https://github.com/lucasmarkes/hairline) (MIT, license in `vendor/`). Fonts are self-hosted (SIL Open Font License). The route takes its structure from [Process Stepper](https://21st.dev/@floodesign/components/process-stepper-line-art) on 21st.dev.
+The page in `index.html` and `style.css` uses a theme adapted from Wayfind in [Hallmark](https://github.com/Nutlope/hallmark) (MIT) and a token scale after [Astryx](https://github.com/meta/astryx) (MIT). The route's seven line drawings are original to this site (source in `drawings-src/`), built on the engine of [Hairline](https://github.com/lucasmarkes/hairline) (MIT, license in `vendor/`); the drawings on Rules and Platforms are Hairline's own. Fonts are self-hosted (SIL Open Font License). The route takes its structure from [Process Stepper](https://21st.dev/@floodesign/components/process-stepper-line-art) on 21st.dev.
