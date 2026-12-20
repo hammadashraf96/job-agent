@@ -58,7 +58,7 @@ flowchart LR
 
 ### 1. Clone and setup
 ```bash
-git clone https://github.com/YOUR_USERNAME/job-agent.git
+git clone https://github.com/hammadashraf96/job-agent.git
 cd job-agent
 python setup.py
 ```
@@ -197,3 +197,7 @@ When a CAPTCHA is detected, the agent:
 ## License
 
 [MIT](LICENSE) — free to use, modify, and distribute.
+
+## Site design
+
+The page in `index.html` and `style.css` uses a theme adapted from Wayfind in [Hallmark](https://github.com/Nutlope/hallmark) (MIT) and a token scale after [Astryx](https://github.com/meta/astryx) (MIT). The line drawing is [Hairline](https://github.com/lucasmarkes/hairline) (MIT, license in `vendor/`). Fonts are self-hosted (SIL Open Font License). The route takes its structure from [Process Stepper](https://21st.dev/@floodesign/components/process-stepper-line-art) on 21st.dev.
