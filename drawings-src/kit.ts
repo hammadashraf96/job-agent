@@ -1,6 +1,6 @@
 /* The kit every drawing here is built from. The drawings are original to this site; the engine underneath
    (projection, springs, the frame loop, pointer and play, the stylesheet) is Hairline's core, MIT licensed,
-   by Lucas Markes: see vendor/hairline.LICENSE. */
+   by Lucas Marques: see vendor/hairline.LICENSE. */
 import { inject } from "hairline/core/styles";
 import { tour, LAP, type Tour } from "hairline/core/stage";
 import { type Ring, type Projector, type Vec3 } from "hairline/core/iso";
