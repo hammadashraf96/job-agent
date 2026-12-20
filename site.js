@@ -6,13 +6,13 @@ if (route) {
   // One line drawing per stop, from Hairline. They load when the route comes on screen.
   const belt = document.getElementById("belt");
   const FIGURES = [
-    ["query", "A question mark on a plinth that turns toward the pointer: the search for jobs."],
-    ["sieve", "Three sieves over a pan. Point at one to lift it: jobs are screened and the poor fits fall through."],
-    ["format", "A file of crooked lines that snap square as the pointer runs down it: your resume, tailored."],
-    ["terminal", "A terminal whose lines lift off the screen one by one: the cover letter being written."],
-    ["padlock", "A padlock that springs open as the pointer nears: signing in."],
-    ["laptop", "A laptop whose lid follows the pointer: the application form being filled."],
-    ["plot", "A bar chart whose bars lift under the pointer: every application tracked."],
+    ["jobs", "A job board of twelve postings: the ones near the pointer lift off the board, as the search picks them up."],
+    ["scale", "A balance with a job on one pan and your profile on the other: it tips toward the pointer, weighing one against the other."],
+    ["resume", "A resume whose lines under the pointer run out to full width and light up: rewritten to fit the job."],
+    ["envelope", "An envelope whose flap swings open as the pointer nears, and a letter rises out: the cover letter."],
+    ["door", "A door that swings open as the pointer nears, with light on the floor: signed in, and left open for the next run."],
+    ["form", "A form of six fields: every field above the pointer is filled in and ticked, and Submit lights when all are done."],
+    ["steps", "Seven blocks standing as a stair, one for each state from NEW to APPLIED: every state up to the pointer rises and lights."],
   ];
   let lib = null, show = null, current = 0;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -52,7 +52,7 @@ if (route) {
     if (!e.isIntersecting) return;
     io.disconnect();
     try {
-      const [l, d] = await Promise.all([import("./vendor/hairline-route.js?v=2"), import("./drawings.js?v=2")]);
+      const [l, d] = await Promise.all([import("./vendor/drawings-route.js?v=1"), import("./drawings.js?v=2")]);
       lib = l; show = d.stage(belt); draw(current);
     }
     catch { belt.remove(); }
