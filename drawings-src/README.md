@@ -1,5 +1,7 @@
 # The site's own line drawings
 
+These seven are published for anyone to use as [Linework](https://github.com/hammadashraf96/linework).
+
 Original drawings for the route page, one per stop: `jobs`, `scale`, `resume`, `envelope`, `door`, `form`, `steps`.
 Each is a function of an element, `jobs(el, { theme, label, play })`, that returns `{ update, destroy }`.
 
