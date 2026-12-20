@@ -66,7 +66,7 @@ if (box) {
   new IntersectionObserver(async ([e], io) => {
     if (!e.isIntersecting) return;
     io.disconnect();
-    try { lib = await import(`./vendor/hairline-${box.dataset.figures}.js?v=1`); draw(); }
+    try { lib = await import(`./vendor/hairline-${box.dataset.figures}.js?v=2`); draw(); }
     catch { fig.remove(); }
   }, { rootMargin: "200px" }).observe(box);
 }
