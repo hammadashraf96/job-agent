@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#0c0f15" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0f15'/%3E%3Cpath d='M5 16h22' stroke='%23f3b524' stroke-width='3'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%230c0f15' stroke='%23f3b524' stroke-width='3'/%3E%3C/svg%3E" />
   <link rel="preload" href="fonts/chivo-mono.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="style.css?v=4" />
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -28,13 +28,13 @@
 <main id="main">
   <section class="page container">
     <h1 class="title">Rules it keeps</h1>
-    <div class="side" data-pick="Rules">
-      <div class="plate-card" data-name="No Easy Apply"><h2 class="sub">No Easy Apply</h2><p>It only submits through the company’s own portal.</p></div>
-      <div class="plate-card" data-name="Relevance scoring"><h2 class="sub">Relevance scoring</h2><p>Claude reads every job description. Only jobs at or above your threshold get an application.</p></div>
-      <div class="plate-card" data-name="Daily scheduler"><h2 class="sub">Daily scheduler</h2><p>The built-in scheduler runs at 9 AM every day, without cron or Task Scheduler.</p></div>
-      <div class="plate-card" data-name="Google sign-in"><h2 class="sub">Google sign-in</h2><p>The session is kept between runs, so you are not signing in each morning.</p></div>
-      <div class="plate-card" data-name="CAPTCHA pause"><h2 class="sub">CAPTCHA pause</h2><p>The browser stops so you can solve it, then carries on. Unsolved ones are marked blocked and skipped.</p></div>
-      <div class="plate-card" data-name="Resume versions"><h2 class="sub">Resume versions</h2><p>Every tailored resume is saved with the company name and date, so you can see exactly what was sent where.</p></div>
+    <div class="side" data-figures="rules" data-pick="Rules">
+      <div class="plate-card" data-name="No Easy Apply" data-figure="plug" data-figure-label="A plug that rises toward the socket and stops short of it: no one-click Easy Apply, only the company's own portal."><h2 class="sub">No Easy Apply</h2><p>It only submits through the company’s own portal.</p></div>
+      <div class="plate-card" data-name="Relevance scoring" data-figure="loupe" data-figure-label="A loupe passing over a ruled sheet: every job description is read before anything is sent."><h2 class="sub">Relevance scoring</h2><p>Claude reads every job description. Only jobs at or above your threshold get an application.</p></div>
+      <div class="plate-card" data-name="Daily scheduler" data-figure="phosphor" data-figure-label="A dot display that plays the same loop again and again: one run every morning at 9."><h2 class="sub">Daily scheduler</h2><p>The built-in scheduler runs at 9 AM every day, without cron or Task Scheduler.</p></div>
+      <div class="plate-card" data-name="Google sign-in" data-figure="vault" data-figure-label="A vault dial that turns until the bolts draw back: the Google session stays open between runs."><h2 class="sub">Google sign-in</h2><p>The session is kept between runs, so you are not signing in each morning.</p></div>
+      <div class="plate-card" data-name="CAPTCHA pause" data-figure="slow" data-figure-label="Crates on a belt that slow down when you touch it and carry on after: the run waits for you, then continues."><h2 class="sub">CAPTCHA pause</h2><p>The browser stops so you can solve it, then carries on. Unsolved ones are marked blocked and skipped.</p></div>
+      <div class="plate-card" data-name="Resume versions" data-figure="cabinet" data-figure-label="A filing cabinet whose drawers slide out: every tailored resume is kept, by company and date."><h2 class="sub">Resume versions</h2><p>Every tailored resume is saved with the company name and date, so you can see exactly what was sent where.</p></div>
     </div>
     <p class="next"><a class="btn" href="platforms.html">Next: Platforms</a></p>
   </section>
@@ -52,7 +52,8 @@
     </ul>
   </div>
 </footer>
-<script src="pick.js?v=1"></script>
-<script src="site.js?v=5" defer></script>
+<script src="pick.js?v=2"></script>
+<script src="site.js?v=6" defer></script>
+<script src="drawings.js?v=1" type="module"></script>
 </body>
 </html>
