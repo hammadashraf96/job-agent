@@ -9,7 +9,7 @@ if (route) {
     ["query", "A question mark on a plinth that turns toward the pointer: the search for jobs."],
     ["sieve", "Three sieves over a pan. Point at one to lift it: jobs are screened and the poor fits fall through."],
     ["format", "A file of crooked lines that snap square as the pointer runs down it: your resume, tailored."],
-    ["keyboard", "A keyboard whose keys sink under the pointer: the cover letter being written."],
+    ["terminal", "A terminal whose lines lift off the screen one by one: the cover letter being written."],
     ["padlock", "A padlock that springs open as the pointer nears: signing in."],
     ["laptop", "A laptop whose lid follows the pointer: the application form being filled."],
     ["plot", "A bar chart whose bars lift under the pointer: every application tracked."],
@@ -52,7 +52,7 @@ if (route) {
     if (!e.isIntersecting) return;
     io.disconnect();
     try {
-      const [l, d] = await Promise.all([import("./vendor/hairline-route.js?v=1"), import("./drawings.js?v=1")]);
+      const [l, d] = await Promise.all([import("./vendor/hairline-route.js?v=2"), import("./drawings.js?v=2")]);
       lib = l; show = d.stage(belt); draw(current);
     }
     catch { belt.remove(); }
