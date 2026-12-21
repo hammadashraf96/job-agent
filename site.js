@@ -3,16 +3,16 @@ const route = document.getElementById("route");
 if (route) {
   const stops = [...route.querySelectorAll(".stop")];
   const set = (id, text) => { document.getElementById(id).textContent = text; };
-  // One line drawing per stop, from Hairline. They load when the route comes on screen.
+  // One line drawing per stop, made for this site. They load when the route comes on screen.
   const belt = document.getElementById("belt");
   const FIGURES = [
-    ["jobs", "A job board of twelve postings: the ones near the pointer lift off the board, as the search picks them up."],
-    ["scale", "A balance with a job on one pan and your profile on the other: it tips toward the pointer, weighing one against the other."],
-    ["resume", "A resume whose lines under the pointer run out to full width and light up: rewritten to fit the job."],
-    ["envelope", "An envelope whose flap swings open as the pointer nears, and a letter rises out: the cover letter."],
-    ["door", "A door that swings open as the pointer nears, with light on the floor: signed in, and left open for the next run."],
-    ["form", "A form of six fields: every field above the pointer is filled in and ticked, and Submit lights when all are done."],
-    ["steps", "Seven blocks standing as a stair, one for each state from NEW to APPLIED: every state up to the pointer rises and lights."],
+    ["magnifier", "A newspaper open at the job ads, and a desk magnifier that swings round to look where the pointer is: the search reading every posting."],
+    ["sieve", "A garden sieve over a bucket with stones caught on its mesh: it tips toward the pointer, and only what fits falls through."],
+    ["sewing", "A sewing machine stitching a seam: the stitches light along the cloth as far as the pointer, as the resume is fitted to the job."],
+    ["typewriter", "A typewriter with a letter in it: the key under the pointer goes down and its typebar flies up to the paper, writing the cover letter."],
+    ["turnstile", "A ticket gate with glass flaps: they swing open to let you through as the pointer nears, and the reader lamp lights: signed in once."],
+    ["stamp", "A date stamp beside an application form: as the pointer nears it presses down and the form is marked as sent."],
+    ["catalogue", "A card-index cabinet of seven drawers, one for each state from NEW to APPLIED: every drawer up to the pointer slides out."],
   ];
   let lib = null, show = null, current = 0;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -52,7 +52,7 @@ if (route) {
     if (!e.isIntersecting) return;
     io.disconnect();
     try {
-      const [l, d] = await Promise.all([import("./vendor/drawings-route.js?v=1"), import("./drawings.js?v=2")]);
+      const [l, d] = await Promise.all([import("./vendor/drawings-route.js?v=2"), import("./drawings.js?v=4")]);
       lib = l; show = d.stage(belt); draw(current);
     }
     catch { belt.remove(); }
