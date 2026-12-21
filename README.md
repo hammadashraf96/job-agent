@@ -200,8 +200,8 @@ When a CAPTCHA is detected, the agent:
 
 ## Site design
 
-The page in `index.html` and `style.css` uses a theme adapted from Wayfind in [Hallmark](https://github.com/Nutlope/hallmark) (MIT) and a token scale after [Astryx](https://github.com/meta/astryx) (MIT). The route's seven line drawings are original to this site and are now published as [Linework](https://hammadashraf96.github.io/linework/) (source here in `drawings-src/`), built on the engine of [Hairline](https://github.com/lucasmarkes/hairline) (MIT, license in `vendor/`); the drawings on Rules and Platforms are this site's own (see Drawings below). Fonts are self-hosted (SIL Open Font License). The route takes its structure from [Process Stepper](https://21st.dev/@floodesign/components/process-stepper-line-art) on 21st.dev.
+The page in `index.html` and `style.css` uses a theme adapted from Wayfind in [Hallmark](https://github.com/Nutlope/hallmark) (MIT) and a token scale after [Astryx](https://github.com/meta/astryx) (MIT). The line drawings on the route, Rules and Platforms are this site's own (see Drawings below). Fonts are self-hosted (SIL Open Font License). The route takes its structure from [Process Stepper](https://21st.dev/@floodesign/components/process-stepper-line-art) on 21st.dev.
 
 ## Drawings
 
-The line drawings in `vendor/drawings-rules.js` and `vendor/drawings-platforms.js` were made for this site. They are not covered by this repository's license: (c) 2026 Hammad Ashraf, all rights reserved. They are drawn on the core of [Hairline](https://github.com/lucasmarkes/hairline) by Lucas Marques, which is MIT licensed (see `vendor/hairline.LICENSE`).
+The line drawings in `vendor/drawings-route.js`, `vendor/drawings-rules.js` and `vendor/drawings-platforms.js` were made for this site. They are not covered by this repository's license: (c) 2026 Hammad Ashraf, all rights reserved. They are drawn on the core of [Hairline](https://github.com/lucasmarkes/hairline) by Lucas Marques, which is MIT licensed (see `vendor/hairline.LICENSE`).
