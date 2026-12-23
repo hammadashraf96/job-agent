@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="/job-agent/" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Not found: This route ends here</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#0c0f15" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0f15'/%3E%3Cpath d='M5 16h22' stroke='%23f3b524' stroke-width='3'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%230c0f15' stroke='%23f3b524' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="preload" href="fonts/chivo-mono.woff2" as="font" type="font/woff2" crossorigin />
+  <script>
+    // Links to the old one-page sections go to their own pages
+    const page = {"how-it-works": "route.html", "features": "rules.html", "ats": "platforms.html", "quickstart": "setup.html"}[location.hash.slice(1)];
+    if (page) location.replace(page + location.search);
+  </script>
+  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="motion.css?v=1" />
+  <style>
+    .m404-in { padding-block: clamp(48px, 9vh, 120px); display: grid; gap: var(--space-md, 16px); }
+    .m404-code { font-family: var(--font-outlier, ui-monospace, monospace); color: var(--color-accent); letter-spacing: 0.1em; }
+    .m404-cv { width: 100%; height: clamp(180px, 32vh, 320px); border: 1px solid var(--color-rule); border-radius: var(--radius-card, 8px); background: var(--color-paper-2, transparent); touch-action: none; cursor: crosshair; margin-block: var(--space-md, 16px); }
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="container">
+    <a class="brand" href="index.html">Job Agent</a>
+    <nav aria-label="Pages">
+      <a href="route.html">The route</a>
+      <a href="rules.html">Rules</a>
+      <a href="platforms.html">Platforms</a>
+      <a href="setup.html">Set up</a>
+    </nav>
+    <a class="btn" href="https://github.com/hammadashraf96/job-agent">GitHub</a>
+  </div>
+</header>
+
+<main id="main" class="m404">
+    <section class="container m404-in">
+      <p class="m404-code">404</p>
+      <h1>This route ends here</h1>
+      <p class="lead">The trail runs out at this address. Move along the line below to see where it stops, or head back.</p>
+      <canvas class="m404-cv" data-mode="tdr" aria-label="A trace you can move with the pointer"></canvas>
+      <p><a class="btn btn--primary" href="index.html">Back to the start</a></p>
+    </section>
+  </main>
+
+<footer class="footer">
+  <div class="container">
+    <p class="mast">Job Agent</p>
+    <p>Open source, MIT licensed. Built with Python, Playwright and Claude. Line drawings: our own, drawn on the <a href="https://github.com/lucasmarkes/hairline">Hairline</a> engine.</p>
+    <ul>
+      <li><a href="https://github.com/hammadashraf96/job-agent">GitHub</a></li>
+      <li><a href="https://github.com/hammadashraf96/job-agent/blob/main/LICENSE">License</a></li>
+      <li><a href="https://github.com/hammadashraf96/job-agent/blob/main/README.md">Docs</a></li>
+      <li><a href="https://hammadashraf96.github.io/">Hammad Ashraf</a></li>
+    </ul>
+  </div>
+</footer>
+  <script src="motion.js?v=1" defer></script>
+  <script src="404.js?v=1" defer></script>
+</body>
+</html>
