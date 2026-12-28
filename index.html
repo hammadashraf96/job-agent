@@ -11,17 +11,17 @@
   <meta property="og:description" content="Reads live openings from company job boards, scores them against your resume in your browser, and helps you tailor, write and fill in the application." />
   <meta property="og:url" content="https://hammadashraf96.github.io/job-agent/" />
   <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#17402d" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317402d'/%3E%3Cpath d='M6 12h20v14H6z' fill='%23f6fbf7'/%3E%3Cpath d='M6 19h20v7H6z' fill='%2396d3ae'/%3E%3Cpath d='M11 6h10v6H11z' fill='%23f49348'/%3E%3C/svg%3E" />
-  <link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=8" />
+  <meta name="theme-color" content="#cfe8f7" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b5d3b'/%3E%3Crect x='2.5' y='2.5' width='27' height='27' rx='5' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3Cpath d='M9 23 16 8l7 15M16 12v2M16 17v2M16 22v2' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E" />
+  <link rel="preload" href="fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="style.css?v=9" />
   <link rel="stylesheet" href="motion.css?v=1" />
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="container">
-    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#17402d"/><path d="M6 12h20v14H6z" fill="#f6fbf7"/><path d="M6 19h20v7H6z" fill="#96d3ae"/><path d="M11 6h10v6H11z" fill="#f49348"/></svg>Job Agent</a>
+    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0b5d3b"/><rect x="2.5" y="2.5" width="27" height="27" rx="5" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M9 23 16 8l7 15M16 12v2M16 17v2M16 22v2" fill="none" stroke="#fff" stroke-width="2.4"/></svg>Job Agent</a>
     <nav aria-label="Pages">
       <a href="index.html" aria-current="page">Run</a>
       <a href="resume.html">Resume</a>
@@ -36,10 +36,20 @@
 </header>
 
 <main id="main" data-no-motion>
-  <section class="counter">
+  <section class="counter hero">
     <div class="container">
+      <div class="hero-text">
       <h1>Find the openings your resume already fits</h1>
       <p class="lead">Job Agent reads live openings from company job boards, scores each one against your resume, then helps you tailor, write and fill in the application.</p>
+        <div class="row"><button type="button" class="btn btn--primary" id="start">Start with my resume</button><button type="button" class="btn" id="sample">Try it with a sample</button></div>
+      </div>
+      <div class="road" aria-hidden="true">
+        <svg viewBox="0 0 900 600"><path class="tar" d="M185 180 1440 808V978L75 296A120 60 0 0 1 185 180z"/><path class="kerb" d="M185 180 1440 808"/><path class="drive" d="M302 238l110-56 116 58-110 56z"/><path class="dash" d="M150 247 1440 892"/></svg>
+        <div class="garage" data-draw="garage"></div><div class="lamps" data-draw="streetlights"></div><div class="car" data-draw="car" data-still></div>
+      </div>
+    </div>
+  </section>
+  <section class="container block">
       <form id="setup" class="setup" novalidate>
         <div>
           <div class="field drop">
@@ -64,33 +74,22 @@
             <div class="field"><label for="key">Your Claude API key</label><input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…" /><small>Goes only to Anthropic, and this page forgets it when you leave. Anthropic bills you: scoring one job costs a few cents. Make a key just for this in the <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener noreferrer">Claude Console</a>, with a spending limit.</small></div>
           </details>
         </div>
-        <div class="go"><button type="submit" class="btn btn--primary">Find my matches</button><button type="button" class="btn" id="sample">Try it with a sample resume</button></div>
+        <div class="go"><button type="submit" class="btn btn--primary">Find my matches</button></div>
       </form>
-      <p class="problem" id="problem" role="alert" hidden></p>
-      <details class="fold own" id="own-box"><summary>Add a job from LinkedIn or another site</summary>
-        <p>LinkedIn has no job search that other sites may use, so you search there and bring back the ones you like. The button opens LinkedIn’s own search with your titles and first place filled in.</p>
-        <p><a class="btn" id="linkedin-search" href="https://www.linkedin.com/jobs/search/" target="_blank" rel="noopener noreferrer">Search LinkedIn</a></p>
-        <form id="own" class="own-form" novalidate>
-          <div class="two"><div class="field"><label for="own-title">Job title</label><input id="own-title" name="title" autocomplete="off" /></div><div class="field"><label for="own-company">Company</label><input id="own-company" name="company" autocomplete="off" /></div></div>
-          <div class="field"><label for="own-url">Link to the job</label><input id="own-url" name="url" type="url" autocomplete="off" placeholder="https://www.linkedin.com/jobs/view/…" /></div>
-          <div class="field"><label for="own-text">The posting</label><textarea id="own-text" name="text" rows="6" placeholder="Copy the “About the job” text and paste it here"></textarea></div>
-          <div class="row"><button type="submit" class="btn">Score this job</button><p class="small" id="own-note" role="alert"></p></div>
-        </form>
-      </details>
-    </div>
+      <p class="problem next" id="problem" role="alert" hidden></p>
   </section>
   <section class="container" id="results" aria-label="Results" hidden>
-    <div class="status">
+    <div class="status"><div class="light" id="light" data-draw="traffic" data-still></div><div class="status-body">
       <div class="status-top"><p id="state" role="status"></p>
         <div class="line"><label for="bar">Your line</label><input type="range" id="bar" min="1" max="10" step="1" /><output id="bar-out" for="bar"></output></div></div>
       <div class="bar" id="progress" aria-hidden="true"><i></i></div>
       <div class="row"><button type="button" class="btn" id="stop" hidden>Stop</button><button type="button" class="btn" id="more-jobs" hidden></button><button type="button" class="btn" id="ask-top" hidden>Have Claude score the top 10</button></div>
       <p class="problem" id="errors" hidden></p>
-    </div>
+    </div></div>
     <div class="desk" id="desk">
       <div class="list">
         <ul class="trays" id="pass" aria-label="Jobs that reach your line"></ul>
-        <div class="empty" id="none" hidden><h2>No match yet</h2><p id="none-text"></p></div>
+        <div class="empty" id="none" hidden><div class="spot" data-draw="periscope"></div><h2>No match yet</h2><p id="none-text"></p></div>
         <details class="trays-more" id="low-box" hidden><summary id="low-sum"></summary><ul class="trays" id="low"></ul></details>
         <details class="trays-more" id="out-box" hidden><summary id="out-sum"></summary><ul class="trays" id="out"></ul></details>
       </div>
@@ -102,7 +101,7 @@
 
 <footer class="footer">
   <div class="container">
-    <p>Open source, MIT licensed. Line drawings: our own, drawn on the <a href="https://github.com/lucasmarkes/hairline">Hairline</a> engine.</p>
+    <p>Open source, MIT licensed. Drawings from <a href="https://hammadashraf96.github.io/linework/">Linework</a>.</p>
     <ul>
       <li><a href="https://github.com/hammadashraf96/job-agent/blob/main/README.md">Docs</a></li>
       <li><a href="https://github.com/hammadashraf96/job-agent/blob/main/LICENSE">License</a></li>
@@ -111,7 +110,7 @@
   </div>
 </footer>
 <script src="old-links.js?v=1"></script>
-<script src="app.js?v=3" type="module"></script>
+<script src="app.js?v=4" type="module"></script>
 <script src="motion.js?v=1" defer></script>
 </body>
 </html>

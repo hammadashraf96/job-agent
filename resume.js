@@ -8,6 +8,7 @@ import { skillsIn } from "./lib/score.js";
 import { $, h, say } from "./lib/dom.js";
 import * as claude from "./lib/claude.js";
 import { ROUGH } from "./lib/sample.js";
+import { scenes } from "./drawings.js?v=5";
 
 const box = $("#resume"), paper = $("#paper"), run = visit.get("run", null), jobs = [...(run?.jobs || [])].sort((a, b) => (b.ai?.score ?? b.score) - (a.ai?.score ?? a.score));
 const COLORS = { Navy: "#1f4e79", Blue: "#2557a7", Teal: "#0f766e", Forest: "#2f6b3f", Burgundy: "#8a1f3d", Plum: "#6b3fa0", Rust: "#a34814", Charcoal: "#2b2b2b" };
@@ -43,7 +44,9 @@ $("#setup").addEventListener("submit", (e) => {
 });
 
 // --- Steps --------------------------------------------------------------------
+const show = scenes($("#step-fig"));
 function go(n) {
+  show(["resume", "microscope", "printer"][n - 1]);
   for (const b of document.querySelectorAll("[data-step]")) { const i = +b.dataset.step; b.disabled = i === 2 ? !S.report : i === 3 && !S.model; i === n ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current"); $(`#step-${i}`).hidden = i !== n; }
   if (n === 3) { size(); refit(); } scrollTo(0, 0); (n === 1 ? null : $(n === 2 ? "#verdict" : "#verdict-2"))?.focus({ preventScroll: true });
 }

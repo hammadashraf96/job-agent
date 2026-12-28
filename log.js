@@ -1,10 +1,11 @@
 // The Applications page: the list, your details, and erasing everything.
 import { saved, download, cell, eraseAll, STATES } from "./lib/store.js";
+import { hold, letGo } from "./drawings.js?v=5";
 const $ = (s) => document.querySelector(s); let only = "All";
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const day = (iso) => (iso ? new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "");
 function draw() {
-  const log = saved.get("log", []); $("#empty").hidden = !!log.length; $("#has").hidden = !log.length;
+  const log = saved.get("log", []); $("#empty").hidden = !!log.length; $("#has").hidden = !log.length; log.length ? hold($("#box"), 0.5, 0.5) : letGo($("#box")); // the mailbox stands open while there is something in it
   if (only !== "All" && !log.some((x) => x.state === only)) only = "All";
   $("#tally").replaceChildren(...["All", ...STATES].map((s) => [s, s === "All" ? log.length : log.filter((x) => x.state === s).length]).filter(([, n]) => n).map(([s, n]) => { const b = el("button", "", `${s} ${n}`); b.type = "button"; b.setAttribute("aria-pressed", s === only); b.onclick = () => { only = s; draw(); }; return b; }));
   $("#log").replaceChildren(...log.filter((x) => only === "All" || x.state === only).map((x) => {
@@ -21,5 +22,5 @@ const form = $("#details"), d = saved.get("details", {});
 for (const i of form.querySelectorAll("input")) i.value = d[i.name] || "";
 form.addEventListener("submit", (e) => e.preventDefault());
 form.addEventListener("input", () => { const ok = saved.set("details", Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, v.trim()]))); $("#saved").textContent = ok ? "Saved in this browser." : "This browser won’t let the page save. Private browsing can cause that."; });
-$("#erase").addEventListener("click", (e) => { const b = e.currentTarget; if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Yes, erase it all"; setTimeout(() => { delete b.dataset.sure; b.textContent = "Erase everything"; }, 4000); return; } eraseAll(); form.reset(); for (const i of form.querySelectorAll("input")) i.value = ""; $("#saved").textContent = "Erased."; delete b.dataset.sure; b.textContent = "Erase everything"; draw(); });
+$("#erase").addEventListener("click", (e) => { const b = e.currentTarget; if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Yes, erase it all"; hold($("#bin"), 0.5, 0.5); setTimeout(() => { letGo($("#bin")); delete b.dataset.sure; b.textContent = "Erase everything"; }, 4000); return; } eraseAll(); form.reset(); for (const i of form.querySelectorAll("input")) i.value = ""; $("#saved").textContent = "Erased."; delete b.dataset.sure; b.textContent = "Erase everything"; draw(); });
 draw();

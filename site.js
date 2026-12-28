@@ -3,24 +3,18 @@ const route = document.getElementById("route");
 if (route) {
   const stops = [...route.querySelectorAll(".stop")];
   const set = (id, text) => { document.getElementById(id).textContent = text; };
-  // One line drawing per stop, made for this site. They load when the route comes on screen.
-  const belt = document.getElementById("belt");
+  const belt = document.getElementById("belt"); let show = null, current = 0;
   const FIGURES = [
-    ["magnifier", "A newspaper open at the job ads, and a desk magnifier that swings round to look where the pointer is: the search reading every posting."],
-    ["sieve", "A garden sieve over a bucket with stones caught on its mesh: it tips toward the pointer, and only what fits falls through."],
-    ["sewing", "A sewing machine stitching a seam: the stitches light along the cloth as far as the pointer, as the resume is fitted to the job."],
-    ["typewriter", "A typewriter with a letter in it: the key under the pointer goes down and its typebar flies up to the paper, writing the cover letter."],
-    ["turnstile", "A ticket gate with glass flaps: they swing open to let you through as the pointer nears, and the reader lamp lights: signed in once."],
-    ["stamp", "A date stamp beside an application form: as the pointer nears it presses down and the form is marked as sent."],
-    ["catalogue", "A card-index cabinet of seven drawers, one for each state from NEW to APPLIED: every drawer up to the pointer slides out."],
+    ["telescope", "A telescope that turns to look where the pointer is: the search reading every posting."],
+    ["scale", "A balance that tips to one side: each job weighed against your resume."],
+    ["pencils", "A cup of pencils: the one under the pointer rises, ready to rework a line."],
+    ["envelope", "An envelope whose flap opens and a letter rises out: the cover letter."],
+    ["door", "A door that swings open as the pointer nears: signed in once."],
+    ["form", "A form whose fields fill in and tick off one after another."],
+    ["archive", "Five boxes on a shelf: the one under the pointer slides out, a record of every application."],
   ];
-  let lib = null, show = null, current = 0;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function draw(i) {
-    if (!lib) return;
-    const [name, label] = FIGURES[i];
-    show(i, (div) => lib[name](div, { theme: "dark", label, play: true }));
-  }
+  const draw = (i) => show?.(...FIGURES[i]);
 
   function go(i) {
     current = i;
@@ -51,11 +45,7 @@ if (route) {
   new IntersectionObserver(async ([e], io) => {
     if (!e.isIntersecting) return;
     io.disconnect();
-    try {
-      const [l, d] = await Promise.all([import("./vendor/drawings-route.js?v=2"), import("./drawings.js?v=4")]);
-      lib = l; show = d.stage(belt); draw(current);
-    }
-    catch { belt.remove(); }
+    try { show = (await import("./drawings.js?v=5")).scenes(belt); draw(current); } catch { belt.remove(); }
     tour.hidden = false;
     play(!still);
   }, { rootMargin: "0px" }).observe(belt);

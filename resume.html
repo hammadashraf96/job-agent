@@ -11,17 +11,17 @@
   <meta property="og:description" content="Checks your resume line by line, fits it on one page for the job you want, and saves it as a Word file. It runs in your browser." />
   <meta property="og:url" content="https://hammadashraf96.github.io/job-agent/resume.html" />
   <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#17402d" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317402d'/%3E%3Cpath d='M6 12h20v14H6z' fill='%23f6fbf7'/%3E%3Cpath d='M6 19h20v7H6z' fill='%2396d3ae'/%3E%3Cpath d='M11 6h10v6H11z' fill='%23f49348'/%3E%3C/svg%3E" />
-  <link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=8" />
+  <meta name="theme-color" content="#cfe8f7" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b5d3b'/%3E%3Crect x='2.5' y='2.5' width='27' height='27' rx='5' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3Cpath d='M9 23 16 8l7 15M16 12v2M16 17v2M16 22v2' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E" />
+  <link rel="preload" href="fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="style.css?v=9" />
   <link rel="stylesheet" href="motion.css?v=1" />
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="container">
-    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#17402d"/><path d="M6 12h20v14H6z" fill="#f6fbf7"/><path d="M6 19h20v7H6z" fill="#96d3ae"/><path d="M11 6h10v6H11z" fill="#f49348"/></svg>Job Agent</a>
+    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0b5d3b"/><rect x="2.5" y="2.5" width="27" height="27" rx="5" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M9 23 16 8l7 15M16 12v2M16 17v2M16 22v2" fill="none" stroke="#fff" stroke-width="2.4"/></svg>Job Agent</a>
     <nav aria-label="Pages">
       <a href="index.html">Run</a>
       <a href="resume.html" aria-current="page">Resume</a>
@@ -36,14 +36,15 @@
 </header>
 
 <main id="main" data-no-motion>
-  <section class="counter counter--page"><div class="container">
+  <section class="counter counter--page"><div class="container with-fig"><div>
     <h1>Build a one-page resume</h1>
     <p class="lead">Check yours line by line, fit it on one page for the job you want, and save it as Word.</p>
     <ol class="pick-tabs steps-nav" aria-label="Steps">
       <li><button type="button" data-step="1">1. Your resume</button></li>
       <li><button type="button" data-step="2" disabled>2. The report</button></li>
       <li><button type="button" data-step="3" disabled>3. The new page</button></li>
-    </ol>
+    </ol></div>
+    <div class="figure-line" id="step-fig" aria-hidden="true"></div>
   </div></section>
   <section class="container block" id="step-1" aria-label="Your resume">
     <form id="setup" class="setup" novalidate>
@@ -97,7 +98,7 @@
 
 <footer class="footer">
   <div class="container">
-    <p>Open source, MIT licensed. Line drawings: our own, drawn on the <a href="https://github.com/lucasmarkes/hairline">Hairline</a> engine.</p>
+    <p>Open source, MIT licensed. Drawings from <a href="https://hammadashraf96.github.io/linework/">Linework</a>.</p>
     <ul>
       <li><a href="https://github.com/hammadashraf96/job-agent/blob/main/README.md">Docs</a></li>
       <li><a href="https://github.com/hammadashraf96/job-agent/blob/main/LICENSE">License</a></li>
@@ -105,7 +106,7 @@
     </ul>
   </div>
 </footer>
-<script src="resume.js?v=1" type="module"></script>
+<script src="resume.js?v=2" type="module"></script>
 <script src="motion.js?v=1" defer></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/banner.svg" alt="Job Agent: finds, screens and applies to engineering jobs with Claude" width="100%"></p>
+<p align="center"><img src="docs/banner.webp" alt="Job Agent: finds, screens and applies to engineering jobs with Claude" width="100%"></p>
 
 **[Run it in your browser →](https://hammadashraf96.github.io/job-agent)** Live openings from company job boards, scored against your resume. No install, no account.
 
@@ -9,15 +9,13 @@ There are two ways to use it:
 
 | | In the browser | On your computer |
 |---|---|---|
-| Finds jobs on | Greenhouse, Lever and Ashby company boards, plus any posting you paste in | LinkedIn |
+| Finds jobs on | Greenhouse, Lever and Ashby company boards | LinkedIn |
 | Scores with | A built-in matcher, or Claude with your own key | Claude |
 | Tailors and writes | Suggests lines and a draft letter; Claude rewrites them if you add a key | Claude |
 | Resume | Checks it line by line and builds a one-page Word file | Claude rewrites the bullets of your own file |
 | Applies | You do: a bookmark types your details into the company's form | By itself, up to 10 a day |
 
 The browser version keeps your resume, details and list in your browser. If you use Claude, your resume and the posting go to Anthropic. The page never submits anything.
-
-**LinkedIn in the browser version:** LinkedIn has no job search API that outside developers can use, and it bans tools that copy its pages, which is what the LinkedIn MCP servers do. So the page opens LinkedIn's own search with your titles filled in, and scores the postings you paste back.
 
 ---
 
@@ -228,8 +226,8 @@ python test/test_agent.py   # form answers, confirmations and Claude's replies; 
 
 ## Site design
 
-The page in `index.html` and `style.css` uses a theme adapted from Wayfind in [Hallmark](https://github.com/Nutlope/hallmark) (MIT) and a token scale after [Astryx](https://github.com/meta/astryx) (MIT). The line drawings on the route, Rules and Platforms are this site's own (see Drawings below). Fonts are self-hosted (SIL Open Font License). The route takes its structure from [Process Stepper](https://21st.dev/@floodesign/components/process-stepper-line-art) on 21st.dev.
+The site is static HTML, CSS and JavaScript with no build step. Its theme, "The commute", stands Linework's color drawings on a daylight sky with road colors: yellow is the thing to press, highway-sign green says where you are. Some drawings show the state of the page: the traffic light is yellow while a search runs, green with matches and red with none, and the mailbox opens once you have saved a job. The type is [Overpass](https://github.com/RedHatOfficial/Overpass), self-hosted (SIL Open Font License, `fonts/overpass.LICENSE`). The route takes its structure from [Process Stepper](https://21st.dev/@floodesign/components/process-stepper-line-art) on 21st.dev.
 
 ## Drawings
 
-The line drawings in `vendor/drawings-route.js`, `vendor/drawings-rules.js` and `vendor/drawings-platforms.js` were made for this site. They are not covered by this repository's license: (c) 2026 Hammad Ashraf, all rights reserved. They are drawn on the core of [Hairline](https://github.com/lucasmarkes/hairline) by Lucas Marques, which is MIT licensed (see `vendor/hairline.LICENSE`).
+All 35 drawings come from [Linework](https://github.com/hammadashraf96/linework) v0.13.0 (MIT, `vendor/linework.LICENSE`), bundled in `vendor/linework.js`. Linework is drawn on the core of [Hairline](https://github.com/lucasmarkes/hairline) by Lucas Marques (MIT, `vendor/hairline.LICENSE`).

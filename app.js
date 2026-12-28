@@ -7,6 +7,7 @@ import { bookmark } from "./lib/fill.js";
 import * as claude from "./lib/claude.js";
 import { SAMPLE } from "./lib/sample.js";
 import { $, h, say } from "./lib/dom.js";
+import { hold } from "./drawings.js?v=5";
 
 const PAGE = 60; // how many postings one press reads in full
 const S = { jobs: [], queue: [], found: 0, boards: 0, open: null, tab: "Match", resume: "", status: "", docx: null, busy: null, errors: [] };
@@ -43,6 +44,7 @@ $("#pick").addEventListener("click", () => $("#file").click());
 const drop = $(".drop");
 for (const t of ["dragover", "dragleave", "drop"]) drop.addEventListener(t, (e) => { if (![...(e.dataTransfer?.types || [])].includes("Files")) return; e.preventDefault(); drop.classList.toggle("over", t === "dragover"); if (t === "drop") take(e.dataTransfer.files[0]); });
 resumeBox.addEventListener("input", () => { S.docx = null; saved.set("resume", resumeBox.value); });
+$("#start").addEventListener("click", () => { form.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); resumeBox.focus({ preventScroll: true }); });
 $("#sample").addEventListener("click", () => { resumeBox.value = SAMPLE; S.docx = null; form.requestSubmit(); });
 
 // --- Running ----------------------------------------------------------------
@@ -52,14 +54,14 @@ form.addEventListener("submit", async (e) => {
   e.preventDefault(); say("#problem", "");
   if (S.busy) return;
   const resume = resumeBox.value.trim(), picked = every.filter((b) => boxes().some((x) => x.checked && x.value === idOf(b))), links = terms(form.elements.links.value), own = links.map(readLink);
-  if (resume.length < 80) { say("#problem", "Add your resume first, or press “Try it with a sample resume”."); resumeBox.focus(); return; }
+  if (resume.length < 80) { say("#problem", "Add your resume first, or press “Try it with a sample”."); resumeBox.focus(); return; }
   if (own.includes(null)) { say("#problem", `“${links[own.indexOf(null)]}” isn’t a Greenhouse, Lever or Ashby job page.`); $("#more").open = true; form.elements.links.focus(); return; }
   const boards = [...picked, ...own.filter((b) => !picked.some((p) => idOf(p) === idOf(b)))];
   if (!boards.length) { say("#problem", "Pick at least one group of companies."); return; }
   if (resume !== SAMPLE) saved.set("resume", resume);
   const f = Object.fromEntries(["titles", "places", "status", "links"].map((k) => [k, form.elements[k].value.trim()]));
   saved.set("setup", { ...f, bar: +$("#bar").value, boards: picked.map(idOf) });
-  const stop = new AbortController(); Object.assign(S, { jobs: S.jobs.filter(isOwn).map((j) => ({ ...j, ...score(j, resume, { status: f.status }) })), queue: [], found: 0, boards: boards.length, open: null, resume, status: f.status, busy: stop, errors: [] });
+  const stop = new AbortController(); Object.assign(S, { jobs: [], queue: [], found: 0, boards: boards.length, open: null, resume, status: f.status, busy: stop, errors: [] });
   $("#results").hidden = false; $("#desk").classList.remove("reading"); draw(); $("#results").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   const titles = terms(f.titles), places = terms(f.places), per = []; let done = 0;
   progress(`Reading ${boards.length} job boards…`, 0.02);
@@ -72,21 +74,9 @@ form.addEventListener("submit", async (e) => {
   for (let i = 0; per.some((p) => i < p.length); i++) for (const p of per) if (i < p.length) S.queue.push(p[i]);
   await scan(stop);
 });
-// A posting you paste in, from LinkedIn or anywhere else. Nothing is read from those sites.
-const isOwn = (j) => j.id.startsWith("own/");
-$("#linkedin-search").addEventListener("click", (e) => { const t = terms(form.elements.titles.value), q = new URLSearchParams({ keywords: t.map((x) => (t.length > 1 ? `"${x}"` : x)).join(" OR "), location: terms(form.elements.places.value)[0] || "United States", f_TPR: "r604800" }); e.currentTarget.href = `https://www.linkedin.com/jobs/search/?${q}`; });
-$("#own").addEventListener("submit", (e) => {
-  e.preventDefault(); const f = e.currentTarget, v = Object.fromEntries([...new FormData(f)].map(([k, x]) => [k, x.trim()])), resume = resumeBox.value.trim(), no = (text, el) => { $("#own-note").textContent = text; el.focus(); };
-  if (S.busy) return no("Wait until the search has finished.", f.elements.title);
-  if (resume.length < 80) return no("Add your resume above first.", resumeBox);
-  if (!v.title) return no("Add the job title.", f.elements.title);
-  if (v.text.length < 150) return no("Paste the whole posting, not just a line of it.", f.elements.text);
-  if (v.url && !/^https:\/\/\S+$/.test(v.url)) return no("The link should start with https://", f.elements.url);
-  $("#own-note").textContent = ""; S.status = form.elements.status.value;
-  if (S.resume !== resume) { S.resume = resume; S.jobs = S.jobs.map((j) => ({ ...j, ai: null, tailored: null, ...score(j, resume, { status: S.status }) })); }
-  const j = { id: `own/${Date.now()}`, title: v.title, company: v.company || "Company not given", place: "", url: v.url, apply: v.url, text: v.text.slice(0, 20000) };
-  S.jobs.push({ ...j, ...score(j, resume, { status: S.status }) }); f.reset(); $("#results").hidden = false; summarize(); draw(); show(j.id, true); $("#results").scrollIntoView();
-});
+// The traffic light says how the search stands: yellow while it reads, green with matches, red with none.
+const LAMP = { red: 0.24, yellow: 0.37, green: 0.5 };
+const light = () => hold($("#light"), 0.5, LAMP[S.busy ? "yellow" : sorted().pass.length ? "green" : "red"]);
 async function scan(stop) {
   const mine = skillsIn(S.resume), years = yearsIn(S.resume), batch = S.queue.splice(0, PAGE), missed = []; let done = 0;
   S.busy = stop; drawSoon();
@@ -103,7 +93,7 @@ $("#stop").addEventListener("click", () => S.busy?.abort());
 $("#more-jobs").addEventListener("click", () => { if (!S.busy) scan(new AbortController()); });
 function summarize() {
   const { pass } = sorted(), n = S.jobs.length;
-  progress(n && !S.found ? `${pass.length} of ${n} scored jobs reach your line.` : n ? `${pass.length} of ${n} scored jobs reach your line, from ${S.found.toLocaleString("en-US")} openings at ${S.boards} ${S.boards === 1 ? "company" : "companies"}.` : S.found ? `None of ${S.found.toLocaleString("en-US")} openings match that search.` : "No openings read.", null);
+  progress(n ? `${pass.length} of ${n} scored jobs reach your line, from ${S.found.toLocaleString("en-US")} openings at ${S.boards} ${S.boards === 1 ? "company" : "companies"}.` : S.found ? `None of ${S.found.toLocaleString("en-US")} openings match that search.` : "No openings read.", null);
 }
 const keep = () => visit.set("run", { jobs: S.jobs, found: S.found, boards: S.boards, resume: S.resume, status: S.status, open: S.open });
 
@@ -118,7 +108,7 @@ function draw() {
   $("#low").replaceChildren(...low.map((j) => row(j, "low"))); $("#out").replaceChildren(...out.map((j) => row(j, "low")));
   $("#low-box").hidden = !low.length; $("#low-sum").textContent = `${low.length} below your line`; $("#out-box").hidden = !out.length; $("#out-sum").textContent = `${out.length} ruled out by work status`;
   $("#none").hidden = !!S.busy || !!pass.length; $("#none-text").textContent = S.jobs.length ? "Nothing reaches your line yet. Lower it, add companies, or look below." : "Try a broader title such as “engineer”, clear the place, or add more companies.";
-  $("#stop").hidden = !S.busy; $("#more-jobs").hidden = !!S.busy || !S.queue.length; $("#more-jobs").textContent = `Score ${Math.min(PAGE, S.queue.length)} more of ${S.queue.length}`;
+  light(); $("#stop").hidden = !S.busy; $("#more-jobs").hidden = !!S.busy || !S.queue.length; $("#more-jobs").textContent = `Score ${Math.min(PAGE, S.queue.length)} more of ${S.queue.length}`;
   $("#ask-top").hidden = !!S.busy || !key() || !pass.some((j) => !j.ai); say("#errors", S.errors.length ? `${S.errors.join(". ")}.` : "");
   if (focus) document.querySelector(`.job[data-id="${CSS.escape(focus)}"]`)?.focus({ preventScroll: true });
 }
