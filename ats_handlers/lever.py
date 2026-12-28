@@ -61,11 +61,7 @@ class LeverHandler(BaseATSHandler):
             )
             if submit:
                 await submit.click()
-                await asyncio.sleep(3)
-                page_text = (await self.page.inner_text("body")).lower()
-                if any(x in page_text for x in ["thank you", "submitted", "received", "application"]):
-                    logger.info("[Lever] Application submitted!")
-                    return True
+                return await self._confirmed()
 
             logger.error("[Lever] No submit button found.")
             return False
@@ -91,9 +87,9 @@ class LeverHandler(BaseATSHandler):
 
                 if select:
                     if "sponsorship" in label_text:
-                        await select.select_option(label="Yes" if p["requires_sponsorship"] else "No")
+                        await self._choose(select, self.sponsorship)
                     elif "authorized" in label_text:
-                        await select.select_option(label="Yes")
+                        await self._choose(select, self.authorized)
                 elif inp:
                     if "salary" in label_text:
                         await inp.fill(p["desired_salary"])

@@ -5,7 +5,7 @@ Common at: Celestica, Jabil, many large semiconductor companies
 
 import asyncio
 import logging
-from .base import BaseATSHandler
+from .base import BaseATSHandler, CONFIRMED
 
 logger = logging.getLogger(__name__)
 
@@ -37,12 +37,12 @@ class ICIMSHandler(BaseATSHandler):
                 if await self._is_captcha_present():
                     raise RuntimeError("CAPTCHA_DETECTED")
 
-                body_text = (await self.page.inner_text("body")).lower()
-
-                if any(x in body_text for x in ["thank you", "submitted", "application received"]):
+                body_text = await self.page.inner_text("body")
+                if CONFIRMED.search(body_text):
                     logger.info("[iCIMS] Submitted!")
                     return True
 
+                body_text = body_text.lower()
                 if "personal information" in body_text or "contact" in body_text:
                     await self._fill_personal()
                 elif "resume" in body_text or "attachment" in body_text:
@@ -82,12 +82,10 @@ class ICIMSHandler(BaseATSHandler):
                 await self._safe_fill(sel.strip(), val)
 
         # Work authorization dropdowns
-        auth_sel = await self.page.query_selector("select[id*='auth' i], select[id*='sponsor' i]")
-        if auth_sel:
-            try:
-                await auth_sel.select_option(label="Yes")
-            except Exception:
-                pass
+        for word, answer in (("sponsor", self.sponsorship), ("auth", self.authorized)):
+            sel = await self.page.query_selector(f"select[id*='{word}' i]")
+            if sel:
+                await self._choose(sel, answer)
 
     async def _upload_resume_icims(self):
         file_input = await self.page.query_selector(
@@ -101,9 +99,7 @@ class ICIMSHandler(BaseATSHandler):
     async def _fill_generic_questions(self):
         p = self.profile
         # Work auth radios
-        await self._handle_yes_no_radio("authorized", "Yes")
-        await self._handle_yes_no_radio("sponsorship", "Yes" if p["requires_sponsorship"] else "No")
-        await self._handle_yes_no_radio("require sponsorship", "Yes" if p["requires_sponsorship"] else "No")
+        await self._work_auth_radios()
 
         # Text fields by label
         await self._fill_by_label("Desired Salary", p["desired_salary"])

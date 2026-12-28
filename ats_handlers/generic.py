@@ -94,8 +94,7 @@ class GenericHandler(BaseATSHandler):
                     break
 
             # Work auth
-            await self._handle_yes_no_radio("authorized", "Yes")
-            await self._handle_yes_no_radio("sponsorship", "Yes" if p["requires_sponsorship"] else "No")
+            await self._work_auth_radios()
 
             # Submit
             submit_selectors = [
@@ -111,9 +110,7 @@ class GenericHandler(BaseATSHandler):
                     is_disabled = await btn.get_attribute("disabled")
                     if not is_disabled:
                         await btn.click()
-                        await asyncio.sleep(3)
-                        logger.info("[Generic] Submit clicked.")
-                        return True
+                        return await self._confirmed()
 
             logger.warning("[Generic] No submit button found.")
             return False

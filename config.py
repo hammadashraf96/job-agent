@@ -53,8 +53,8 @@ LOG_FILE = "logs/agent.log"
 CV_VERSIONS_DIR = "data/cv_versions"
 
 # ── Claude API ───────────────────────────────────────────────────────────────
-ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY", "")
-CLAUDE_MODEL = "claude-opus-4-6"
+ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY", "")   # empty: uses `ant auth login`
+CLAUDE_MODEL = "claude-opus-5-6"
 CV_OPTIMIZE = True                  # Rewrite resume bullets per JD
 GENERATE_COVER_LETTER = True        # Generate custom cover letter per job
 

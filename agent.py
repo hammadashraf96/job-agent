@@ -13,6 +13,7 @@ from playwright.async_api import async_playwright, TimeoutError as PWTimeout
 import config
 from profile import PROFILE
 from core.job_tracker import JobTracker
+from core.claude import problem
 from core.screener import Screener
 from core.resume_parser import get_resume_text
 from core.google_auth import try_google_signin_on_page, click_google_signin
@@ -34,7 +35,7 @@ def load_credentials() -> dict:
     if not path.exists():
         raise FileNotFoundError(
             f"Credentials file not found: {path}\n"
-            "Please edit data/credentials.csv with your email and password."
+            "Copy data/credentials.csv.example to data/credentials.csv and fill it in."
         )
     with open(path, newline="", encoding="utf-8") as f:
         for row in csv.DictReader(f):
@@ -59,12 +60,9 @@ class JobAgent:
         self.tracker = JobTracker(config.DB_FILE)
         self.optimizer = CVOptimizer(config.ANTHROPIC_API_KEY, config.CLAUDE_MODEL)
         self.resume_text = get_resume_text(config.RESUME_PDF, config.RESUME_DOCX)
-        self.screener = Screener(config.ANTHROPIC_API_KEY, config.CLAUDE_MODEL, self.resume_text)
+        self.screener = Screener(config.ANTHROPIC_API_KEY, config.CLAUDE_MODEL, self.resume_text, PROFILE)
         self.log_cb = log_callback
         self.config = config
-
-        if not config.ANTHROPIC_API_KEY:
-            logger.warning("ANTHROPIC_API_KEY not set — screening/CV-optimize disabled.")
 
     def _log(self, msg: str, level: str = "info"):
         getattr(logger, level)(msg)
@@ -82,7 +80,17 @@ class JobAgent:
             return
 
         self._log(f"Starting daily run. Applied today: {applied_today}. Targeting {remaining} more.")
-        creds = load_credentials()
+
+        # Stop here, with a plain reason, rather than partway through with a browser open
+        why = "" if self.resume_text else f"No resume text found. Put your resume at {config.RESUME_PDF} or {config.RESUME_DOCX}."
+        try:
+            creds = load_credentials()
+        except FileNotFoundError as e:
+            why = why or str(e)
+        why = why or problem(self.screener.client)
+        if why:
+            self._log(why, "error")
+            return
 
         async with async_playwright() as pw:
             browser = await pw.chromium.launch(
@@ -179,14 +187,14 @@ class JobAgent:
 
         # Generate cover letter
         cover_letter = ""
-        if config.GENERATE_COVER_LETTER and config.ANTHROPIC_API_KEY:
+        if config.GENERATE_COVER_LETTER:
             cover_letter = self.optimizer.generate_cover_letter(
                 PROFILE, job["title"], job["company"], job.get("description", "")
             )
 
         # Optimize CV
         cv_path = config.RESUME_PDF
-        if config.CV_OPTIMIZE and config.ANTHROPIC_API_KEY:
+        if config.CV_OPTIMIZE:
             result = self.optimizer.optimize_resume(
                 self.resume_text, job.get("description", "")
             )
@@ -199,6 +207,7 @@ class JobAgent:
                     config.CV_VERSIONS_DIR,
                 )
                 if saved:
+                    cv_path = saved  # send the tailored version
                     self.tracker.update_status(job["job_id"], "CV_OPTIMIZED", cv_version_path=saved)
 
         # Open new tab for application
@@ -232,7 +241,7 @@ class JobAgent:
                 self.tracker.mark_applied(job["job_id"])
                 return True
             else:
-                self.tracker.mark_failed(job["job_id"], "Handler returned False")
+                self.tracker.mark_failed(job["job_id"], "No confirmation from the site; check it by hand")
                 return False
 
         except RuntimeError as e:
@@ -251,7 +260,7 @@ class JobAgent:
                         return True
                 except Exception:
                     pass
-                self.tracker.mark_failed(job["job_id"], "CAPTCHA not resolved")
+                self.tracker.update_status(job["job_id"], "CAPTCHA_BLOCKED", error_msg="CAPTCHA not solved in time")
                 return False
             raise
 
