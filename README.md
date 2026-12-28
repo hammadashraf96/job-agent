@@ -230,4 +230,4 @@ The site is static HTML, CSS and JavaScript with no build step. Its theme, "The 
 
 ## Drawings
 
-All 35 drawings come from [Linework](https://github.com/hammadashraf96/linework) v0.13.2 (MIT, `vendor/linework.LICENSE`), bundled in `vendor/linework.js`. Linework is drawn on the core of [Hairline](https://github.com/lucasmarkes/hairline) by Lucas Marques (MIT, `vendor/hairline.LICENSE`).
+All 35 drawings come from [Linework](https://github.com/hammadashraf96/linework) v0.13.3 (MIT, `vendor/linework.LICENSE`), bundled in `vendor/linework.js`. Linework is drawn on the core of [Hairline](https://github.com/lucasmarkes/hairline) by Lucas Marques (MIT, `vendor/hairline.LICENSE`).
