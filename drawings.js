@@ -1,7 +1,7 @@
 /* Linework's color drawings on this site. One file, vendor/linework.js, loads when the first drawing comes near the screen.
    draw(el, name, label): one drawing. stage(el): show(key, mount) turns one drawing into the next. hold(el, x, y): keeps an unseen
    pointer at a place in a drawing, so it can show a state (a light on green, a lid open) and still answer a real pointer. */
-let lib; const load = () => (lib ??= import("./vendor/linework.js?v=1"));
+let lib; const load = () => (lib ??= import("./vendor/linework.js?v=2"));
 const paint = { color: true, theme: "light" };
 export const near = (el, run) => new IntersectionObserver(async ([e], io) => { if (!e.isIntersecting) return; io.disconnect(); try { await run(await load()); } catch { el.remove(); } }, { rootMargin: "200px" }).observe(el); // no drawing rather than a broken box
 export const draw = (el, name, label = "", play = true) => new Promise((ok) => near(el, (l) => { l[name](el, { ...paint, label, play }); if (el.held) push(el); ok(el); }));

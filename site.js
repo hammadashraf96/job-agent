@@ -45,7 +45,7 @@ if (route) {
   new IntersectionObserver(async ([e], io) => {
     if (!e.isIntersecting) return;
     io.disconnect();
-    try { show = (await import("./drawings.js?v=5")).scenes(belt); draw(current); } catch { belt.remove(); }
+    try { show = (await import("./drawings.js?v=6")).scenes(belt); draw(current); } catch { belt.remove(); }
     tour.hidden = false;
     play(!still);
   }, { rootMargin: "0px" }).observe(belt);

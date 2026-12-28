@@ -8,7 +8,7 @@ import { skillsIn } from "./lib/score.js";
 import { $, h, say } from "./lib/dom.js";
 import * as claude from "./lib/claude.js";
 import { ROUGH } from "./lib/sample.js";
-import { scenes } from "./drawings.js?v=5";
+import { scenes } from "./drawings.js?v=6";
 
 const box = $("#resume"), paper = $("#paper"), run = visit.get("run", null), jobs = [...(run?.jobs || [])].sort((a, b) => (b.ai?.score ?? b.score) - (a.ai?.score ?? a.score));
 const COLORS = { Navy: "#1f4e79", Blue: "#2557a7", Teal: "#0f766e", Forest: "#2f6b3f", Burgundy: "#8a1f3d", Plum: "#6b3fa0", Rust: "#a34814", Charcoal: "#2b2b2b" };

@@ -1,6 +1,6 @@
 // The Applications page: the list, your details, and erasing everything.
 import { saved, download, cell, eraseAll, STATES } from "./lib/store.js";
-import { hold, letGo } from "./drawings.js?v=5";
+import { hold, letGo } from "./drawings.js?v=6";
 const $ = (s) => document.querySelector(s); let only = "All";
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const day = (iso) => (iso ? new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "");
