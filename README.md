@@ -9,12 +9,15 @@ There are two ways to use it:
 
 | | In the browser | On your computer |
 |---|---|---|
-| Finds jobs on | Greenhouse, Lever and Ashby company boards | LinkedIn |
+| Finds jobs on | Greenhouse, Lever and Ashby company boards, plus any posting you paste in | LinkedIn |
 | Scores with | A built-in matcher, or Claude with your own key | Claude |
 | Tailors and writes | Suggests lines and a draft letter; Claude rewrites them if you add a key | Claude |
+| Resume | Checks it line by line and builds a one-page Word file | Claude rewrites the bullets of your own file |
 | Applies | You do: a bookmark types your details into the company's form | By itself, up to 10 a day |
 
 The browser version keeps your resume, details and list in your browser. If you use Claude, your resume and the posting go to Anthropic. The page never submits anything.
+
+**LinkedIn in the browser version:** LinkedIn has no job search API that outside developers can use, and it bans tools that copy its pages, which is what the LinkedIn MCP servers do. So the page opens LinkedIn's own search with your titles filled in, and scores the postings you paste back.
 
 ---
 
@@ -213,7 +216,7 @@ When a CAPTCHA is detected, the agent:
 ## Tests
 
 ```bash
-node --test test/*.mjs      # the browser version's scoring, links and files
+node --test test/*.mjs      # the browser version's scoring, links, resume builder and files
 python test/test_agent.py   # form answers, confirmations and Claude's replies; applies nowhere
 ```
 

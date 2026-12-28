@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; connect-src 'self' https://api.anthropic.com; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume builder: check it, fit it on one page | Job Agent</title>
+  <meta name="description" content="Checks your resume line by line, fits it on one page for the job you want, and saves it as a Word file. It runs in your browser." />
+  <link rel="canonical" href="https://hammadashraf96.github.io/job-agent/resume.html" />
+  <meta property="og:title" content="Resume builder: check it, fit it on one page | Job Agent" />
+  <meta property="og:description" content="Checks your resume line by line, fits it on one page for the job you want, and saves it as a Word file. It runs in your browser." />
+  <meta property="og:url" content="https://hammadashraf96.github.io/job-agent/resume.html" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#17402d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317402d'/%3E%3Cpath d='M6 12h20v14H6z' fill='%23f6fbf7'/%3E%3Cpath d='M6 19h20v7H6z' fill='%2396d3ae'/%3E%3Cpath d='M11 6h10v6H11z' fill='%23f49348'/%3E%3C/svg%3E" />
+  <link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="style.css?v=8" />
+  <link rel="stylesheet" href="motion.css?v=1" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="container">
+    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#17402d"/><path d="M6 12h20v14H6z" fill="#f6fbf7"/><path d="M6 19h20v7H6z" fill="#96d3ae"/><path d="M11 6h10v6H11z" fill="#f49348"/></svg>Job Agent</a>
+    <nav aria-label="Pages">
+      <a href="index.html">Run</a>
+      <a href="resume.html" aria-current="page">Resume</a>
+      <a href="applications.html">Applications</a>
+      <a href="route.html">How it works</a>
+      <a href="rules.html">Rules</a>
+      <a href="platforms.html">Platforms</a>
+      <a href="setup.html">Desktop</a>
+    </nav>
+    <a class="btn" href="https://github.com/hammadashraf96/job-agent">GitHub</a>
+  </div>
+</header>
+
+<main id="main" data-no-motion>
+  <section class="counter counter--page"><div class="container">
+    <h1>Build a one-page resume</h1>
+    <p class="lead">Check yours line by line, fit it on one page for the job you want, and save it as Word.</p>
+    <ol class="pick-tabs steps-nav" aria-label="Steps">
+      <li><button type="button" data-step="1">1. Your resume</button></li>
+      <li><button type="button" data-step="2" disabled>2. The report</button></li>
+      <li><button type="button" data-step="3" disabled>3. The new page</button></li>
+    </ol>
+  </div></section>
+  <section class="container block" id="step-1" aria-label="Your resume">
+    <form id="setup" class="setup" novalidate>
+      <div>
+        <div class="field drop"><label for="resume">Your resume</label><textarea id="resume" spellcheck="false" placeholder="Paste it here, or drop a Word, PDF or text file" aria-describedby="resume-note"></textarea></div>
+        <div class="row"><button type="button" class="btn" id="pick">Choose a file</button><input type="file" id="file" accept=".docx,.pdf,.txt,.md" hidden /><p class="small" id="file-note" role="status"></p></div>
+        <p class="small" id="resume-note">The same resume as on the Run page. It stays in this browser unless you use Claude, and then it goes only to Anthropic.</p>
+      </div>
+      <div>
+        <div class="field"><label for="job">Which job is it for?</label><select id="job"><option value="">No particular job</option><option value="paste">A posting I’ll paste in</option></select><small id="job-note"></small></div>
+        <div class="field" id="posting-box" hidden><label for="posting">The posting</label><textarea id="posting" rows="6"></textarea></div>
+        <div class="two">
+          <div class="field"><label for="linkedin">LinkedIn link</label><input id="linkedin" autocomplete="off" placeholder="linkedin.com/in/yourname" /></div>
+          <div class="field"><label for="portfolio">Website or GitHub link</label><input id="portfolio" autocomplete="off" placeholder="yourname.github.io" /></div>
+          <div class="field"><label for="auth">Work authorization</label><input id="auth" autocomplete="off" placeholder="Leave empty to keep it off" /><small>Shown at the top of the resume</small></div>
+          <div class="field"><label for="ats">Applying through</label><select id="ats"><option>Any ATS</option><option>Greenhouse</option><option>Lever</option><option>Ashby</option><option>Workday</option><option>iCIMS</option><option>SmartRecruiters</option></select></div>
+        </div>
+      </div>
+      <div class="go"><button type="submit" class="btn btn--primary">Check my resume</button><button type="button" class="btn" id="sample">Try it with a rough sample</button></div>
+    </form>
+    <p class="problem next" id="problem" role="alert" hidden></p>
+  </section>
+  <section class="container block" id="step-2" aria-label="The report" hidden>
+    <div class="report-top"><div id="score"></div><div><h2 id="verdict" tabindex="-1"></h2><p id="tally"></p><div class="fill" id="fill"></div></div></div>
+    <div class="ways">
+      <div><h3>Lay it out yourself</h3><p>Sorts your own lines into a one-page layout. You fix the wording on the page.</p><button type="button" class="btn" id="plain">Lay it out</button></div>
+      <div><h3>Rebuild it with Claude</h3><p>Rewrites your lines to meet the rules, using only what your resume says.</p>
+        <label class="tick"><input type="checkbox" id="slots" checked /><span>Leave a marked gap, like [X%], where a number would help</span></label>
+        <label class="tick"><input type="checkbox" id="enrich" /><span>Suggest usual duties for my job titles, highlighted for me to confirm</span></label>
+        <div class="field"><label for="key">Your Claude API key</label><input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…" /><small>Goes only to Anthropic, and this page forgets it when you leave. Anthropic bills you: a rebuild usually costs under 25 cents. Make a key in the <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener noreferrer">Claude Console</a>, with a spending limit.</small></div>
+        <button type="button" class="btn btn--primary" id="rebuild">Rebuild with Claude</button><p class="small" id="rebuild-note" role="status"></p></div>
+    </div>
+    <h2 class="next">What to fix</h2>
+    <ul class="rules" id="report"></ul>
+    <details class="trays-more" id="fine-box"><summary id="fine-sum"></summary><ul class="rules" id="fine"></ul></details>
+  </section>
+  <section class="container block" id="step-3" aria-label="The new page" hidden>
+    <div class="bench">
+      <div class="stage" id="stage"><div class="paper-box" id="paper-box"><div class="paper" id="paper" aria-label="Your resume. Click any text to edit it." role="group"></div></div></div>
+      <div class="side-desk">
+        <div class="side-top"><div id="score-2"></div><div><h2 id="verdict-2" tabindex="-1"></h2><div class="fill" id="fill-2"></div><p class="small" id="fit-note"></p></div></div>
+        <div class="row"><button type="button" class="btn btn--primary" id="save">Download as Word</button><button type="button" class="btn" id="copy">Copy text</button><button type="button" class="btn" id="undo" hidden>Undo</button><button type="button" class="btn" id="larger" aria-pressed="false">Larger page</button></div>
+        <p class="small" id="save-note" role="status">Click any text on the page to edit it.</p>
+        <div class="tabs" role="tablist" aria-label="Tools" id="tools"></div>
+        <div class="panel" id="panel" role="tabpanel"></div>
+      </div>
+    </div>
+  </section>
+  <noscript><p class="container">The builder needs JavaScript.</p></noscript>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>Open source, MIT licensed. Line drawings: our own, drawn on the <a href="https://github.com/lucasmarkes/hairline">Hairline</a> engine.</p>
+    <ul>
+      <li><a href="https://github.com/hammadashraf96/job-agent/blob/main/README.md">Docs</a></li>
+      <li><a href="https://github.com/hammadashraf96/job-agent/blob/main/LICENSE">License</a></li>
+      <li><a href="https://hammadashraf96.github.io/">Hammad Ashraf</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="resume.js?v=1" type="module"></script>
+<script src="motion.js?v=1" defer></script>
+</body>
+</html>

@@ -6,10 +6,8 @@ import { readResume, makeDocx, editDocx } from "./lib/docx.js";
 import { bookmark } from "./lib/fill.js";
 import * as claude from "./lib/claude.js";
 import { SAMPLE } from "./lib/sample.js";
+import { $, h, say } from "./lib/dom.js";
 
-const $ = (s) => document.querySelector(s);
-/** h("li", { class: "x", onclick }, "text", node): text always goes in as text, never as HTML. */
-const h = (tag, props = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(props)) { if (v === false || v == null) continue; if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else if (k === "value") e.value = v; else e.setAttribute(k, v === true ? "" : v); } e.append(...kids.flat().filter((k) => k != null && k !== false)); return e; };
 const PAGE = 60; // how many postings one press reads in full
 const S = { jobs: [], queue: [], found: 0, boards: 0, open: null, tab: "Match", resume: "", status: "", docx: null, busy: null, errors: [] };
 const form = $("#setup"), resumeBox = $("#resume");
@@ -35,7 +33,6 @@ function syncGroups() {
 syncGroups();
 $("#groups").addEventListener("change", (e) => { const ids = BOARDS[e.target.dataset.group].map(idOf); boxes().forEach((b) => { if (ids.includes(b.value)) b.checked = e.target.checked; }); syncGroups(); });
 $("#names").addEventListener("change", syncGroups);
-const say = (el, text) => { $(el).textContent = text || ""; $(el).hidden = !text; };
 async function take(file) {
   if (!file) return; say("#problem", ""); $("#file-note").textContent = `Reading ${file.name}…`;
   try { const r = await readResume(file); resumeBox.value = r.text; S.docx = r.docx ? { buf: r.docx, text: r.text } : null; $("#file-note").textContent = `Read ${file.name}. Check the text above.`; saved.set("resume", r.text); }
@@ -62,7 +59,7 @@ form.addEventListener("submit", async (e) => {
   if (resume !== SAMPLE) saved.set("resume", resume);
   const f = Object.fromEntries(["titles", "places", "status", "links"].map((k) => [k, form.elements[k].value.trim()]));
   saved.set("setup", { ...f, bar: +$("#bar").value, boards: picked.map(idOf) });
-  const stop = new AbortController(); Object.assign(S, { jobs: [], queue: [], found: 0, boards: boards.length, open: null, resume, status: f.status, busy: stop, errors: [] });
+  const stop = new AbortController(); Object.assign(S, { jobs: S.jobs.filter(isOwn).map((j) => ({ ...j, ...score(j, resume, { status: f.status }) })), queue: [], found: 0, boards: boards.length, open: null, resume, status: f.status, busy: stop, errors: [] });
   $("#results").hidden = false; $("#desk").classList.remove("reading"); draw(); $("#results").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   const titles = terms(f.titles), places = terms(f.places), per = []; let done = 0;
   progress(`Reading ${boards.length} job boards…`, 0.02);
@@ -74,6 +71,21 @@ form.addEventListener("submit", async (e) => {
   // take turns between companies, so one big board can't use up the first page
   for (let i = 0; per.some((p) => i < p.length); i++) for (const p of per) if (i < p.length) S.queue.push(p[i]);
   await scan(stop);
+});
+// A posting you paste in, from LinkedIn or anywhere else. Nothing is read from those sites.
+const isOwn = (j) => j.id.startsWith("own/");
+$("#linkedin-search").addEventListener("click", (e) => { const t = terms(form.elements.titles.value), q = new URLSearchParams({ keywords: t.map((x) => (t.length > 1 ? `"${x}"` : x)).join(" OR "), location: terms(form.elements.places.value)[0] || "United States", f_TPR: "r604800" }); e.currentTarget.href = `https://www.linkedin.com/jobs/search/?${q}`; });
+$("#own").addEventListener("submit", (e) => {
+  e.preventDefault(); const f = e.currentTarget, v = Object.fromEntries([...new FormData(f)].map(([k, x]) => [k, x.trim()])), resume = resumeBox.value.trim(), no = (text, el) => { $("#own-note").textContent = text; el.focus(); };
+  if (S.busy) return no("Wait until the search has finished.", f.elements.title);
+  if (resume.length < 80) return no("Add your resume above first.", resumeBox);
+  if (!v.title) return no("Add the job title.", f.elements.title);
+  if (v.text.length < 150) return no("Paste the whole posting, not just a line of it.", f.elements.text);
+  if (v.url && !/^https:\/\/\S+$/.test(v.url)) return no("The link should start with https://", f.elements.url);
+  $("#own-note").textContent = ""; S.status = form.elements.status.value;
+  if (S.resume !== resume) { S.resume = resume; S.jobs = S.jobs.map((j) => ({ ...j, ai: null, tailored: null, ...score(j, resume, { status: S.status }) })); }
+  const j = { id: `own/${Date.now()}`, title: v.title, company: v.company || "Company not given", place: "", url: v.url, apply: v.url, text: v.text.slice(0, 20000) };
+  S.jobs.push({ ...j, ...score(j, resume, { status: S.status }) }); f.reset(); $("#results").hidden = false; summarize(); draw(); show(j.id, true); $("#results").scrollIntoView();
 });
 async function scan(stop) {
   const mine = skillsIn(S.resume), years = yearsIn(S.resume), batch = S.queue.splice(0, PAGE), missed = []; let done = 0;
@@ -91,7 +103,7 @@ $("#stop").addEventListener("click", () => S.busy?.abort());
 $("#more-jobs").addEventListener("click", () => { if (!S.busy) scan(new AbortController()); });
 function summarize() {
   const { pass } = sorted(), n = S.jobs.length;
-  progress(n ? `${pass.length} of ${n} scored jobs reach your line, from ${S.found.toLocaleString("en-US")} openings at ${S.boards} ${S.boards === 1 ? "company" : "companies"}.` : S.found ? `None of ${S.found.toLocaleString("en-US")} openings match that search.` : "No openings read.", null);
+  progress(n && !S.found ? `${pass.length} of ${n} scored jobs reach your line.` : n ? `${pass.length} of ${n} scored jobs reach your line, from ${S.found.toLocaleString("en-US")} openings at ${S.boards} ${S.boards === 1 ? "company" : "companies"}.` : S.found ? `None of ${S.found.toLocaleString("en-US")} openings match that search.` : "No openings read.", null);
 }
 const keep = () => visit.set("run", { jobs: S.jobs, found: S.found, boards: S.boards, resume: S.resume, status: S.status, open: S.open });
 
@@ -159,6 +171,7 @@ function resumeTab(j) {
     j.tailored ? h("section", {}, h("h3", {}, "Claude’s rewording"), h("p", { class: "small" }, "Untick any line that isn’t true or doesn’t sound like you."), j.tailored.length ? h("ul", { class: "lines" }, j.tailored.map((t) => h("li", {}, h("label", {}, h("input", { type: "checkbox", checked: t.on !== false, onchange: (e) => { t.on = e.target.checked; keep(); } }), h("span", {}, t.to, h("del", {}, `Was: ${t.from}`), t.adds.length ? h("span", { class: "adds" }, `Check this: ${t.adds.join(", ")} isn’t in your original line.`) : null))))) : h("p", {}, "Claude would leave your lines as they are for this job."), h("button", { type: "button", class: "btn btn--primary", onclick: save }, "Download as Word"), h("p", { class: "small" }, S.docx?.text === S.resume ? "Keeps your own Word file’s layout." : "A plain one-column Word file.")) : null,
     h("section", {}, h("h3", {}, "Lead with these lines"), best.length ? [h("p", { class: "small" }, "Your own lines that share the most with this posting. Move them to the top."), h("ul", { class: "lines" }, best.map((l) => h("li", {}, l)))] : h("p", {}, "None of your lines name a skill from this posting.")),
     j.missing.length ? h("section", {}, h("h3", {}, "Worth adding, if it’s true"), tags(j.missing.slice(0, 8), "miss")) : null,
+    h("section", {}, h("h3", {}, "Or build a one-page resume for this job"), h("p", {}, "The resume builder checks yours line by line against this posting, fits it on one page and saves it as Word."), h("a", { class: "btn", href: `resume.html?job=${encodeURIComponent(j.id)}` }, "Open the builder")),
     j.tailored ? null : key() ? asks("Reword my lines with Claude", j, async () => { j.tailored = await claude.tailor(key(), j, S.resume); }) : needKey("rewords your lines in the posting’s terms, using only facts already there, and you download the result as Word"),
   ];
 }
