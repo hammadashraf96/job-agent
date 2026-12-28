@@ -18,9 +18,10 @@ function draw() {
   }));
 }
 $("#csv").addEventListener("click", () => { const cols = ["title", "company", "place", "score", "state", "added", "applied", "url"]; download(new Blob(["\ufeff" + [cols, ...saved.get("log", []).map((x) => cols.map((c) => (c === "added" || c === "applied" ? (x[c] || "").slice(0, 10) : x[c])))].map((r) => r.map(cell).join(",")).join("\r\n")], { type: "text/csv" }), "applications.csv"); });
-const form = $("#details"), d = saved.get("details", {});
-for (const i of form.querySelectorAll("input")) i.value = d[i.name] || "";
+const form = $("#details");
+function fill() { const d = saved.get("details", {}); for (const i of form.querySelectorAll("input")) if (i.value !== (d[i.name] || "")) i.value = d[i.name] || ""; }
+fill(); addEventListener("job-agent:pulled", (e) => { e.preventDefault(); fill(); draw(); });
 form.addEventListener("submit", (e) => e.preventDefault());
-form.addEventListener("input", () => { const ok = saved.set("details", Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, v.trim()]))); $("#saved").textContent = ok ? "Saved in this browser." : "This browser won’t let the page save. Private browsing can cause that."; });
+form.addEventListener("input", () => { const ok = saved.set("details", Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, v.trim()]))); $("#saved").textContent = ok ? "Saved." : "This browser won’t let the page save. Private browsing can cause that."; });
 $("#erase").addEventListener("click", (e) => { const b = e.currentTarget; if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Yes, erase it all"; hold($("#bin"), 0.5, 0.5); setTimeout(() => { letGo($("#bin")); delete b.dataset.sure; b.textContent = "Erase everything"; }, 4000); return; } eraseAll(); form.reset(); for (const i of form.querySelectorAll("input")) i.value = ""; $("#saved").textContent = "Erased."; delete b.dataset.sure; b.textContent = "Erase everything"; draw(); });
 draw();

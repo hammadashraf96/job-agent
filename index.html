@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; connect-src 'self' https://boards-api.greenhouse.io https://api.lever.co https://api.ashbyhq.com https://api.smartrecruiters.com https://apply.workable.com https://api.anthropic.com; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; connect-src 'self' https://boards-api.greenhouse.io https://api.lever.co https://api.ashbyhq.com https://api.smartrecruiters.com https://apply.workable.com https://api.anthropic.com https://ruxkczmjijtrdjuedgiy.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Job Agent: find the openings your resume already fits</title>
@@ -14,7 +14,7 @@
   <meta name="theme-color" content="#cfe8f7" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b5d3b'/%3E%3Crect x='2.5' y='2.5' width='27' height='27' rx='5' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3Cpath d='M9 23 16 8l7 15M16 12v2M16 17v2M16 22v2' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E" />
   <link rel="preload" href="fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=11" />
+  <link rel="stylesheet" href="style.css?v=12" />
   <link rel="stylesheet" href="motion.css?v=1" />
 </head>
 <body>
@@ -57,7 +57,7 @@
             <textarea id="resume" name="resume" spellcheck="false" placeholder="Paste it here, or drop a Word, PDF or text file" aria-describedby="resume-note"></textarea>
           </div>
           <div class="row"><button type="button" class="btn" id="pick">Choose a file</button><input type="file" id="file" accept=".docx,.pdf,.txt,.md" hidden /><p class="small" id="file-note" role="status"></p></div>
-          <p class="small" id="resume-note">It stays in this browser. It’s only sent anywhere if you use Claude, and then only to Anthropic.</p>
+          <p class="small" id="resume-note"><span data-signed="It’s saved in your account and this browser.">It stays in this browser unless you <a href="applications.html#account">sign in</a> to use it on all your devices.</span> If you use Claude, it’s also sent to Anthropic.</p>
         </div>
         <div>
           <div class="field"><label for="titles">Job titles</label><input id="titles" name="titles" autocomplete="off" /><small>Separate with commas. Leave empty for every title.</small></div>
@@ -110,7 +110,8 @@
   </div>
 </footer>
 <script src="old-links.js?v=1"></script>
-<script src="app.js?v=7" type="module"></script>
+<script src="app.js?v=8" type="module"></script>
+<script src="account.js?v=1" type="module"></script>
 <script src="motion.js?v=1" defer></script>
 </body>
 </html>

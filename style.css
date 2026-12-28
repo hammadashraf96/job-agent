@@ -185,3 +185,8 @@ button.rule { cursor: pointer; } button.rule:hover { border-color: var(--color-r
 @media (min-width: 60.01rem) { #larger { display: none; } }
 @media (max-width: 60rem) { .bench, .ways { grid-template-columns: minmax(0, 1fr); } .side-desk { position: static; max-height: none; } .side-desk .tabs { top: 0; } }
 @media (max-width: 40rem) { .nav nav { grid-template-columns: repeat(4, auto); } .steps-nav button { padding-inline: 12px; } .ways > div { padding: var(--space-md); } }
+
+/* The account */
+.btn--google { background: #fff; border-color: #747775; color: #1f1f1f; } .btn--google:hover { background: #f2f2f2; }
+#account p { max-width: 65ch; } #account .small { margin-top: var(--space-sm); } #account .small:empty { display: none; } #who { overflow-wrap: anywhere; }
+.newer { position: fixed; inset: auto 16px 16px; z-index: 50; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; width: fit-content; margin-inline: auto; padding: 12px 16px; border: 1.5px solid var(--color-ink-2); border-radius: var(--radius); background: #fff; }
