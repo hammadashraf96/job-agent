@@ -3,33 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The route | Job Agent</title>
-  <meta name="description" content="The seven steps of a Job Agent run, from LinkedIn search to tracked application." />
-  <meta name="theme-color" content="#0c0f15" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0f15'/%3E%3Cpath d='M5 16h22' stroke='%23f3b524' stroke-width='3'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%230c0f15' stroke='%23f3b524' stroke-width='3'/%3E%3C/svg%3E" />
-  <link rel="preload" href="fonts/chivo-mono.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=5" />
+  <title>How it works: Job Agent</title>
+  <meta name="description" content="What the Job Agent program does on your computer each morning, in seven stops." />
+  <link rel="canonical" href="https://hammadashraf96.github.io/job-agent/route.html" />
+  <meta property="og:title" content="How it works: Job Agent" />
+  <meta property="og:description" content="What the Job Agent program does on your computer each morning, in seven stops." />
+  <meta property="og:url" content="https://hammadashraf96.github.io/job-agent/route.html" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#17402d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317402d'/%3E%3Cpath d='M6 12h20v14H6z' fill='%23f6fbf7'/%3E%3Cpath d='M6 19h20v7H6z' fill='%2396d3ae'/%3E%3Cpath d='M11 6h10v6H11z' fill='%23f49348'/%3E%3C/svg%3E" />
+  <link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="style.css?v=6" />
   <link rel="stylesheet" href="motion.css?v=1" />
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="container">
-    <a class="brand" href="index.html">Job Agent</a>
+    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#17402d"/><path d="M6 12h20v14H6z" fill="#f6fbf7"/><path d="M6 19h20v7H6z" fill="#96d3ae"/><path d="M11 6h10v6H11z" fill="#f49348"/></svg>Job Agent</a>
     <nav aria-label="Pages">
-      <a href="route.html" aria-current="page">The route</a>
+      <a href="index.html">Run</a>
+      <a href="applications.html">Applications</a>
+      <a href="route.html" aria-current="page">How it works</a>
       <a href="rules.html">Rules</a>
       <a href="platforms.html">Platforms</a>
-      <a href="setup.html">Set up</a>
+      <a href="setup.html">Desktop</a>
     </nav>
     <a class="btn" href="https://github.com/hammadashraf96/job-agent">GitHub</a>
   </div>
 </header>
 
 <main id="main">
-  <section class="page container">
-    <h1 class="title">Seven stops, then it logs the result</h1>
-    <p class="lead">One run, every morning. Pick a stop to see what happens there.</p>
+  <section class="counter counter--page"><div class="container"><h1>Seven stops, then it logs the result</h1><p class="lead">The Run page covers scoring, tailoring and form filling by hand. The desktop program does the whole route by itself every morning. Pick a stop.</p></div></section>
+  <section class="container">
     <div class="route" id="route">
       <ol class="stops">
         <li class="stop"><button type="button" class="stop-btn" aria-pressed="false"><span class="n">1</span><span class="t">Scrape LinkedIn</span></button><div class="stop-body"><p>Searches 8 queries in 5 locations. Collects only jobs with a full external application. Easy Apply jobs are ignored entirely.</p></div></li>
@@ -52,18 +58,17 @@
 
 <footer class="footer">
   <div class="container">
-    <p class="mast">Job Agent</p>
-    <p>Open source, MIT licensed. Built with Python, Playwright and Claude. Line drawings: our own, drawn on the <a href="https://github.com/lucasmarkes/hairline">Hairline</a> engine.</p>
+    <p>Open source, MIT licensed. Line drawings: our own, drawn on the <a href="https://github.com/lucasmarkes/hairline">Hairline</a> engine.</p>
     <ul>
-      <li><a href="https://github.com/hammadashraf96/job-agent">GitHub</a></li>
-      <li><a href="https://github.com/hammadashraf96/job-agent/blob/main/LICENSE">License</a></li>
       <li><a href="https://github.com/hammadashraf96/job-agent/blob/main/README.md">Docs</a></li>
+      <li><a href="https://github.com/hammadashraf96/job-agent/blob/main/LICENSE">License</a></li>
       <li><a href="https://hammadashraf96.github.io/">Hammad Ashraf</a></li>
     </ul>
   </div>
 </footer>
 <script src="pick.js?v=2"></script>
 <script src="site.js?v=9" defer></script>
-  <script src="motion.js?v=1" defer></script>
+
+<script src="motion.js?v=1" defer></script>
 </body>
 </html>

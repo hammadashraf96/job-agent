@@ -1,20 +1,24 @@
 <p align="center"><img src="docs/banner.svg" alt="Job Agent: finds, screens and applies to engineering jobs with Claude" width="100%"></p>
 
-> **Applies to 10 engineering jobs per day — automatically.**
-> Scrapes LinkedIn, skips Easy Apply, fills full ATS forms, tailors your resume with Claude AI, and generates a custom cover letter for every application.
+**[Run it in your browser →](https://hammadashraf96.github.io/job-agent)** Live openings from company job boards, scored against your resume. No install, no account.
 
-[![Live Demo](https://img.shields.io/badge/Live-Demo-6c63ff?style=for-the-badge&logo=github)](https://hammadashraf96.github.io/job-agent)
-&nbsp;
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
-[![Playwright](https://img.shields.io/badge/Browser-Playwright-green.svg)](https://playwright.dev/)
-[![Claude AI](https://img.shields.io/badge/AI-Claude%20API-orange.svg)](https://anthropic.com)
 
-🌐 **[View landing page →](https://hammadashraf96.github.io/job-agent)**
+There are two ways to use it:
+
+| | In the browser | On your computer |
+|---|---|---|
+| Finds jobs on | Greenhouse, Lever and Ashby company boards | LinkedIn |
+| Scores with | A built-in matcher, or Claude with your own key | Claude |
+| Tailors and writes | Suggests lines and a draft letter; Claude rewrites them if you add a key | Claude |
+| Applies | You do: a bookmark types your details into the company's form | By itself, up to 10 a day |
+
+The browser version keeps your resume, details and list in your browser. If you use Claude, your resume and the posting go to Anthropic. The page never submits anything.
 
 ---
 
-## What it does
+## What the desktop program does
 
 Every day at 9 AM, Job Agent:
 
@@ -63,18 +67,24 @@ cd job-agent
 python setup.py
 ```
 
-### 2. Add your credentials
-Edit `data/credentials.csv`:
+### 2. Add your details
+Put your resume at `data/resume.pdf` and `data/resume.docx`, fill in `data/profile.json`, and edit `data/credentials.csv`:
 ```csv
 service,email,password
 linkedin,you@gmail.com,your_password
 google,you@gmail.com,your_google_password
 ```
 
-### 3. Set your API key
+### 3. Connect Claude
+Sign in with [Anthropic's command-line tool](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart), or set an API key:
 ```powershell
-# Windows PowerShell
+ant auth login
+
+# or, in Windows PowerShell
 $env:ANTHROPIC_API_KEY = "sk-ant-..."
+
+# or, on macOS and Linux
+export ANTHROPIC_API_KEY="sk-ant-..."
 
 # Or add it permanently in run_agent.bat (line 8)
 ```
@@ -85,6 +95,8 @@ python main.py          # GUI dashboard (recommended)
 python main.py --once   # single run, then exit
 python main.py --cli    # headless daemon (runs at 9 AM daily)
 ```
+
+**Good to know:** LinkedIn doesn't allow automated browsing and may restrict an account that does it. The program submits applications in your name, with the tailored resume attached, so watch its first runs. An application counts as sent only when the site confirms it; the rest are marked `FAILED` to check by hand.
 
 **Windows users:** just double-click `run_setup.bat` then `run_agent.bat`.
 
@@ -129,6 +141,7 @@ job_agent/
 ├── scheduler.py             # Built-in daily scheduler
 │
 ├── core/
+│   ├── claude.py            # The one place that calls Claude
 │   ├── job_tracker.py       # SQLite DB (status state machine)
 │   ├── screener.py          # Claude-powered JD scorer
 │   ├── resume_parser.py     # PDF/DOCX text extractor
@@ -156,6 +169,9 @@ job_agent/
 │   ├── credentials.csv      # Your logins (gitignored)
 │   ├── jobs.db              # SQLite tracker (gitignored)
 │   └── cv_versions/         # Tailored resume DOCXs (gitignored)
+│
+├── *.html, app.js, lib/     # The browser version (GitHub Pages)
+├── test/                    # Tests for both
 │
 └── logs/
     └── agent.log            # Full run log (gitignored)
@@ -187,10 +203,19 @@ When a CAPTCHA is detected, the agent:
 ## Requirements
 
 - Python 3.10+
-- Anthropic API key ([get one here](https://console.anthropic.com/))
+- A Claude Console account (the sign-in above, or an [API key](https://platform.claude.com/settings/keys))
 - LinkedIn account
 - Google account (optional, for OAuth sign-in)
 - Your resume as PDF and DOCX
+
+---
+
+## Tests
+
+```bash
+node --test test/*.mjs      # the browser version's scoring, links and files
+python test/test_agent.py   # form answers, confirmations and Claude's replies; applies nowhere
+```
 
 ---
 

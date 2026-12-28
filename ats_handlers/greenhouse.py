@@ -48,7 +48,10 @@ class GreenhouseHandler(BaseATSHandler):
             if self.cover_letter:
                 cl_input = await self.page.query_selector("input[name='cover_letter'], #cover_letter")
                 if cl_input:
-                    await cl_input.set_input_files(self.resume_pdf)  # Use resume as cover letter file
+                    await cl_input.set_input_files({
+                        "name": "cover-letter.txt", "mimeType": "text/plain",
+                        "buffer": self.cover_letter.encode("utf-8"),
+                    })
                 ta = await self.page.query_selector("textarea[name*='cover' i]")
                 if ta:
                     await ta.fill(self.cover_letter)
@@ -60,13 +63,7 @@ class GreenhouseHandler(BaseATSHandler):
             submit = await self.page.query_selector("input[type='submit'], button[type='submit']")
             if submit:
                 await submit.click()
-                await asyncio.sleep(3)
-                page_text = (await self.page.inner_text("body")).lower()
-                if any(x in page_text for x in ["thank you", "submitted", "received"]):
-                    logger.info("[Greenhouse] Application submitted!")
-                    return True
-                logger.warning("[Greenhouse] Submit clicked but confirmation not found.")
-                return True  # Assume success
+                return await self._confirmed()
 
             logger.error("[Greenhouse] No submit button found.")
             return False
@@ -101,32 +98,20 @@ class GreenhouseHandler(BaseATSHandler):
         for sel in selects:
             label_text = (await self._get_field_label(sel)).lower()
             if "sponsorship" in label_text:
-                if p["requires_sponsorship"]:
-                    await sel.select_option(label="Yes")
-                else:
-                    await sel.select_option(label="No")
+                await self._choose(sel, self.sponsorship)
             elif "authorized" in label_text:
-                await sel.select_option(label="Yes")
+                await self._choose(sel, self.authorized)
             elif "gender" in label_text:
-                try:
-                    await sel.select_option(label=p.get("gender", "Decline to state"))
-                except Exception:
-                    pass
+                await self._choose(sel, p.get("gender", ""))
             elif "ethnicity" in label_text or "race" in label_text:
-                try:
-                    await sel.select_option(label="Decline to state")
-                except Exception:
-                    pass
+                await self._choose(sel, p.get("ethnicity", ""))
             elif "veteran" in label_text:
-                try:
-                    await sel.select_option(label="I am not a protected veteran")
-                except Exception:
-                    pass
+                await self._choose(sel, p.get("veteran_status", ""))
+            elif "disability" in label_text:
+                await self._choose(sel, p.get("disability_status", ""))
 
         # Radio buttons for work auth
-        await self._handle_yes_no_radio("authorized to work", "Yes")
-        if p["requires_sponsorship"]:
-            await self._handle_yes_no_radio("sponsorship", "Yes")
+        await self._work_auth_radios()
 
     async def _get_field_label(self, element) -> str:
         """Get the label text for a form element."""

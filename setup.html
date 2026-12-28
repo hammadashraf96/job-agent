@@ -3,61 +3,68 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Set up | Job Agent</title>
-  <meta name="description" content="How to install and run Job Agent." />
-  <meta name="theme-color" content="#0c0f15" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0f15'/%3E%3Cpath d='M5 16h22' stroke='%23f3b524' stroke-width='3'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%230c0f15' stroke='%23f3b524' stroke-width='3'/%3E%3C/svg%3E" />
-  <link rel="preload" href="fonts/chivo-mono.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=5" />
+  <title>Run it on your own computer: Job Agent</title>
+  <meta name="description" content="Set up the desktop program: clone it, install it, sign in to Claude, add your details and run it." />
+  <link rel="canonical" href="https://hammadashraf96.github.io/job-agent/setup.html" />
+  <meta property="og:title" content="Run it on your own computer: Job Agent" />
+  <meta property="og:description" content="Set up the desktop program: clone it, install it, sign in to Claude, add your details and run it." />
+  <meta property="og:url" content="https://hammadashraf96.github.io/job-agent/setup.html" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#17402d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317402d'/%3E%3Cpath d='M6 12h20v14H6z' fill='%23f6fbf7'/%3E%3Cpath d='M6 19h20v7H6z' fill='%2396d3ae'/%3E%3Cpath d='M11 6h10v6H11z' fill='%23f49348'/%3E%3C/svg%3E" />
+  <link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="style.css?v=6" />
   <link rel="stylesheet" href="motion.css?v=1" />
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="container">
-    <a class="brand" href="index.html">Job Agent</a>
+    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#17402d"/><path d="M6 12h20v14H6z" fill="#f6fbf7"/><path d="M6 19h20v7H6z" fill="#96d3ae"/><path d="M11 6h10v6H11z" fill="#f49348"/></svg>Job Agent</a>
     <nav aria-label="Pages">
-      <a href="route.html">The route</a>
+      <a href="index.html">Run</a>
+      <a href="applications.html">Applications</a>
+      <a href="route.html">How it works</a>
       <a href="rules.html">Rules</a>
       <a href="platforms.html">Platforms</a>
-      <a href="setup.html" aria-current="page">Set up</a>
+      <a href="setup.html" aria-current="page">Desktop</a>
     </nav>
     <a class="btn" href="https://github.com/hammadashraf96/job-agent">GitHub</a>
   </div>
 </header>
 
 <main id="main">
-  <section class="page container">
-    <h1 class="title">Clone, configure, run</h1>
-    <p class="lead">No server required. Everything runs on your own machine.</p>
+  <section class="counter counter--page"><div class="container"><h1>Run it on your own computer</h1><p class="lead">The desktop program does the whole route by itself every morning: it searches LinkedIn, scores, tailors, writes and submits. It needs Python 3.10 or newer, and a resume in both PDF and Word.</p></div></section>
+  <section class="container">
+    <p class="note next"><strong>Before you start:</strong> LinkedIn doesn’t allow automated browsing and may restrict an account that does it. The program also submits applications in your name, so watch its first runs before you leave it alone.</p>
     <div class="side" data-pick="Set-up steps">
       <div data-name="1. Clone"><div class="cmd"><p>Clone the repo</p><pre tabindex="0"><code>git clone https://github.com/hammadashraf96/job-agent.git
 cd job-agent</code></pre></div></div>
-      <div data-name="2. Install"><div class="cmd"><p>Install dependencies and browser</p><pre tabindex="0"><code>python setup.py</code></pre></div></div>
-      <div data-name="3. Add your key"><div class="cmd"><p>Set your Anthropic key</p><pre tabindex="0"><code>$env:ANTHROPIC_API_KEY = "sk-ant-..."</code></pre></div></div>
-      <div data-name="4. Add sign-ins"><div class="cmd"><p>Add your Gmail and LinkedIn to the first file, and your details for application forms to the second. Git ignores both.</p><pre tabindex="0"><code>data/credentials.csv
-data/profile.json</code></pre></div></div>
-      <div data-name="5. Run"><div class="cmd"><p>GUI dashboard (recommended)</p><pre tabindex="0"><code>python main.py</code></pre></div><div class="cmd"><p>Run once immediately</p><pre tabindex="0"><code>python main.py --once</code></pre></div><div class="cmd"><p>Headless daemon (9 AM daily)</p><pre tabindex="0"><code>python main.py --cli</code></pre></div><div class="cmd"><p>Windows: just double-click</p><pre tabindex="0"><code>run_setup.bat
+      <div data-name="2. Install"><div class="cmd"><p>Install the packages and the browser</p><pre tabindex="0"><code>python setup.py</code></pre></div></div>
+      <div data-name="3. Connect Claude"><div class="cmd"><p><span>Sign in with <a href="https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart">Anthropic’s command-line tool</a></span></p><pre tabindex="0"><code>ant auth login</code></pre></div><div class="cmd"><p>Or set a key: Windows PowerShell</p><pre tabindex="0"><code>$env:ANTHROPIC_API_KEY = "sk-ant-..."</code></pre></div><div class="cmd"><p>Or set a key: macOS and Linux</p><pre tabindex="0"><code>export ANTHROPIC_API_KEY="sk-ant-..."</code></pre></div></div>
+      <div data-name="4. Add your details"><div class="cmd"><p>Your LinkedIn and Google sign-ins go in the first file, your answers for application forms in the second. Git ignores both, and your resume.</p><pre tabindex="0"><code>data/credentials.csv
+data/profile.json
+data/resume.pdf
+data/resume.docx</code></pre></div></div>
+      <div data-name="5. Run"><div class="cmd"><p>With its window</p><pre tabindex="0"><code>python main.py</code></pre></div><div class="cmd"><p>Once, now</p><pre tabindex="0"><code>python main.py --once</code></pre></div><div class="cmd"><p>In the background, every day at 9 AM</p><pre tabindex="0"><code>python main.py --cli</code></pre></div><div class="cmd"><p>On Windows, double-click</p><pre tabindex="0"><code>run_setup.bat
 run_agent.bat</code></pre></div></div>
     </div>
-    <p class="next"><a class="btn btn--primary" href="https://github.com/hammadashraf96/job-agent">Get it on GitHub</a></p>
+    <p class="next row"><a class="btn btn--primary" href="https://github.com/hammadashraf96/job-agent">Get it on GitHub</a><a class="btn" href="index.html">Or run it here, by hand</a></p>
   </section>
 </main>
 
 <footer class="footer">
   <div class="container">
-    <p class="mast">Job Agent</p>
-    <p>Open source, MIT licensed. Built with Python, Playwright and Claude. Line drawings: our own, drawn on the <a href="https://github.com/lucasmarkes/hairline">Hairline</a> engine.</p>
+    <p>Open source, MIT licensed. Line drawings: our own, drawn on the <a href="https://github.com/lucasmarkes/hairline">Hairline</a> engine.</p>
     <ul>
-      <li><a href="https://github.com/hammadashraf96/job-agent">GitHub</a></li>
-      <li><a href="https://github.com/hammadashraf96/job-agent/blob/main/LICENSE">License</a></li>
       <li><a href="https://github.com/hammadashraf96/job-agent/blob/main/README.md">Docs</a></li>
+      <li><a href="https://github.com/hammadashraf96/job-agent/blob/main/LICENSE">License</a></li>
       <li><a href="https://hammadashraf96.github.io/">Hammad Ashraf</a></li>
     </ul>
   </div>
 </footer>
 <script src="pick.js?v=2"></script>
 <script src="site.js?v=9" defer></script>
-  <script src="motion.js?v=1" defer></script>
+<script src="motion.js?v=1" defer></script>
 </body>
 </html>

@@ -6,7 +6,7 @@ Flow: Contact Info → Work Experience → Education → Resume Upload → Appli
 
 import asyncio
 import logging
-from .base import BaseATSHandler
+from .base import BaseATSHandler, CONFIRMED
 
 logger = logging.getLogger(__name__)
 
@@ -42,7 +42,7 @@ class WorkdayHandler(BaseATSHandler):
                 page_text = await self.page.inner_text("body")
                 page_low = page_text.lower()
 
-                if any(x in page_low for x in ["thank you", "application submitted", "successfully submitted"]):
+                if CONFIRMED.search(page_text):
                     logger.info("[Workday] Application submitted!")
                     return True
 
@@ -99,14 +99,7 @@ class WorkdayHandler(BaseATSHandler):
         await self._handle_work_auth()
 
     async def _handle_work_auth(self):
-        p = self.profile
-        # "Are you legally authorized to work in the US?"
-        await self._handle_yes_no_radio("authorized to work", "Yes")
-        # "Will you now or in the future require sponsorship?"
-        if p["requires_sponsorship"]:
-            await self._handle_yes_no_radio("sponsorship", "Yes")
-        else:
-            await self._handle_yes_no_radio("sponsorship", "No")
+        await self._work_auth_radios()
 
     async def _fill_experience(self):
         # Workday pre-populates from resume upload sometimes; just answer questions
@@ -159,8 +152,8 @@ class WorkdayHandler(BaseATSHandler):
             await decline.click()
 
         # Veteran / Disability
-        await self._handle_yes_no_radio("veteran", "No")
-        await self._handle_yes_no_radio("disability", "No")
+        await self._handle_yes_no_radio("veteran", p.get("veteran_status", ""))
+        await self._handle_yes_no_radio("disability", p.get("disability_status", ""))
 
     async def _fill_generic_questions(self):
         """Fill any short-answer / yes-no questions on the current page."""

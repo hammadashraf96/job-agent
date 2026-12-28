@@ -38,8 +38,7 @@ class SmartRecruitersHandler(BaseATSHandler):
                 await asyncio.sleep(2)
 
             # ── Work Authorization ────────────────────────────────────────
-            await self._handle_yes_no_radio("authorized", "Yes")
-            await self._handle_yes_no_radio("sponsorship", "Yes" if p["requires_sponsorship"] else "No")
+            await self._work_auth_radios()
 
             # ── LinkedIn ──────────────────────────────────────────────────
             await self._safe_fill("input[id*='linkedin' i], input[name*='linkedin' i]", p["linkedin"])
@@ -55,12 +54,7 @@ class SmartRecruitersHandler(BaseATSHandler):
                 btn = await self.page.query_selector(f"button:has-text('{btn_text}')")
                 if btn:
                     await btn.click()
-                    await asyncio.sleep(3)
-                    body = (await self.page.inner_text("body")).lower()
-                    if any(x in body for x in ["thank you", "submitted", "success"]):
-                        logger.info("[SmartRecruiters] Submitted!")
-                        return True
-                    return True  # Assume success after clicking submit
+                    return await self._confirmed()
 
             return False
 

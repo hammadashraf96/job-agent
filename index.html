@@ -1,75 +1,106 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; connect-src 'self' https://boards-api.greenhouse.io https://api.lever.co https://api.ashbyhq.com https://api.anthropic.com; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Job Agent: automated engineering job applications</title>
-  <meta name="description" content="Job Agent finds engineering jobs on LinkedIn, screens them with Claude, tailors your resume and fills the company's own application form. Open source, MIT licensed." />
-  <meta name="theme-color" content="#0c0f15" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0f15'/%3E%3Cpath d='M5 16h22' stroke='%23f3b524' stroke-width='3'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%230c0f15' stroke='%23f3b524' stroke-width='3'/%3E%3C/svg%3E" />
-  <link rel="preload" href="fonts/chivo-mono.woff2" as="font" type="font/woff2" crossorigin />
-  <script>
-    // Links to the old one-page sections go to their own pages
-    const page = {"how-it-works": "route.html", "features": "rules.html", "ats": "platforms.html", "quickstart": "setup.html"}[location.hash.slice(1)];
-    if (page) location.replace(page + location.search);
-  </script>
-  <link rel="stylesheet" href="style.css?v=5" />
+  <title>Job Agent: find the openings your resume already fits</title>
+  <meta name="description" content="Reads live openings from company job boards, scores them against your resume in your browser, and helps you tailor, write and fill in the application." />
+  <link rel="canonical" href="https://hammadashraf96.github.io/job-agent/" />
+  <meta property="og:title" content="Job Agent: find the openings your resume already fits" />
+  <meta property="og:description" content="Reads live openings from company job boards, scores them against your resume in your browser, and helps you tailor, write and fill in the application." />
+  <meta property="og:url" content="https://hammadashraf96.github.io/job-agent/" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#17402d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317402d'/%3E%3Cpath d='M6 12h20v14H6z' fill='%23f6fbf7'/%3E%3Cpath d='M6 19h20v7H6z' fill='%2396d3ae'/%3E%3Cpath d='M11 6h10v6H11z' fill='%23f49348'/%3E%3C/svg%3E" />
+  <link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="style.css?v=6" />
   <link rel="stylesheet" href="motion.css?v=1" />
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="container">
-    <a class="brand" href="index.html">Job Agent</a>
+    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#17402d"/><path d="M6 12h20v14H6z" fill="#f6fbf7"/><path d="M6 19h20v7H6z" fill="#96d3ae"/><path d="M11 6h10v6H11z" fill="#f49348"/></svg>Job Agent</a>
     <nav aria-label="Pages">
-      <a href="route.html">The route</a>
+      <a href="index.html" aria-current="page">Run</a>
+      <a href="applications.html">Applications</a>
+      <a href="route.html">How it works</a>
       <a href="rules.html">Rules</a>
       <a href="platforms.html">Platforms</a>
-      <a href="setup.html">Set up</a>
+      <a href="setup.html">Desktop</a>
     </nav>
     <a class="btn" href="https://github.com/hammadashraf96/job-agent">GitHub</a>
   </div>
 </header>
 
-<main id="main">
-  <section class="hero container">
-    <div>
-      <h1>Ten job applications every day</h1>
-      <p class="lead">Job Agent finds engineering jobs, tailors your resume with Claude, and fills the company’s own form.</p>
-      <div class="actions">
-        <a class="btn btn--primary" href="https://github.com/hammadashraf96/job-agent">Get it on GitHub</a>
-        <a class="btn" href="route.html">See the route</a>
-      </div>
-    </div>
-    <div class="board">
-      <table>
-        <caption>The daily run</caption>
-        <tbody>
-          <tr><th scope="row">Leaves</th><td>9:00 AM</td></tr>
-          <tr><th scope="row">Searches</th><td>8 queries</td></tr>
-          <tr><th scope="row">Locations</th><td>5</td></tr>
-          <tr><th scope="row">Passes at</th><td>6 of 10</td></tr>
-          <tr><th scope="row">Daily limit</th><td>10</td></tr>
-          <tr class="late"><th scope="row">Easy Apply</th><td>Skipped</td></tr>
-        </tbody>
-      </table>
-      <p>Defaults. Change them in config.py.</p>
+<main id="main" data-no-motion>
+  <section class="counter">
+    <div class="container">
+      <h1>Find the openings your resume already fits</h1>
+      <p class="lead">Job Agent reads live openings from company job boards, scores each one against your resume, then helps you tailor, write and fill in the application.</p>
+      <form id="setup" class="setup" novalidate>
+        <div>
+          <div class="field drop">
+            <label for="resume">Your resume</label>
+            <textarea id="resume" name="resume" spellcheck="false" placeholder="Paste it here, or drop a Word, PDF or text file" aria-describedby="resume-note"></textarea>
+          </div>
+          <div class="row"><button type="button" class="btn" id="pick">Choose a file</button><input type="file" id="file" accept=".docx,.pdf,.txt,.md" hidden /><p class="small" id="file-note" role="status"></p></div>
+          <p class="small" id="resume-note">It stays in this browser. It’s only sent anywhere if you use Claude, and then only to Anthropic.</p>
+        </div>
+        <div>
+          <div class="field"><label for="titles">Job titles</label><input id="titles" name="titles" autocomplete="off" /><small>Separate with commas. Leave empty for every title.</small></div>
+          <div class="two">
+            <div class="field"><label for="places">Places</label><input id="places" name="places" autocomplete="off" placeholder="Anywhere" /><small>Such as Texas, San Jose, Remote</small></div>
+            <div class="field"><label for="status">Your US work status</label><select id="status" name="status"><option value="">Rather not say</option><option value="citizen">US citizen</option><option value="person">Permanent resident</option><option value="visa">On a visa, or need sponsorship</option></select><small>Hides jobs you can’t be hired for</small></div>
+          </div>
+          <fieldset><legend>Companies</legend><div class="chips" id="groups"></div><p class="small" id="count" role="status"></p></fieldset>
+          <details class="fold" id="more"><summary>Pick companies one by one, or add your own</summary>
+            <div class="field"><label for="links">Other job pages</label><input id="links" name="links" autocomplete="off" placeholder="jobs.lever.co/company" /><small>Any Greenhouse, Lever or Ashby job page. Separate with commas.</small></div>
+            <ul class="names" id="names"></ul>
+          </details>
+          <details class="fold"><summary>Use Claude (optional)</summary>
+            <div class="field"><label for="key">Your Claude API key</label><input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…" /><small>Goes only to Anthropic, and this page forgets it when you leave. Anthropic bills you: scoring one job costs a few cents. Make a key just for this in the <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener noreferrer">Claude Console</a>, with a spending limit.</small></div>
+          </details>
+        </div>
+        <div class="go"><button type="submit" class="btn btn--primary">Find my matches</button><button type="button" class="btn" id="sample">Try it with a sample resume</button></div>
+      </form>
+      <p class="problem" id="problem" role="alert" hidden></p>
     </div>
   </section>
+  <section class="container" id="results" aria-label="Results" hidden>
+    <div class="status">
+      <div class="status-top"><p id="state" role="status"></p>
+        <div class="line"><label for="bar">Your line</label><input type="range" id="bar" min="1" max="10" step="1" /><output id="bar-out" for="bar"></output></div></div>
+      <div class="bar" id="progress" aria-hidden="true"><i></i></div>
+      <div class="row"><button type="button" class="btn" id="stop" hidden>Stop</button><button type="button" class="btn" id="more-jobs" hidden></button><button type="button" class="btn" id="ask-top" hidden>Have Claude score the top 10</button></div>
+      <p class="problem" id="errors" hidden></p>
+    </div>
+    <div class="desk" id="desk">
+      <div class="list">
+        <ul class="trays" id="pass" aria-label="Jobs that reach your line"></ul>
+        <div class="empty" id="none" hidden><h2>No match yet</h2><p id="none-text"></p></div>
+        <details class="trays-more" id="low-box" hidden><summary id="low-sum"></summary><ul class="trays" id="low"></ul></details>
+        <details class="trays-more" id="out-box" hidden><summary id="out-sum"></summary><ul class="trays" id="out"></ul></details>
+      </div>
+      <article class="sheet" id="sheet" aria-label="Selected job" hidden></article>
+    </div>
+  </section>
+  <noscript><p class="container">This page needs JavaScript to read job boards. The <a href="setup.html">desktop version</a> runs without it.</p></noscript>
 </main>
 
 <footer class="footer">
   <div class="container">
-    <p class="mast">Job Agent</p>
-    <p>Open source, MIT licensed. Built with Python, Playwright and Claude. Line drawings: our own, drawn on the <a href="https://github.com/lucasmarkes/hairline">Hairline</a> engine.</p>
+    <p>Open source, MIT licensed. Line drawings: our own, drawn on the <a href="https://github.com/lucasmarkes/hairline">Hairline</a> engine.</p>
     <ul>
-      <li><a href="https://github.com/hammadashraf96/job-agent">GitHub</a></li>
-      <li><a href="https://github.com/hammadashraf96/job-agent/blob/main/LICENSE">License</a></li>
       <li><a href="https://github.com/hammadashraf96/job-agent/blob/main/README.md">Docs</a></li>
+      <li><a href="https://github.com/hammadashraf96/job-agent/blob/main/LICENSE">License</a></li>
       <li><a href="https://hammadashraf96.github.io/">Hammad Ashraf</a></li>
     </ul>
   </div>
 </footer>
-  <script src="motion.js?v=1" defer></script>
+<script src="old-links.js?v=1"></script>
+<script src="app.js?v=1" type="module"></script>
+<script src="motion.js?v=1" defer></script>
 </body>
 </html>

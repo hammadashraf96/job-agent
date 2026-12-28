@@ -5,9 +5,18 @@ Each handler must implement `fill_and_submit()`.
 
 from abc import ABC, abstractmethod
 from playwright.async_api import Page
+import asyncio
 import logging
+import re
 
 logger = logging.getLogger(__name__)
+
+DECLINE = re.compile(r"decline|prefer not|not wish|don['’]t wish|do not want|don['’]t want|choose not", re.I)
+CONFIRMED = re.compile(
+    r"thank(s| you) for (applying|your (application|interest|submission))"
+    r"|application (has been |was |is )?(successfully )?(submitted|received|sent)"
+    r"|(received|submitted) your application|you(['’]ve| have) (successfully )?(applied|submitted)"
+    r"|successfully submitted", re.I)
 
 
 class BaseATSHandler(ABC):
@@ -98,26 +107,66 @@ class BaseATSHandler(ABC):
         except Exception as e:
             logger.debug("_fill_by_label(%s): %s", label_text, e)
 
-    async def _handle_yes_no_radio(self, question_fragment: str, answer: str):
+    # ── Answers that come from the profile ──────────────────────────────────
+
+    @property
+    def authorized(self) -> str:
+        return "Yes" if self.profile.get("authorized_to_work") else "No"
+
+    @property
+    def sponsorship(self) -> str:
+        return "Yes" if self.profile.get("requires_sponsorship") else "No"
+
+    async def _work_auth_radios(self):
+        await self._handle_yes_no_radio("authorized", self.authorized)
+        await self._handle_yes_no_radio("sponsorship", self.sponsorship)
+
+    async def _choose(self, select, want: str):
+        """Pick the option that says `want`; without one (or a match), the option that declines to answer."""
         try:
-            containers = await self.page.query_selector_all("fieldset, .question, [role='group']")
-            for container in containers:
-                text = await container.inner_text()
-                if question_fragment.lower() in text.lower():
-                    radio = await container.query_selector(
-                        f"input[type='radio'][value*='{answer}' i]"
-                    )
-                    if radio:
-                        await radio.click()
-                        return
-                    lbl = await container.query_selector(f"label:has-text('{answer}')")
-                    if lbl:
-                        await lbl.click()
+            options = [(await o.inner_text()).strip() for o in await select.query_selector_all("option")]
+            low = (want or "").strip().lower()
+            pick = low and next((o for o in options if o.lower() == low), None)
+            pick = pick or next((o for o in options if DECLINE.search(o)), None)
+            if pick:
+                await select.select_option(label=pick)
+        except Exception as e:
+            logger.debug("_choose(%s): %s", want, e)
+
+    async def _handle_yes_no_radio(self, question_fragment: str, answer: str):
+        """Answer a radio question. An empty answer picks the option that declines, if there is one."""
+        try:
+            for box in await self.page.query_selector_all("fieldset, .question, [role='group']"):
+                if question_fragment.lower() not in (await box.inner_text()).lower():
+                    continue
+                for label in await box.query_selector_all("label"):
+                    text = (await label.inner_text()).strip()
+                    first = re.match(r"\w*", text.lower()).group()
+                    if (first == answer.lower()) if answer else DECLINE.search(text):
+                        await label.click()
                         return
         except Exception as e:
             logger.debug("_handle_yes_no_radio: %s", e)
 
+    async def _confirmed(self, seconds: int = 12) -> bool:
+        """True only once the site itself says it has the application."""
+        for _ in range(seconds):
+            try:
+                if CONFIRMED.search(await self.page.inner_text("body")):
+                    return True
+            except Exception:
+                pass  # between two pages
+            await asyncio.sleep(1)
+        logger.warning("[%s] Submit clicked, but the site showed no confirmation. Check it by hand.", self.name)
+        return False
+
     async def _is_captcha_present(self) -> bool:
+        # A solved CAPTCHA stays on the page; its answer field is what changes
+        for ta in await self.page.query_selector_all(
+            "textarea[name='g-recaptcha-response'], textarea[name='h-captcha-response']"
+        ):
+            if await ta.input_value():
+                return False
         signals = [
             "iframe[src*='recaptcha']",
             "iframe[src*='hcaptcha']",

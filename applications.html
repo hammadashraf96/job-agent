@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Applications: Job Agent</title>
+  <meta name="description" content="Your saved and sent applications, and the details the form filler types for you. Everything stays in your browser." />
+  <link rel="canonical" href="https://hammadashraf96.github.io/job-agent/applications.html" />
+  <meta property="og:title" content="Applications: Job Agent" />
+  <meta property="og:description" content="Your saved and sent applications, and the details the form filler types for you. Everything stays in your browser." />
+  <meta property="og:url" content="https://hammadashraf96.github.io/job-agent/applications.html" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#17402d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317402d'/%3E%3Cpath d='M6 12h20v14H6z' fill='%23f6fbf7'/%3E%3Cpath d='M6 19h20v7H6z' fill='%2396d3ae'/%3E%3Cpath d='M11 6h10v6H11z' fill='%23f49348'/%3E%3C/svg%3E" />
+  <link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="style.css?v=6" />
+  <link rel="stylesheet" href="motion.css?v=1" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="container">
+    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#17402d"/><path d="M6 12h20v14H6z" fill="#f6fbf7"/><path d="M6 19h20v7H6z" fill="#96d3ae"/><path d="M11 6h10v6H11z" fill="#f49348"/></svg>Job Agent</a>
+    <nav aria-label="Pages">
+      <a href="index.html">Run</a>
+      <a href="applications.html" aria-current="page">Applications</a>
+      <a href="route.html">How it works</a>
+      <a href="rules.html">Rules</a>
+      <a href="platforms.html">Platforms</a>
+      <a href="setup.html">Desktop</a>
+    </nav>
+    <a class="btn" href="https://github.com/hammadashraf96/job-agent">GitHub</a>
+  </div>
+</header>
+
+<main id="main" data-no-motion>
+  <section class="counter counter--page"><div class="container"><h1>Your applications</h1><p class="lead">Saved and sent jobs, and the details the form filler types for you. All of it stays in this browser.</p></div></section>
+  <section class="container block">
+    <div class="empty" id="empty" hidden><h2>Nothing here yet</h2><p>Open a job on the Run page, go to its Apply tab, and press “I applied” or “Save for later”.</p><a class="btn btn--primary" href="index.html">Find jobs</a></div>
+    <div id="has" hidden><div class="head-row"><div class="tally" id="tally" role="group" aria-label="Show"></div><button type="button" class="btn" id="csv">Download as CSV</button></div><ul class="log" id="log"></ul></div>
+  </section>
+  <section class="container block">
+    <h2>Your details</h2><p>The form filler types these into a company’s form when you press it. Leave out anything you’d rather type yourself.</p>
+    <form class="details" id="details">
+        <div class="field"><label for="f-first_name">First name</label><input id="f-first_name" name="first_name" type="text" autocomplete="given-name" /></div>
+        <div class="field"><label for="f-last_name">Last name</label><input id="f-last_name" name="last_name" type="text" autocomplete="family-name" /></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" /></div>
+        <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" /></div>
+        <div class="field"><label for="f-city">City</label><input id="f-city" name="city" type="text" autocomplete="address-level2" /></div>
+        <div class="field"><label for="f-state">State</label><input id="f-state" name="state" type="text" autocomplete="address-level1" /></div>
+        <div class="field"><label for="f-current_company">Current company</label><input id="f-current_company" name="current_company" type="text" autocomplete="organization" /></div>
+        <div class="field"><label for="f-current_title">Current title</label><input id="f-current_title" name="current_title" type="text" autocomplete="organization-title" /></div>
+        <div class="field"><label for="f-linkedin">LinkedIn link</label><input id="f-linkedin" name="linkedin" type="text" autocomplete="off" /></div>
+        <div class="field"><label for="f-github">GitHub link</label><input id="f-github" name="github" type="text" autocomplete="off" /></div>
+        <div class="field"><label for="f-portfolio">Website</label><input id="f-portfolio" name="portfolio" type="text" autocomplete="url" /></div>
+    </form>
+    <p class="small" id="saved" role="status"></p>
+  </section>
+  <section class="container block">
+    <h2>Erase</h2><p>Removes your resume, details, list and last run from this browser. A form filler already in your bookmarks keeps the details it was made with, so delete that too.</p>
+    <p class="next"><button type="button" class="btn" id="erase">Erase everything</button></p>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>Open source, MIT licensed. Line drawings: our own, drawn on the <a href="https://github.com/lucasmarkes/hairline">Hairline</a> engine.</p>
+    <ul>
+      <li><a href="https://github.com/hammadashraf96/job-agent/blob/main/README.md">Docs</a></li>
+      <li><a href="https://github.com/hammadashraf96/job-agent/blob/main/LICENSE">License</a></li>
+      <li><a href="https://hammadashraf96.github.io/">Hammad Ashraf</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="log.js?v=1" type="module"></script>
+<script src="motion.js?v=1" defer></script>
+</body>
+</html>
