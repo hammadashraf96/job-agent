@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; connect-src 'self' https://api.anthropic.com; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; connect-src 'self' https://api.anthropic.com https://ruxkczmjijtrdjuedgiy.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Resume builder: check it, fit it on one page | Job Agent</title>
@@ -14,7 +14,7 @@
   <meta name="theme-color" content="#cfe8f7" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b5d3b'/%3E%3Crect x='2.5' y='2.5' width='27' height='27' rx='5' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3Cpath d='M9 23 16 8l7 15M16 12v2M16 17v2M16 22v2' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E" />
   <link rel="preload" href="fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=11" />
+  <link rel="stylesheet" href="style.css?v=12" />
   <link rel="stylesheet" href="motion.css?v=1" />
 </head>
 <body>
@@ -51,7 +51,7 @@
       <div>
         <div class="field drop"><label for="resume">Your resume</label><textarea id="resume" spellcheck="false" placeholder="Paste it here, or drop a Word, PDF or text file" aria-describedby="resume-note"></textarea></div>
         <div class="row"><button type="button" class="btn" id="pick">Choose a file</button><input type="file" id="file" accept=".docx,.pdf,.txt,.md" hidden /><p class="small" id="file-note" role="status"></p></div>
-        <p class="small" id="resume-note">The same resume as on the Run page. It stays in this browser unless you use Claude, and then it goes only to Anthropic.</p>
+        <p class="small" id="resume-note">The same resume as on the Run page. <span data-signed="It’s saved in your account and this browser.">It stays in this browser unless you <a href="applications.html#account">sign in</a>.</span> If you use Claude, it’s also sent to Anthropic.</p>
       </div>
       <div>
         <div class="field"><label for="job">Which job is it for?</label><select id="job"><option value="">No particular job</option><option value="paste">A posting I’ll paste in</option></select><small id="job-note"></small></div>
@@ -107,6 +107,7 @@
   </div>
 </footer>
 <script src="resume.js?v=4" type="module"></script>
+<script src="account.js?v=1" type="module"></script>
 <script src="motion.js?v=1" defer></script>
 </body>
 </html>

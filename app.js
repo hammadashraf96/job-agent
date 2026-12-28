@@ -43,6 +43,7 @@ $("#file").addEventListener("change", (e) => { take(e.target.files[0]); e.target
 $("#pick").addEventListener("click", () => $("#file").click());
 const drop = $(".drop");
 for (const t of ["dragover", "dragleave", "drop"]) drop.addEventListener(t, (e) => { if (![...(e.dataTransfer?.types || [])].includes("Files")) return; e.preventDefault(); drop.classList.toggle("over", t === "dragover"); if (t === "drop") take(e.dataTransfer.files[0]); });
+addEventListener("job-agent:pulled", () => { const r = saved.get("resume", ""); if (r !== resumeBox.value && document.activeElement !== resumeBox) { resumeBox.value = r; S.docx = null; } });
 resumeBox.addEventListener("input", () => { S.docx = null; saved.set("resume", resumeBox.value); });
 $("#start").addEventListener("click", () => { form.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); resumeBox.focus({ preventScroll: true }); });
 $("#sample").addEventListener("click", () => { resumeBox.value = SAMPLE; S.docx = null; form.requestSubmit(); });
