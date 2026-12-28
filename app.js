@@ -55,7 +55,7 @@ form.addEventListener("submit", async (e) => {
   if (S.busy) return;
   const resume = resumeBox.value.trim(), picked = every.filter((b) => boxes().some((x) => x.checked && x.value === idOf(b))), links = terms(form.elements.links.value), own = links.map(readLink);
   if (resume.length < 80) { say("#problem", "Add your resume first, or press “Try it with a sample”."); resumeBox.focus(); return; }
-  if (own.includes(null)) { say("#problem", `“${links[own.indexOf(null)]}” isn’t a Greenhouse, Lever or Ashby job page.`); $("#more").open = true; form.elements.links.focus(); return; }
+  if (own.includes(null)) { say("#problem", `“${links[own.indexOf(null)]}” isn’t a Greenhouse, Lever, Ashby, SmartRecruiters or Workable job page.`); $("#more").open = true; form.elements.links.focus(); return; }
   const boards = [...picked, ...own.filter((b) => !picked.some((p) => idOf(p) === idOf(b)))];
   if (!boards.length) { say("#problem", "Pick at least one group of companies."); return; }
   if (resume !== SAMPLE) saved.set("resume", resume);

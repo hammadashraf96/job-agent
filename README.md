@@ -9,7 +9,7 @@ There are two ways to use it:
 
 | | In the browser | On your computer |
 |---|---|---|
-| Finds jobs on | Greenhouse, Lever and Ashby company boards | LinkedIn |
+| Finds jobs on | Company boards on Greenhouse, Lever, Ashby, SmartRecruiters and Workable | LinkedIn |
 | Scores with | A built-in matcher, or Claude with your own key | Claude |
 | Tailors and writes | Suggests lines and a draft letter; Claude rewrites them if you add a key | Claude |
 | Resume | Checks it line by line and builds a one-page Word file | Claude rewrites the bullets of your own file |
@@ -115,9 +115,13 @@ curl "http://localhost:8020/search_company_jobs?titles=test+engineer&places=Texa
 
 | Tool | What it does |
 |---|---|
-| `search_company_jobs` | Live openings on the Greenhouse, Lever and Ashby boards the website uses |
+| `search_company_jobs` | Live openings on the company boards the website uses |
 | `get_company_job` | One of those jobs, with its full description |
+| `find_on_company_site` | Takes a company and title found anywhere (Indeed, Google, LinkedIn, an email) and finds the job on the company's own board, so you apply there |
+| `search_remote_jobs` | Remote US jobs from Himalayas |
 | `search_linkedin_jobs` | LinkedIn's public search: title, company, place, date and link |
+
+**Indeed and Google:** neither lets outside programs search its jobs. In Claude, connect the official Indeed connector and ask Claude to look each result up with `find_on_company_site`.
 
 **About LinkedIn:** it doesn't permit automated access and has no official job search API, so expect this tool to be refused often. It uses no account and no cookies, says what it is, waits 5 seconds between requests, stops at 30 a day, and pauses for 6 hours after a refusal. It never tries to get around one.
 

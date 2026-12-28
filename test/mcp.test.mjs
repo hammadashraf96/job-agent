@@ -1,7 +1,7 @@
 import test from "node:test"; import assert from "node:assert/strict";
 import { spawn } from "node:child_process"; import { mkdtemp, readFile } from "node:fs/promises"; import { tmpdir } from "node:os"; import { join } from "node:path";
 import { readCards, searchUrl, pacer, searchLinkedIn, DAILY, GAP } from "../mcp/linkedin.js";
-import { call } from "../mcp/tools.js"; import { strip } from "../lib/boards.js";
+import { call } from "../mcp/tools.js"; import { slugs, closest } from "../mcp/elsewhere.js"; import { strip, readLink } from "../lib/boards.js";
 
 const card = (id, title = "Test &amp; Validation Engineer") => `<li><div class="base-card" data-entity-urn="urn:li:jobPosting:${id}"><h3 class="base-search-card__title">\n ${title} \n</h3><h4 class="base-search-card__subtitle"><a href="#">\n Acme\n</a></h4><span class="job-search-card__location">\n Austin, TX </span><time class="job-search-card__listdate" datetime="2026-12-20">1 week ago</time></div></li>`;
 const page = (n, from = 0) => Array.from({ length: n }, (_, i) => card(from + i + 1)).join("");
@@ -24,5 +24,8 @@ test("speaks MCP over stdin and stdout", async () => {
   for (const m of [{ id: 1, method: "initialize", params: { protocolVersion: "2025-03-26" } }, { method: "notifications/initialized" }, { id: 2, method: "tools/list" }, { id: 3, method: "tools/call", params: { name: "get_company_job", arguments: { id: "nope" } } }, { id: 4, method: "what" }]) p.stdin.write(JSON.stringify({ jsonrpc: "2.0", ...m }) + "\n");
   p.stdin.end(); await new Promise((r) => p.on("close", r));
   const r = Object.fromEntries(out.trim().split("\n").map((l) => JSON.parse(l)).map((m) => [m.id, m])); assert.equal(Object.keys(r).length, 4);
-  assert.equal(r[1].result.protocolVersion, "2025-03-26"); assert.equal(r[2].result.tools.length, 3); assert.equal(r[3].result.isError, true); assert.equal(r[4].error.code, -32601);
+  assert.equal(r[1].result.protocolVersion, "2025-03-26"); assert.equal(r[2].result.tools.length, 5); assert.equal(r[3].result.isError, true); assert.equal(r[4].error.code, -32601);
 });
+test("guesses a company's board address", () => { assert.deepEqual(slugs("Rocket Lab, Inc."), ["rocketlabinc", "rocket-lab-inc", "RocketLabInc", "rocketlab", "rocket-lab", "RocketLab"]); assert.deepEqual(slugs(" & "), ["and", "And"]); assert.deepEqual(slugs("../"), []); });
+test("puts the closest title first and drops the rest", () => { const j = (title, posted = 0) => ({ title, posted }); assert.deepEqual(closest([j("Payroll Lead"), j("Senior RF Test Engineer II, Nights"), j("RF Test Engineer")], "RF Test Engineer").map((x) => x.title), ["RF Test Engineer", "Senior RF Test Engineer II, Nights"]); assert.equal(closest([j("a", "2026-01-01"), j("b", "2026-02-01")], "")[0].title, "b"); });
+test("reads SmartRecruiters and Workable links", () => { assert.deepEqual(readLink("https://jobs.smartrecruiters.com/BoschGroup/744-x").slice(1), ["smartrecruiters", "BoschGroup"]); assert.deepEqual(readLink("apply.workable.com/acme/j/1").slice(1), ["workable", "acme"]); assert.equal(readLink("https://api.smartrecruiters.com/v1"), null); });
