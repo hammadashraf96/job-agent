@@ -103,6 +103,26 @@ python main.py --cli    # headless daemon (runs at 9 AM daily)
 
 ---
 
+## Search from Claude (MCP) or a script (API)
+
+`mcp/server.js` lets Claude, or any script of yours, search for jobs. It needs Node 22 or newer and installs nothing.
+
+```bash
+claude mcp add job-agent -- node "$PWD/mcp/server.js"   # Claude Code; run it in this folder
+node mcp/server.js --http 8020                          # or a web API, on this computer only
+curl "http://localhost:8020/search_company_jobs?titles=test+engineer&places=Texas"
+```
+
+| Tool | What it does |
+|---|---|
+| `search_company_jobs` | Live openings on the Greenhouse, Lever and Ashby boards the website uses |
+| `get_company_job` | One of those jobs, with its full description |
+| `search_linkedin_jobs` | LinkedIn's public search: title, company, place, date and link |
+
+**About LinkedIn:** it doesn't permit automated access and has no official job search API, so expect this tool to be refused often. It uses no account and no cookies, says what it is, waits 5 seconds between requests, stops at 30 a day, and pauses for 6 hours after a refusal. It never tries to get around one.
+
+---
+
 ## Configuration
 
 Everything lives in `config.py`:

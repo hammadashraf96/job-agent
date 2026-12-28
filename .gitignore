@@ -9,6 +9,7 @@ data/*.docx
 
 # Generated data
 data/jobs.db
+data/linkedin-pace.json
 data/cv_versions/
 logs/
 
