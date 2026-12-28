@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; connect-src 'self' https://boards-api.greenhouse.io https://api.lever.co https://api.ashbyhq.com https://api.anthropic.com; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; connect-src 'self' https://boards-api.greenhouse.io https://api.lever.co https://api.ashbyhq.com https://api.smartrecruiters.com https://apply.workable.com https://api.anthropic.com; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Job Agent: find the openings your resume already fits</title>
@@ -67,7 +67,7 @@
           </div>
           <fieldset><legend>Companies</legend><div class="chips" id="groups"></div><p class="small" id="count" role="status"></p></fieldset>
           <details class="fold" id="more"><summary>Pick companies one by one, or add your own</summary>
-            <div class="field"><label for="links">Other job pages</label><input id="links" name="links" autocomplete="off" placeholder="jobs.lever.co/company" /><small>Any Greenhouse, Lever or Ashby job page. Separate with commas.</small></div>
+            <div class="field"><label for="links">Other job pages</label><input id="links" name="links" autocomplete="off" placeholder="jobs.lever.co/company" /><small>Any Greenhouse, Lever, Ashby, SmartRecruiters or Workable job page. Separate with commas.</small></div>
             <ul class="names" id="names"></ul>
           </details>
           <details class="fold"><summary>Use Claude (optional)</summary>
@@ -110,7 +110,7 @@
   </div>
 </footer>
 <script src="old-links.js?v=1"></script>
-<script src="app.js?v=6" type="module"></script>
+<script src="app.js?v=7" type="module"></script>
 <script src="motion.js?v=1" defer></script>
 </body>
 </html>

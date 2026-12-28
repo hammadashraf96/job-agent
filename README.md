@@ -9,7 +9,7 @@ There are two ways to use it:
 
 | | In the browser | On your computer |
 |---|---|---|
-| Finds jobs on | Greenhouse, Lever and Ashby company boards | LinkedIn |
+| Finds jobs on | Company boards on Greenhouse, Lever, Ashby, SmartRecruiters and Workable | LinkedIn |
 | Scores with | A built-in matcher, or Claude with your own key | Claude |
 | Tailors and writes | Suggests lines and a draft letter; Claude rewrites them if you add a key | Claude |
 | Resume | Checks it line by line and builds a one-page Word file | Claude rewrites the bullets of your own file |
@@ -100,6 +100,31 @@ python main.py --cli    # headless daemon (runs at 9 AM daily)
 **Good to know:** LinkedIn doesn't allow automated browsing and may restrict an account that does it. The program submits applications in your name, with the tailored resume attached, so watch its first runs. An application counts as sent only when the site confirms it; the rest are marked `FAILED` to check by hand.
 
 **Windows users:** just double-click `run_setup.bat` then `run_agent.bat`.
+
+---
+
+## Search from Claude (MCP) or a script (API)
+
+`mcp/server.js` lets Claude, or any script of yours, search for jobs. It needs Node 22 or newer and installs nothing.
+
+```bash
+claude mcp add job-agent -- node "$PWD/mcp/server.js"   # Claude Code; run it in this folder
+node mcp/server.js --http 8020                          # or a web API, on this computer only
+curl "http://localhost:8020/search_company_jobs?titles=test+engineer&places=Texas"
+```
+
+| Tool | What it does |
+|---|---|
+| `search_company_jobs` | Live openings on the company boards the website uses |
+| `get_company_job` | One of those jobs, with its full description |
+| `find_on_company_site` | Takes a company and title found anywhere (Indeed, Google, LinkedIn, an email) and finds the job on the company's own site or board, so you apply there. Knows the sites of Amazon, Thales, Intel, NVIDIA, Micron and nine more |
+| `search_remote_jobs` | Remote US jobs from Himalayas |
+| `read_job_page` | Reads a job from the employer's own page, from the data that page gives search engines |
+| `search_adzuna_jobs` | US jobs from thousands of sites, with your own free key from developer.adzuna.com in `ADZUNA_APP_ID` and `ADZUNA_APP_KEY` |
+
+**Indeed and Google:** in Claude, connect the official Indeed connector, or let Claude search the web, then look each job up with `find_on_company_site` or `read_job_page`. Google doesn't allow programs to search its job listings.
+
+The tools say what they are, follow each site's robots.txt when reading pages, and stop when a site says no.
 
 ---
 
