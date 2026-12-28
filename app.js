@@ -7,7 +7,7 @@ import { bookmark } from "./lib/fill.js";
 import * as claude from "./lib/claude.js";
 import { SAMPLE } from "./lib/sample.js";
 import { $, h, say } from "./lib/dom.js";
-import { hold } from "./drawings.js?v=6";
+import { hold } from "./drawings.js?v=7";
 
 const PAGE = 60; // how many postings one press reads in full
 const S = { jobs: [], queue: [], found: 0, boards: 0, open: null, tab: "Match", resume: "", status: "", docx: null, busy: null, errors: [] };
