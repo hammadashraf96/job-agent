@@ -35,3 +35,8 @@ env/
 # OS
 .DS_Store
 Thumbs.db
+
+# Tools that are not public yet: only mcp/private.enc is (see mcp/lock.js)
+mcp/linkedin.js
+test/linkedin.test.mjs
+data/private.key

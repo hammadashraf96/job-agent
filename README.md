@@ -117,13 +117,14 @@ curl "http://localhost:8020/search_company_jobs?titles=test+engineer&places=Texa
 |---|---|
 | `search_company_jobs` | Live openings on the company boards the website uses |
 | `get_company_job` | One of those jobs, with its full description |
-| `find_on_company_site` | Takes a company and title found anywhere (Indeed, Google, LinkedIn, an email) and finds the job on the company's own board, so you apply there |
+| `find_on_company_site` | Takes a company and title found anywhere (Indeed, Google, LinkedIn, an email) and finds the job on the company's own site or board, so you apply there. Knows the sites of Amazon, Thales, Intel, NVIDIA, Micron and nine more |
 | `search_remote_jobs` | Remote US jobs from Himalayas |
-| `search_linkedin_jobs` | LinkedIn's public search: title, company, place, date and link |
+| `read_job_page` | Reads a job from the employer's own page, from the data that page gives search engines |
+| `search_adzuna_jobs` | US jobs from thousands of sites, with your own free key from developer.adzuna.com in `ADZUNA_APP_ID` and `ADZUNA_APP_KEY` |
 
-**Indeed and Google:** neither lets outside programs search its jobs. In Claude, connect the official Indeed connector and ask Claude to look each result up with `find_on_company_site`.
+**Indeed and Google:** in Claude, connect the official Indeed connector, or let Claude search the web, then look each job up with `find_on_company_site` or `read_job_page`. Google doesn't allow programs to search its job listings.
 
-**About LinkedIn:** it doesn't permit automated access and has no official job search API, so expect this tool to be refused often. It uses no account and no cookies, says what it is, waits 5 seconds between requests, stops at 30 a day, and pauses for 6 hours after a refusal. It never tries to get around one.
+The tools say what they are, follow each site's robots.txt when reading pages, and stop when a site says no.
 
 ---
 
