@@ -10,17 +10,17 @@
   <meta property="og:description" content="Set up the desktop program: clone it, install it, sign in to Claude, add your details and run it." />
   <meta property="og:url" content="https://hammadashraf96.github.io/job-agent/setup.html" />
   <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#17402d" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317402d'/%3E%3Cpath d='M6 12h20v14H6z' fill='%23f6fbf7'/%3E%3Cpath d='M6 19h20v7H6z' fill='%2396d3ae'/%3E%3Cpath d='M11 6h10v6H11z' fill='%23f49348'/%3E%3C/svg%3E" />
-  <link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=8" />
+  <meta name="theme-color" content="#cfe8f7" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b5d3b'/%3E%3Crect x='2.5' y='2.5' width='27' height='27' rx='5' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3Cpath d='M9 23 16 8l7 15M16 12v2M16 17v2M16 22v2' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E" />
+  <link rel="preload" href="fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="style.css?v=9" />
   <link rel="stylesheet" href="motion.css?v=1" />
 </head>
-<body>
+<body class="sky">
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="container">
-    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#17402d"/><path d="M6 12h20v14H6z" fill="#f6fbf7"/><path d="M6 19h20v7H6z" fill="#96d3ae"/><path d="M11 6h10v6H11z" fill="#f49348"/></svg>Job Agent</a>
+    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0b5d3b"/><rect x="2.5" y="2.5" width="27" height="27" rx="5" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M9 23 16 8l7 15M16 12v2M16 17v2M16 22v2" fill="none" stroke="#fff" stroke-width="2.4"/></svg>Job Agent</a>
     <nav aria-label="Pages">
       <a href="index.html">Run</a>
       <a href="resume.html">Resume</a>
@@ -38,16 +38,16 @@
   <section class="counter counter--page"><div class="container"><h1>Run it on your own computer</h1><p class="lead">The desktop program does the whole route by itself every morning: it searches LinkedIn, scores, tailors, writes and submits. It needs Python 3.10 or newer, and a resume in both PDF and Word.</p></div></section>
   <section class="container">
     <p class="note next"><strong>Before you start:</strong> LinkedIn doesn’t allow automated browsing and may restrict an account that does it. The program also submits applications in your name, so watch its first runs before you leave it alone.</p>
-    <div class="side" data-pick="Set-up steps">
-      <div data-name="1. Clone"><div class="cmd"><p>Clone the repo</p><pre tabindex="0"><code>git clone https://github.com/hammadashraf96/job-agent.git
+    <div class="side" data-figures data-pick="Set-up steps">
+      <div data-name="1. Clone" data-figure="forklift" data-figure-label="A forklift lifting a crate: the program arriving on your computer."><div class="cmd"><p>Clone the repo</p><pre tabindex="0"><code>git clone https://github.com/hammadashraf96/job-agent.git
 cd job-agent</code></pre></div></div>
-      <div data-name="2. Install"><div class="cmd"><p>Install the packages and the browser</p><pre tabindex="0"><code>python setup.py</code></pre></div></div>
-      <div data-name="3. Connect Claude"><div class="cmd"><p><span>Sign in with <a href="https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart">Anthropic’s command-line tool</a></span></p><pre tabindex="0"><code>ant auth login</code></pre></div><div class="cmd"><p>Or set a key: Windows PowerShell</p><pre tabindex="0"><code>$env:ANTHROPIC_API_KEY = "sk-ant-..."</code></pre></div><div class="cmd"><p>Or set a key: macOS and Linux</p><pre tabindex="0"><code>export ANTHROPIC_API_KEY="sk-ant-..."</code></pre></div></div>
-      <div data-name="4. Add your details"><div class="cmd"><p>Your LinkedIn and Google sign-ins go in the first file, your answers for application forms in the second. Git ignores both, and your resume.</p><pre tabindex="0"><code>data/credentials.csv
+      <div data-name="2. Install" data-figure="toolbox" data-figure-label="A toolbox opening: the packages it needs."><div class="cmd"><p>Install the packages and the browser</p><pre tabindex="0"><code>python setup.py</code></pre></div></div>
+      <div data-name="3. Connect Claude" data-figure="switches" data-figure-label="Switches flipping up one after another: Claude connected."><div class="cmd"><p><span>Sign in with <a href="https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart">Anthropic’s command-line tool</a></span></p><pre tabindex="0"><code>ant auth login</code></pre></div><div class="cmd"><p>Or set a key: Windows PowerShell</p><pre tabindex="0"><code>$env:ANTHROPIC_API_KEY = "sk-ant-..."</code></pre></div><div class="cmd"><p>Or set a key: macOS and Linux</p><pre tabindex="0"><code>export ANTHROPIC_API_KEY="sk-ant-..."</code></pre></div></div>
+      <div data-name="4. Add your details" data-figure="magnet" data-figure-label="Paper clips jumping to a magnet: your files clipped in."><div class="cmd"><p>Your LinkedIn and Google sign-ins go in the first file, your answers for application forms in the second. Git ignores both, and your resume.</p><pre tabindex="0"><code>data/credentials.csv
 data/profile.json
 data/resume.pdf
 data/resume.docx</code></pre></div></div>
-      <div data-name="5. Run"><div class="cmd"><p>With its window</p><pre tabindex="0"><code>python main.py</code></pre></div><div class="cmd"><p>Once, now</p><pre tabindex="0"><code>python main.py --once</code></pre></div><div class="cmd"><p>In the background, every day at 9 AM</p><pre tabindex="0"><code>python main.py --cli</code></pre></div><div class="cmd"><p>On Windows, double-click</p><pre tabindex="0"><code>run_setup.bat
+      <div data-name="5. Run" data-figure="rocket" data-figure-label="A rocket lifting off its pad."><div class="cmd"><p>With its window</p><pre tabindex="0"><code>python main.py</code></pre></div><div class="cmd"><p>Once, now</p><pre tabindex="0"><code>python main.py --once</code></pre></div><div class="cmd"><p>In the background, every day at 9 AM</p><pre tabindex="0"><code>python main.py --cli</code></pre></div><div class="cmd"><p>On Windows, double-click</p><pre tabindex="0"><code>run_setup.bat
 run_agent.bat</code></pre></div></div>
     </div>
     <p class="next row"><a class="btn btn--primary" href="https://github.com/hammadashraf96/job-agent">Get it on GitHub</a><a class="btn" href="index.html">Or run it here, by hand</a></p>
@@ -56,7 +56,7 @@ run_agent.bat</code></pre></div></div>
 
 <footer class="footer">
   <div class="container">
-    <p>Open source, MIT licensed. Line drawings: our own, drawn on the <a href="https://github.com/lucasmarkes/hairline">Hairline</a> engine.</p>
+    <p>Open source, MIT licensed. Drawings from <a href="https://hammadashraf96.github.io/linework/">Linework</a>.</p>
     <ul>
       <li><a href="https://github.com/hammadashraf96/job-agent/blob/main/README.md">Docs</a></li>
       <li><a href="https://github.com/hammadashraf96/job-agent/blob/main/LICENSE">License</a></li>
@@ -65,7 +65,8 @@ run_agent.bat</code></pre></div></div>
   </div>
 </footer>
 <script src="pick.js?v=2"></script>
-<script src="site.js?v=9" defer></script>
+<script src="drawings.js?v=5" type="module"></script>
+<script src="site.js?v=10" defer></script>
 <script src="motion.js?v=1" defer></script>
 </body>
 </html>
