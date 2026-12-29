@@ -3,25 +3,25 @@
 <head>
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; connect-src 'self' https://api.anthropic.com; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Resume builder: check it, fit it on one page | Job Agent</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Resume builder: one page, checked line by line | Job Agent</title>
   <meta name="description" content="Checks your resume line by line, fits it on one page for the job you want, and saves it as a Word file. It runs in your browser." />
   <link rel="canonical" href="https://hammadashraf96.github.io/job-agent/resume.html" />
-  <meta property="og:title" content="Resume builder: check it, fit it on one page | Job Agent" />
+  <meta property="og:title" content="Resume builder: one page, checked line by line | Job Agent" />
   <meta property="og:description" content="Checks your resume line by line, fits it on one page for the job you want, and saves it as a Word file. It runs in your browser." />
   <meta property="og:url" content="https://hammadashraf96.github.io/job-agent/resume.html" />
   <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#cfe8f7" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b5d3b'/%3E%3Crect x='2.5' y='2.5' width='27' height='27' rx='5' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3Cpath d='M9 23 16 8l7 15M16 12v2M16 17v2M16 22v2' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E" />
-  <link rel="preload" href="fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=11" />
-  <link rel="stylesheet" href="motion.css?v=1" />
+  <meta property="og:image" content="https://hammadashraf96.github.io/job-agent/docs/banner.webp" />
+  <meta name="theme-color" content="#f3ab95" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 3h18a2 2 0 0 1 2 2v22a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9z' fill='%2312382d'/%3E%3Ccircle cx='11' cy='12' r='2.6' fill='%23f3ab95'/%3E%3Cpath d='M18.4 2h5.2v10a2.6 2.6 0 0 1-5.2 0z' fill='%23f3ab95'/%3E%3Cpath d='M8 20h16M8 24.500h10' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E" />
+  <link rel="preload" href="fonts/special-gothic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="style.css?v=20" />
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="container">
-    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0b5d3b"/><rect x="2.5" y="2.5" width="27" height="27" rx="5" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M9 23 16 8l7 15M16 12v2M16 17v2M16 22v2" fill="none" stroke="#fff" stroke-width="2.4"/></svg>Job Agent</a>
+    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 3h18a2 2 0 0 1 2 2v22a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9z" fill="#12382d"/><circle cx="11" cy="12" r="2.6" fill="#f3ab95"/><path d="M18.4 2h5.2v10a2.6 2.6 0 0 1-5.2 0z" fill="#f3ab95"/><path d="M8 20h16M8 24.500h10" stroke="#fff" stroke-width="2"/></svg>Job Agent</a>
     <nav aria-label="Pages">
       <a href="index.html">Run</a>
       <a href="resume.html" aria-current="page">Resume</a>
@@ -31,12 +31,11 @@
       <a href="platforms.html">Platforms</a>
       <a href="setup.html">Desktop</a>
     </nav>
-    <a class="btn" href="https://github.com/hammadashraf96/job-agent">GitHub</a>
   </div>
 </header>
 
-<main id="main" data-no-motion>
-  <section class="counter counter--page"><div class="container with-fig"><div>
+<main id="main">
+  <section class="top"><div class="container with-fig"><div>
     <h1>Build a one-page resume</h1>
     <p class="lead">Check yours line by line, fit it on one page for the job you want, and save it as Word.</p>
     <ol class="pick-tabs steps-nav" aria-label="Steps">
@@ -44,7 +43,7 @@
       <li><button type="button" data-step="2" disabled>2. The report</button></li>
       <li><button type="button" data-step="3" disabled>3. The new page</button></li>
     </ol></div>
-    <div class="figure-line" id="step-fig" aria-hidden="true"></div>
+    <div id="step-fig" data-step="1"><svg viewBox="0 0 250 170" aria-hidden="true"><path d="M44 12h178v196H22V34z" fill="#fff"/><circle cx="58" cy="30" r="6" fill="#f3ab95"/><path class="open ok" style="--k:0;transform-origin:58px 30px" d="M52 10h12v20h-12z" fill="#f3ab95"/><circle cx="82" cy="30" r="6" fill="#f3ab95"/><path class="open ok" style="--k:1;transform-origin:82px 30px" d="M76 10h12v20h-12z" fill="#f3ab95"/><circle cx="106" cy="30" r="6" fill="#f3ab95"/><path class="open" style="--k:2;transform-origin:106px 30px" d="M100 10h12v20h-12z" fill="#f3ab95"/><circle cx="130" cy="30" r="6" fill="#f3ab95"/><path class="open ok" style="--k:3;transform-origin:130px 30px" d="M124 10h12v20h-12z" fill="#f3ab95"/><circle cx="154" cy="30" r="6" fill="#f3ab95"/><path class="open" style="--k:4;transform-origin:154px 30px" d="M148 10h12v20h-12z" fill="#f3ab95"/><circle cx="178" cy="30" r="6" fill="#f3ab95"/><path class="open" style="--k:5;transform-origin:178px 30px" d="M172 10h12v20h-12z" fill="#f3ab95"/><circle cx="202" cy="30" r="6" fill="#f3ab95"/><path class="open ok" style="--k:6;transform-origin:202px 30px" d="M196 10h12v20h-12z" fill="#f3ab95"/><g class="text" fill="#12382d"><path d="M40 52h92v9H40z"/><path d="M40 69h58v4H40z" opacity=".5"/><path d="M40 84h160v4H40z" opacity=".4"/><path d="M40 95h140v4H40z" opacity=".4"/><path class="gone" d="M40 106h164v4H40z" opacity=".4"/><path d="M40 117h120v4H40z" opacity=".4"/><path d="M40 128h158v4H40z" opacity=".4"/><path class="gone" d="M40 139h166v4H40z" opacity=".4"/><path d="M40 150h96v4H40z" opacity=".4"/></g><path class="cutline" d="M10 160h230" stroke="#c42d16" stroke-width="2.500" stroke-dasharray="8 6"/></svg></div>
   </div></section>
   <section class="container block" id="step-1" aria-label="Your resume">
     <form id="setup" class="setup" novalidate>
@@ -68,8 +67,8 @@
     <p class="problem next" id="problem" role="alert" hidden></p>
   </section>
   <section class="container block" id="step-2" aria-label="The report" hidden>
-    <div class="report-top"><div id="score"></div><div><h2 id="verdict" tabindex="-1"></h2><p id="tally"></p><div class="fill" id="fill"></div></div></div>
-    <div class="ways">
+    <div class="card report"><div class="edge" id="edge" aria-hidden="true"></div><div class="report-top"><div id="score"></div><div><h2 id="verdict" tabindex="-1"></h2><p id="tally"></p><div class="fill" id="fill"></div></div></div>
+    </div><div class="ways">
       <div><h3>Lay it out yourself</h3><p>Sorts your own lines into a one-page layout. You fix the wording on the page.</p><button type="button" class="btn" id="plain">Lay it out</button></div>
       <div><h3>Rebuild it with Claude</h3><p>Rewrites your lines to meet the rules, using only what your resume says.</p>
         <label class="tick"><input type="checkbox" id="slots" checked /><span>Leave a marked gap, like [X%], where a number would help</span></label>
@@ -84,29 +83,29 @@
   <section class="container block" id="step-3" aria-label="The new page" hidden>
     <div class="bench">
       <div class="stage" id="stage"><div class="paper-box" id="paper-box"><div class="paper" id="paper" aria-label="Your resume. Click any text to edit it." role="group"></div></div></div>
-      <div class="side-desk">
+      <div class="side-desk"><div class="side-in">
         <div class="side-top"><div id="score-2"></div><div><h2 id="verdict-2" tabindex="-1"></h2><div class="fill" id="fill-2"></div><p class="small" id="fit-note"></p></div></div>
         <div class="row"><button type="button" class="btn btn--primary" id="save">Download as Word</button><button type="button" class="btn" id="copy">Copy text</button><button type="button" class="btn" id="undo" hidden>Undo</button><button type="button" class="btn" id="larger" aria-pressed="false">Larger page</button></div>
         <p class="small" id="save-note" role="status">Click any text on the page to edit it.</p>
         <div class="tabs" role="tablist" aria-label="Tools" id="tools"></div>
         <div class="panel" id="panel" role="tabpanel"></div>
-      </div>
+      </div></div>
     </div>
   </section>
-  <noscript><p class="container">The builder needs JavaScript.</p></noscript>
+  <noscript><p class="container next">The builder needs JavaScript.</p></noscript>
 </main>
 
 <footer class="footer">
   <div class="container">
-    <p>Open source, MIT licensed. Drawings from <a href="https://hammadashraf96.github.io/linework/">Linework</a>.</p>
+    <p>© 2026 Hammad Ashraf. All rights reserved: use by permission only.</p>
     <ul>
-      <li><a href="https://github.com/hammadashraf96/job-agent/blob/main/README.md">Docs</a></li>
-      <li><a href="https://github.com/hammadashraf96/job-agent/blob/main/LICENSE">License</a></li>
-      <li><a href="https://hammadashraf96.github.io/">Hammad Ashraf</a></li>
+      <li><a href="https://hammadashraf96.github.io/#contact">Ask for permission</a></li>
+      <li><a href="https://github.com/hammadashraf96/job-agent/blob/main/README.md">Docs and credits</a></li>
+      <li><a href="https://hammadashraf96.github.io/">My other work</a></li>
     </ul>
   </div>
 </footer>
-<script src="resume.js?v=4" type="module"></script>
-<script src="motion.js?v=1" defer></script>
+<script src="site.js?v=20" type="module"></script>
+<script src="resume.js?v=20" type="module"></script>
 </body>
 </html>

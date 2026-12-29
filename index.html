@@ -3,7 +3,7 @@
 <head>
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; connect-src 'self' https://boards-api.greenhouse.io https://api.lever.co https://api.ashbyhq.com https://api.smartrecruiters.com https://apply.workable.com https://api.anthropic.com; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Job Agent: find the openings your resume already fits</title>
   <meta name="description" content="Reads live openings from company job boards, scores them against your resume in your browser, and helps you tailor, write and fill in the application." />
   <link rel="canonical" href="https://hammadashraf96.github.io/job-agent/" />
@@ -11,17 +11,17 @@
   <meta property="og:description" content="Reads live openings from company job boards, scores them against your resume in your browser, and helps you tailor, write and fill in the application." />
   <meta property="og:url" content="https://hammadashraf96.github.io/job-agent/" />
   <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#cfe8f7" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b5d3b'/%3E%3Crect x='2.5' y='2.5' width='27' height='27' rx='5' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3Cpath d='M9 23 16 8l7 15M16 12v2M16 17v2M16 22v2' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E" />
-  <link rel="preload" href="fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=11" />
-  <link rel="stylesheet" href="motion.css?v=1" />
+  <meta property="og:image" content="https://hammadashraf96.github.io/job-agent/docs/banner.webp" />
+  <meta name="theme-color" content="#f3ab95" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 3h18a2 2 0 0 1 2 2v22a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9z' fill='%2312382d'/%3E%3Ccircle cx='11' cy='12' r='2.6' fill='%23f3ab95'/%3E%3Cpath d='M18.4 2h5.2v10a2.6 2.6 0 0 1-5.2 0z' fill='%23f3ab95'/%3E%3Cpath d='M8 20h16M8 24.500h10' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E" />
+  <link rel="preload" href="fonts/special-gothic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="style.css?v=20" />
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="container">
-    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0b5d3b"/><rect x="2.5" y="2.5" width="27" height="27" rx="5" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M9 23 16 8l7 15M16 12v2M16 17v2M16 22v2" fill="none" stroke="#fff" stroke-width="2.4"/></svg>Job Agent</a>
+    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 3h18a2 2 0 0 1 2 2v22a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9z" fill="#12382d"/><circle cx="11" cy="12" r="2.6" fill="#f3ab95"/><path d="M18.4 2h5.2v10a2.6 2.6 0 0 1-5.2 0z" fill="#f3ab95"/><path d="M8 20h16M8 24.500h10" stroke="#fff" stroke-width="2"/></svg>Job Agent</a>
     <nav aria-label="Pages">
       <a href="index.html" aria-current="page">Run</a>
       <a href="resume.html">Resume</a>
@@ -31,22 +31,20 @@
       <a href="platforms.html">Platforms</a>
       <a href="setup.html">Desktop</a>
     </nav>
-    <a class="btn" href="https://github.com/hammadashraf96/job-agent">GitHub</a>
   </div>
 </header>
 
-<main id="main" data-no-motion>
-  <section class="counter hero">
+<main id="main">
+  <section class="hero">
+    <canvas id="deck" aria-hidden="true"></canvas>
     <div class="container">
       <div class="hero-text">
-      <h1>Find the openings your resume already fits</h1>
-      <p class="lead">Job Agent reads live openings from company job boards, scores each one against your resume, then helps you tailor, write and fill in the application.</p>
+        <h1>Find the openings your resume already fits</h1>
+        <p class="lead">Job Agent reads live openings from company job boards and scores each one against your resume. Then it helps you tailor, write and fill in the application.</p>
         <div class="row"><button type="button" class="btn btn--primary" id="start">Start with my resume</button><button type="button" class="btn" id="sample">Try it with a sample</button></div>
+        <fieldset class="needles" id="needles" hidden><legend id="deck-title">Push a needle through a skill. <span>Cards that don’t ask for it lift away.</span></legend><div class="picks" id="picks"></div><p class="outcome" id="outcome" role="status"></p></fieldset>
       </div>
-      <div class="road" aria-hidden="true">
-        <svg viewBox="0 0 900 600"><path class="tar" d="M185 180 1440 808V978L14 265.5A121 60.5 0 0 1 185 180z"/><path class="kerb" d="M185 180 1440 808"/><path class="drive" d="M302 238l110-56 116 58-110 56z"/><path class="dash" d="M110 227 1440 892"/></svg>
-        <div class="garage" data-draw="garage"></div><div class="lamps" data-draw="streetlights"></div><div class="car" data-draw="car" data-still></div>
-      </div>
+      <div class="deck-frame" id="deck-frame"></div>
     </div>
   </section>
   <section class="container block">
@@ -79,38 +77,40 @@
       <p class="problem next" id="problem" role="alert" hidden></p>
   </section>
   <section class="container" id="results" aria-label="Results" hidden>
-    <div class="status"><div class="light" id="light" data-draw="traffic" data-still></div><div class="status-body">
+    <div class="status">
       <div class="status-top"><p id="state" role="status"></p>
         <div class="line"><label for="bar">Your line</label><input type="range" id="bar" min="1" max="10" step="1" /><output id="bar-out" for="bar"></output></div></div>
       <div class="bar" id="progress" aria-hidden="true"><i></i></div>
       <div class="row"><button type="button" class="btn" id="stop" hidden>Stop</button><button type="button" class="btn" id="more-jobs" hidden></button><button type="button" class="btn" id="ask-top" hidden>Have Claude score the top 10</button></div>
       <p class="problem" id="errors" hidden></p>
-    </div></div>
+      <fieldset class="sift" id="sift" hidden><legend>Only show jobs that ask for</legend><div class="picks" id="sift-picks"></div></fieldset>
+      <p class="gaps" id="gaps" hidden></p>
+    </div>
     <div class="desk" id="desk">
       <div class="list">
         <ul class="trays" id="pass" aria-label="Jobs that reach your line"></ul>
-        <div class="empty" id="none" hidden><div class="spot" data-draw="periscope"></div><h2>No match yet</h2><p id="none-text"></p></div>
+        <div class="empty" id="none" hidden><h2>No match yet</h2><p id="none-text"></p></div>
         <details class="trays-more" id="low-box" hidden><summary id="low-sum"></summary><ul class="trays" id="low"></ul></details>
         <details class="trays-more" id="out-box" hidden><summary id="out-sum"></summary><ul class="trays" id="out"></ul></details>
       </div>
       <article class="sheet" id="sheet" aria-label="Selected job" hidden></article>
     </div>
   </section>
-  <noscript><p class="container">This page needs JavaScript to read job boards. The <a href="setup.html">desktop version</a> runs without it.</p></noscript>
+  <noscript><p class="container next">This page needs JavaScript to read job boards. The <a href="setup.html">desktop version</a> runs without it.</p></noscript>
 </main>
 
 <footer class="footer">
   <div class="container">
-    <p>Open source, MIT licensed. Drawings from <a href="https://hammadashraf96.github.io/linework/">Linework</a>.</p>
+    <p>© 2026 Hammad Ashraf. All rights reserved: use by permission only.</p>
     <ul>
-      <li><a href="https://github.com/hammadashraf96/job-agent/blob/main/README.md">Docs</a></li>
-      <li><a href="https://github.com/hammadashraf96/job-agent/blob/main/LICENSE">License</a></li>
-      <li><a href="https://hammadashraf96.github.io/">Hammad Ashraf</a></li>
+      <li><a href="https://hammadashraf96.github.io/#contact">Ask for permission</a></li>
+      <li><a href="https://github.com/hammadashraf96/job-agent/blob/main/README.md">Docs and credits</a></li>
+      <li><a href="https://hammadashraf96.github.io/">My other work</a></li>
     </ul>
   </div>
 </footer>
-<script src="old-links.js?v=1"></script>
-<script src="app.js?v=7" type="module"></script>
-<script src="motion.js?v=1" defer></script>
+<script src="old-links.js?v=20"></script>
+<script src="site.js?v=20" type="module"></script>
+<script src="app.js?v=20" type="module"></script>
 </body>
 </html>

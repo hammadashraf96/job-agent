@@ -1,26 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>How it works: Job Agent</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How it works: one card, seven notches | Job Agent</title>
   <meta name="description" content="What the Job Agent program does on your computer each morning, in seven stops." />
   <link rel="canonical" href="https://hammadashraf96.github.io/job-agent/route.html" />
-  <meta property="og:title" content="How it works: Job Agent" />
+  <meta property="og:title" content="How it works: one card, seven notches | Job Agent" />
   <meta property="og:description" content="What the Job Agent program does on your computer each morning, in seven stops." />
   <meta property="og:url" content="https://hammadashraf96.github.io/job-agent/route.html" />
   <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#cfe8f7" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b5d3b'/%3E%3Crect x='2.5' y='2.5' width='27' height='27' rx='5' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3Cpath d='M9 23 16 8l7 15M16 12v2M16 17v2M16 22v2' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E" />
-  <link rel="preload" href="fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=11" />
-  <link rel="stylesheet" href="motion.css?v=1" />
+  <meta property="og:image" content="https://hammadashraf96.github.io/job-agent/docs/banner.webp" />
+  <meta name="theme-color" content="#f3ab95" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 3h18a2 2 0 0 1 2 2v22a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9z' fill='%2312382d'/%3E%3Ccircle cx='11' cy='12' r='2.6' fill='%23f3ab95'/%3E%3Cpath d='M18.4 2h5.2v10a2.6 2.6 0 0 1-5.2 0z' fill='%23f3ab95'/%3E%3Cpath d='M8 20h16M8 24.500h10' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E" />
+  <link rel="preload" href="fonts/special-gothic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="style.css?v=20" />
 </head>
-<body class="sky">
+<body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="container">
-    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0b5d3b"/><rect x="2.5" y="2.5" width="27" height="27" rx="5" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M9 23 16 8l7 15M16 12v2M16 17v2M16 22v2" fill="none" stroke="#fff" stroke-width="2.4"/></svg>Job Agent</a>
+    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 3h18a2 2 0 0 1 2 2v22a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9z" fill="#12382d"/><circle cx="11" cy="12" r="2.6" fill="#f3ab95"/><path d="M18.4 2h5.2v10a2.6 2.6 0 0 1-5.2 0z" fill="#f3ab95"/><path d="M8 20h16M8 24.500h10" stroke="#fff" stroke-width="2"/></svg>Job Agent</a>
     <nav aria-label="Pages">
       <a href="index.html">Run</a>
       <a href="resume.html">Resume</a>
@@ -30,12 +31,11 @@
       <a href="platforms.html">Platforms</a>
       <a href="setup.html">Desktop</a>
     </nav>
-    <a class="btn" href="https://github.com/hammadashraf96/job-agent">GitHub</a>
   </div>
 </header>
 
 <main id="main">
-  <section class="counter counter--page"><div class="container"><h1>Seven stops, then it logs the result</h1><p class="lead">The Run page covers scoring, tailoring and form filling by hand. The desktop program does the whole route by itself every morning. Pick a stop.</p></div></section>
+  <section class="top" style="padding-bottom:96px"><div class="container"><h1>One card, seven notches</h1><p class="lead">The Run page scores, tailors and fills in forms with you. The desktop program takes each job through all seven steps by itself every morning.</p></div></section>
   <section class="container">
     <div class="route" id="route">
       <ol class="stops">
@@ -48,10 +48,11 @@
         <li class="stop"><button type="button" class="stop-btn" aria-pressed="false"><span class="n">7</span><span class="t">Track everything</span></button><div class="stop-body"><p>Results go into a local SQLite database. A live dashboard shows status, score, company, platform and application date.</p></div></li>
       </ol>
       <div class="plate">
-        <div class="plate-text" aria-live="polite"><p class="plate-n" id="stop-n">1</p><h2 class="sub" id="stop-t">Scrape LinkedIn</h2><p id="stop-b">Searches 8 queries in 5 locations. Collects only jobs with a full external application. Easy Apply jobs are ignored entirely.</p></div>
-        <div class="figure-line" id="belt"></div>
-        <button type="button" class="btn tour" id="tour" hidden>Pause</button>
+        <div class="plate-text" aria-live="polite"><h2 id="stop-t"></h2><p id="stop-b"></p></div>
+        <div class="record"><ol id="record"></ol><p class="small">An example, not a real application.</p></div>
       </div>
+      <button type="button" class="btn tour" id="tour">Pause</button>
+      <svg class="punch" id="punch" viewBox="0 0 74 74" aria-hidden="true"><g class="press"><rect x="29" y="34" width="16" height="28" rx="2" fill="#aab4b9"/><path d="M18 8h38a10 10 0 0 1 10 10v12a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6V18A10 10 0 0 1 18 8z" fill="#c42d16"/><path d="M20 15h34" stroke="#ee8a77" stroke-width="4" stroke-linecap="round"/></g></svg>
     </div>
     <p class="next"><a class="btn" href="rules.html">Next: Rules</a></p>
   </section>
@@ -59,17 +60,15 @@
 
 <footer class="footer">
   <div class="container">
-    <p>Open source, MIT licensed. Drawings from <a href="https://hammadashraf96.github.io/linework/">Linework</a>.</p>
+    <p>© 2026 Hammad Ashraf. All rights reserved: use by permission only.</p>
     <ul>
-      <li><a href="https://github.com/hammadashraf96/job-agent/blob/main/README.md">Docs</a></li>
-      <li><a href="https://github.com/hammadashraf96/job-agent/blob/main/LICENSE">License</a></li>
-      <li><a href="https://hammadashraf96.github.io/">Hammad Ashraf</a></li>
+      <li><a href="https://hammadashraf96.github.io/#contact">Ask for permission</a></li>
+      <li><a href="https://github.com/hammadashraf96/job-agent/blob/main/README.md">Docs and credits</a></li>
+      <li><a href="https://hammadashraf96.github.io/">My other work</a></li>
     </ul>
   </div>
 </footer>
-<script src="pick.js?v=2"></script>
-<script src="site.js?v=12" defer></script>
-
-<script src="motion.js?v=1" defer></script>
+<script src="site.js?v=20" type="module"></script>
+<script src="route.js?v=20" type="module"></script>
 </body>
 </html>

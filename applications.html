@@ -1,26 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Applications: Job Agent</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your applications | Job Agent</title>
   <meta name="description" content="Your saved and sent applications, and the details the form filler types for you. Everything stays in your browser." />
   <link rel="canonical" href="https://hammadashraf96.github.io/job-agent/applications.html" />
-  <meta property="og:title" content="Applications: Job Agent" />
+  <meta property="og:title" content="Your applications | Job Agent" />
   <meta property="og:description" content="Your saved and sent applications, and the details the form filler types for you. Everything stays in your browser." />
   <meta property="og:url" content="https://hammadashraf96.github.io/job-agent/applications.html" />
   <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#cfe8f7" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b5d3b'/%3E%3Crect x='2.5' y='2.5' width='27' height='27' rx='5' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3Cpath d='M9 23 16 8l7 15M16 12v2M16 17v2M16 22v2' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E" />
-  <link rel="preload" href="fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=11" />
-  <link rel="stylesheet" href="motion.css?v=1" />
+  <meta property="og:image" content="https://hammadashraf96.github.io/job-agent/docs/banner.webp" />
+  <meta name="theme-color" content="#f3ab95" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 3h18a2 2 0 0 1 2 2v22a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9z' fill='%2312382d'/%3E%3Ccircle cx='11' cy='12' r='2.6' fill='%23f3ab95'/%3E%3Cpath d='M18.4 2h5.2v10a2.6 2.6 0 0 1-5.2 0z' fill='%23f3ab95'/%3E%3Cpath d='M8 20h16M8 24.500h10' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E" />
+  <link rel="preload" href="fonts/special-gothic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="style.css?v=20" />
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="container">
-    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0b5d3b"/><rect x="2.5" y="2.5" width="27" height="27" rx="5" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M9 23 16 8l7 15M16 12v2M16 17v2M16 22v2" fill="none" stroke="#fff" stroke-width="2.4"/></svg>Job Agent</a>
+    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 3h18a2 2 0 0 1 2 2v22a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9z" fill="#12382d"/><circle cx="11" cy="12" r="2.6" fill="#f3ab95"/><path d="M18.4 2h5.2v10a2.6 2.6 0 0 1-5.2 0z" fill="#f3ab95"/><path d="M8 20h16M8 24.500h10" stroke="#fff" stroke-width="2"/></svg>Job Agent</a>
     <nav aria-label="Pages">
       <a href="index.html">Run</a>
       <a href="resume.html">Resume</a>
@@ -30,15 +31,14 @@
       <a href="platforms.html">Platforms</a>
       <a href="setup.html">Desktop</a>
     </nav>
-    <a class="btn" href="https://github.com/hammadashraf96/job-agent">GitHub</a>
   </div>
 </header>
 
-<main id="main" data-no-motion>
-  <section class="counter counter--page"><div class="container with-fig"><div><h1>Your applications</h1><p class="lead">Saved and sent jobs, and the details the form filler types for you. All of it stays in this browser.</p></div><div class="figure-line" id="box" data-draw="mailbox" data-still aria-hidden="true"></div></div></section>
+<main id="main">
+  <section class="top"><div class="container"><h1>Your applications</h1><p class="lead">Saved and sent jobs, and the details the form filler types for you. All of it stays in this browser.</p><div class="file-box" id="tally" role="group" aria-label="Show"></div></div></section>
   <section class="container block">
     <div class="empty" id="empty" hidden><h2>Nothing here yet</h2><p>Open a job on the Run page, go to its Apply tab, and press “I applied” or “Save for later”.</p><a class="btn btn--primary" href="index.html">Find jobs</a></div>
-    <div id="has" hidden><div class="head-row"><div class="tally" id="tally" role="group" aria-label="Show"></div><button type="button" class="btn" id="csv">Download as CSV</button></div><ul class="log" id="log"></ul></div>
+    <div id="has" hidden><div class="head-row"><h2 id="shown"></h2><button type="button" class="btn" id="csv">Download as CSV</button></div><ul class="log" id="log"></ul></div>
   </section>
   <section class="container block">
     <h2>Your details</h2><p>The form filler types these into a company’s form when you press it. Leave out anything you’d rather type yourself.</p>
@@ -58,22 +58,22 @@
     <p class="small" id="saved" role="status"></p>
   </section>
   <section class="container block">
-    <div class="erase"><div class="spot" id="bin" data-draw="bin" data-still aria-hidden="true"></div><div><h2>Erase</h2><p>Removes your resume, details, list and last run from this browser. A form filler already in your bookmarks keeps the details it was made with, so delete that too.</p>
-    <p class="next"><button type="button" class="btn" id="erase">Erase everything</button></p></div></div>
+    <div class="erase"><svg class="shred" id="bin" viewBox="0 0 210 170" aria-hidden="true"><defs><clipPath id="over"><path d="M0-90h210V78H0z"/></clipPath><clipPath id="under"><path d="M0 104h210v80H0z"/></clipPath></defs><g clip-path="url(#over)"><g class="paper-in"><path d="M66 4h84v96H52V18z" fill="#fff" stroke="#12382d" stroke-width="2"/><circle cx="76" cy="18" r="4.500" fill="#f3ab95"/><path d="M92 4h9v14a4.500 4.500 0 0 1-9 0z" fill="#f3ab95"/><path d="M64 38h56M64 50h74M64 62h66" stroke="#12382d" stroke-width="3"/></g></g><g clip-path="url(#under)"><g class="bits" fill="#fff" stroke="#12382d" stroke-width="1.500"><path d="M54 104h8v38h-8z"/><path d="M66 104h8v46h-8z"/><path d="M78 104h8v34h-8z"/><path d="M90 104h8v43h-8z"/><path d="M102 104h8v37h-8z"/><path d="M114 104h8v48h-8z"/><path d="M126 104h8v40h-8z"/><path d="M138 104h8v44h-8z"/></g></g><rect x="24" y="74" width="162" height="34" rx="7" fill="#17503d"/><path d="M44 83h122" stroke="#0a2a20" stroke-width="5" stroke-linecap="round"/><circle cx="168" cy="97" r="4" fill="#c42d16"/></svg><div><h2>Erase</h2><p class="small">Removes your resume, details, list and last run from this browser. A form filler already in your bookmarks keeps the details it was made with, so delete that too.</p>
+    <p class="row" style="margin-top:16px"><button type="button" class="btn" id="erase">Erase everything</button></p></div></div>
   </section>
 </main>
 
 <footer class="footer">
   <div class="container">
-    <p>Open source, MIT licensed. Drawings from <a href="https://hammadashraf96.github.io/linework/">Linework</a>.</p>
+    <p>© 2026 Hammad Ashraf. All rights reserved: use by permission only.</p>
     <ul>
-      <li><a href="https://github.com/hammadashraf96/job-agent/blob/main/README.md">Docs</a></li>
-      <li><a href="https://github.com/hammadashraf96/job-agent/blob/main/LICENSE">License</a></li>
-      <li><a href="https://hammadashraf96.github.io/">Hammad Ashraf</a></li>
+      <li><a href="https://hammadashraf96.github.io/#contact">Ask for permission</a></li>
+      <li><a href="https://github.com/hammadashraf96/job-agent/blob/main/README.md">Docs and credits</a></li>
+      <li><a href="https://hammadashraf96.github.io/">My other work</a></li>
     </ul>
   </div>
 </footer>
-<script src="log.js?v=4" type="module"></script>
-<script src="motion.js?v=1" defer></script>
+<script src="site.js?v=20" type="module"></script>
+<script src="log.js?v=20" type="module"></script>
 </body>
 </html>

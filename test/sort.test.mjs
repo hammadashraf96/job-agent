@@ -1,0 +1,11 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { mostAsked, gaps, stays, edge } from "../lib/sort.js";
+import { PRACTICE } from "../deck/cards.js";
+import { SKILLS } from "../lib/score.js";
+const jobs = [{ have: ["Python", "RF"], missing: ["FPGA"] }, { have: ["Python"], missing: ["FPGA", "C++"] }, { have: [], missing: ["C++"] }];
+test("counts the skills asked for most, and how often you lack them", () => { assert.deepEqual(mostAsked(jobs, 3), [["C++", 2, 2], ["FPGA", 2, 2], ["Python", 2, 0]]); });
+test("gaps are skills missing in at least two jobs", () => { assert.deepEqual(gaps(jobs).map((g) => g[0]).sort(), ["C++", "FPGA"]); assert.deepEqual(gaps([jobs[0]]), []); });
+test("a job stays only if it asks for every picked skill", () => { assert.ok(stays(jobs[0], ["Python", "FPGA"])); assert.ok(!stays(jobs[1], ["Python", "RF"])); assert.ok(stays(jobs[2], [])); });
+test("the edge has a notch per skill you have, then holes", () => { assert.deepEqual(edge(jobs[0]), [true, true, false]); const e = edge({ have: Array(20).fill("a"), missing: Array(20).fill("b") }, 16); assert.equal(e.length, 16); assert.equal(e.filter(Boolean).length, 8); });
+test("the practice deck uses skills the matcher knows, one entry per hole", () => { const known = SKILLS.map((s) => s[0]); for (const s of PRACTICE.holes) assert.ok(known.includes(s), s); for (const c of PRACTICE.cards) { assert.equal(c.has.length, 10); assert.ok(c.has.some(Boolean)); } });

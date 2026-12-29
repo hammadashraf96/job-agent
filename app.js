@@ -7,13 +7,15 @@ import { bookmark } from "./lib/fill.js";
 import * as claude from "./lib/claude.js";
 import { SAMPLE } from "./lib/sample.js";
 import { $, h, say } from "./lib/dom.js";
-import { hold } from "./drawings.js?v=8";
+import { mostAsked, gaps, stays, edge } from "./lib/sort.js";
+import { dealJobs, showPicks, onPicks } from "./hero.js";
 
 const PAGE = 60; // how many postings one press reads in full
-const S = { jobs: [], queue: [], found: 0, boards: 0, open: null, tab: "Match", resume: "", status: "", docx: null, busy: null, errors: [] };
+const S = { jobs: [], queue: [], found: 0, boards: 0, open: null, tab: "Match", resume: "", status: "", docx: null, busy: null, errors: [], needles: [] };
 const form = $("#setup"), resumeBox = $("#resume");
 const key = () => $("#key").value.trim();
-const filled = new Set(); // a tray fills once, not on every redraw
+const filled = new Set(); // a score grows once, not on every redraw
+const holes = (j) => h("span", { class: "edge", "aria-hidden": "true" }, edge(j).map((open) => h("i", { class: open ? "open" : null }))); // the card's edge: a notch per skill you have, a hole per skill you lack
 const scoreTile = (n, id, big) => { const e = h("span", { class: big ? "score big" : "score", "aria-label": `Score ${n} of 10` }, String(n)); e.style.setProperty("--s", n); if (!filled.has(id + n)) { filled.add(id + n); e.classList.add("fresh"); } return e; };
 
 // --- Setting up -------------------------------------------------------------
@@ -61,7 +63,7 @@ form.addEventListener("submit", async (e) => {
   if (resume !== SAMPLE) saved.set("resume", resume);
   const f = Object.fromEntries(["titles", "places", "status", "links"].map((k) => [k, form.elements[k].value.trim()]));
   saved.set("setup", { ...f, bar: +$("#bar").value, boards: picked.map(idOf) });
-  const stop = new AbortController(); Object.assign(S, { jobs: [], queue: [], found: 0, boards: boards.length, open: null, resume, status: f.status, busy: stop, errors: [] });
+  const stop = new AbortController(); Object.assign(S, { jobs: [], queue: [], found: 0, boards: boards.length, open: null, resume, status: f.status, busy: stop, errors: [], needles: [] });
   $("#results").hidden = false; $("#desk").classList.remove("reading"); draw(); $("#results").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   const titles = terms(f.titles), places = terms(f.places), per = []; let done = 0;
   progress(`Reading ${boards.length} job boards…`, 0.02);
@@ -74,9 +76,6 @@ form.addEventListener("submit", async (e) => {
   for (let i = 0; per.some((p) => i < p.length); i++) for (const p of per) if (i < p.length) S.queue.push(p[i]);
   await scan(stop);
 });
-// The traffic light says how the search stands: yellow while it reads, green with matches, red with none.
-const LAMP = { red: 0.24, yellow: 0.37, green: 0.5 };
-const light = () => hold($("#light"), 0.5, LAMP[S.busy ? "yellow" : sorted().pass.length ? "green" : "red"]);
 async function scan(stop) {
   const mine = skillsIn(S.resume), years = yearsIn(S.resume), batch = S.queue.splice(0, PAGE), missed = []; let done = 0;
   S.busy = stop; drawSoon();
@@ -86,7 +85,7 @@ async function scan(stop) {
     done++; if (!stop.signal.aborted) progress(`Scoring ${done} of ${batch.length} matching jobs`, 0.4 + 0.6 * done / batch.length); drawSoon();
   });
   S.queue.unshift(...missed); if (missed.length && !stop.signal.aborted) S.errors.push(`${missed.length} posting${missed.length > 1 ? "s" : ""} couldn’t be read; “Score more” tries again`);
-  S.busy = null; summarize(); draw(); keep();
+  S.busy = null; summarize(); draw(); keep(); dealJobs(order(S.jobs).filter((j) => !j.blocked.length));
   if (!S.open && innerWidth > 960) { const first = sorted().pass[0]; if (first) show(first.id); }
 }
 $("#stop").addEventListener("click", () => S.busy?.abort());
@@ -99,35 +98,47 @@ const keep = () => visit.set("run", { jobs: S.jobs, found: S.found, boards: S.bo
 
 // --- The list ---------------------------------------------------------------
 const bar = () => +$("#bar").value, now = (j) => j.ai?.score ?? j.score;
-function sorted() { const by = [...S.jobs].sort((a, b) => now(b) - now(a) || b.have.length - a.have.length || a.title.localeCompare(b.title)); return { pass: by.filter((j) => !j.blocked.length && now(j) >= bar()), low: by.filter((j) => !j.blocked.length && now(j) < bar()), out: by.filter((j) => j.blocked.length) }; }
-const row = (j, cls = "") => h("li", { class: cls }, h("button", { type: "button", class: "job", "data-id": j.id, "aria-current": j.id === S.open ? "true" : null, onclick: () => show(j.id, true) }, scoreTile(now(j), j.id), h("div", {}, h("b", {}, j.title), h("span", {}, [j.company, j.place].filter(Boolean).join(" · ").slice(0, 110)), j.blocked.length ? h("span", { class: "why" }, j.blocked.map((f) => FLAGS[f]).join(". ")) : null)));
+const order = (jobs) => [...jobs].sort((a, b) => now(b) - now(a) || b.have.length - a.have.length || a.title.localeCompare(b.title));
+function sorted() { const by = order(S.jobs).filter((j) => stays(j, S.needles)); return { pass: by.filter((j) => !j.blocked.length && now(j) >= bar()), low: by.filter((j) => !j.blocked.length && now(j) < bar()), out: by.filter((j) => j.blocked.length) }; }
+const row = (j, cls = "") => h("li", { class: cls }, h("button", { type: "button", class: "job", "data-id": j.id, "aria-current": j.id === S.open ? "true" : null, onclick: () => show(j.id, true) }, holes(j), scoreTile(now(j), j.id), h("div", {}, h("b", {}, j.title), h("span", {}, [j.company, j.place].filter(Boolean).join(" · ").slice(0, 110)), j.blocked.length ? h("span", { class: "why" }, j.blocked.map((f) => FLAGS[f]).join(". ")) : null)));
 let queued = 0; const drawSoon = () => { if (!queued) queued = setTimeout(() => { queued = 0; draw(); }, 150); };
 function draw() {
   const { pass, low, out } = sorted(), focus = document.activeElement?.dataset?.id;
   $("#pass").replaceChildren(...pass.map((j) => row(j)), ...(S.busy && !S.jobs.length ? [1, 2, 3, 4].map(() => h("li", { class: "ghost", "aria-hidden": "true" })) : []));
   $("#low").replaceChildren(...low.map((j) => row(j, "low"))); $("#out").replaceChildren(...out.map((j) => row(j, "low")));
   $("#low-box").hidden = !low.length; $("#low-sum").textContent = `${low.length} below your line`; $("#out-box").hidden = !out.length; $("#out-sum").textContent = `${out.length} ruled out by work status`;
-  $("#none").hidden = !!S.busy || !!pass.length; $("#none-text").textContent = S.jobs.length ? "Nothing reaches your line yet. Lower it, add companies, or look below." : "Try a broader title such as “engineer”, clear the place, or add more companies.";
-  light(); $("#stop").hidden = !S.busy; $("#more-jobs").hidden = !!S.busy || !S.queue.length; $("#more-jobs").textContent = `Score ${Math.min(PAGE, S.queue.length)} more of ${S.queue.length}`;
+  $("#none").hidden = !!S.busy || !!pass.length; $("#none-text").textContent = S.needles.length ? "No job above your line asks for all of that. Take a skill out, or lower your line." : S.jobs.length ? "Nothing reaches your line yet. Lower it, add companies, or look below." : "Try a broader title such as “engineer”, clear the place, or add more companies.";
+  $("#stop").hidden = !S.busy; $("#more-jobs").hidden = !!S.busy || !S.queue.length; $("#more-jobs").textContent = `Score ${Math.min(PAGE, S.queue.length)} more of ${S.queue.length}`;
   $("#ask-top").hidden = !!S.busy || !key() || !pass.some((j) => !j.ai); say("#errors", S.errors.length ? `${S.errors.join(". ")}.` : "");
+  sift();
   if (focus) document.querySelector(`.job[data-id="${CSS.escape(focus)}"]`)?.focus({ preventScroll: true });
 }
+/** Needles for the list: the skills these jobs ask for most, and what your resume lacks most often. */
+function sift() {
+  const jobs = S.jobs.filter((j) => !j.blocked.length), top = S.busy ? [] : mostAsked(jobs, 10), lack = S.busy ? [] : gaps(jobs, 5), at = document.activeElement?.dataset?.skill;
+  for (const s of S.needles) if (!top.some((t) => t[0] === s)) top.push([s, jobs.filter((j) => stays(j, [s])).length]);
+  $("#sift").hidden = jobs.length < 3 || !top.length; $("#sift-picks").replaceChildren(...top.map(([s, n]) => h("button", { type: "button", "data-skill": s, "aria-pressed": String(S.needles.includes(s)), onclick: () => { S.needles = S.needles.includes(s) ? S.needles.filter((x) => x !== s) : [...S.needles, s]; showPicks(S.needles); draw(); } }, s, h("small", {}, n))));
+  $("#gaps").hidden = !lack.length; $("#gaps").replaceChildren(h("span", {}, "Asked for most, and not on your resume:"), ...lack.map(([s, n]) => h("span", {}, h("b", {}, s), ` in ${n} jobs`)));
+  if (at) document.querySelector(`[data-skill="${CSS.escape(at)}"]`)?.focus({ preventScroll: true });
+}
+onPicks((skills) => { S.needles = skills; draw(); });
 $("#bar").addEventListener("input", () => { $("#bar-out").value = bar(); if (S.jobs.length && !S.busy) summarize(); draw(); });
 $("#bar").addEventListener("change", () => saved.set("setup", { ...saved.get("setup", setup), bar: bar() }));
 $("#key").addEventListener("input", () => { draw(); if (S.open) sheet(); });
 
 // --- One job ----------------------------------------------------------------
 const job = () => S.jobs.find((j) => j.id === S.open);
-function show(id, byHand) { S.open = id; if (byHand) S.tab = "Match"; document.querySelectorAll(".job").forEach((b) => (b.dataset.id === id ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"))); $("#desk").classList.toggle("reading", !!byHand); sheet(); $("#sheet").scrollTop = 0; if (byHand && innerWidth <= 960) { $("#desk").scrollIntoView(); $("#sheet h2").focus({ preventScroll: true }); } keep(); }
+function show(id, byHand) { S.open = id; if (byHand) S.tab = "Match"; document.querySelectorAll(".job").forEach((b) => (b.dataset.id === id ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"))); $("#desk").classList.toggle("reading", !!byHand); sheet(); $(".sheet-in").scrollTop = 0; if (byHand && innerWidth <= 960) { $("#desk").scrollIntoView(); $("#sheet h2").focus({ preventScroll: true }); } keep(); }
 const TABS = { Match: match, Resume: resumeTab, Letter: letterTab, Apply: applyTab, Posting: (j) => [h("div", { class: "posting" }, j.text)] };
 function sheet() {
   const j = job(); $("#sheet").hidden = !j; if (!j) return;
   const names = Object.keys(TABS), tab = (n) => h("button", { type: "button", role: "tab", id: `t-${n}`, "aria-controls": "panel", "aria-selected": String(n === S.tab), tabindex: n === S.tab ? "0" : "-1", onclick: () => { S.tab = n; sheet(); $(`#t-${n}`).focus({ preventScroll: true }); }, onkeydown: (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); S.tab = names[(names.indexOf(n) + d + names.length) % names.length]; sheet(); $(`#t-${S.tab}`).focus({ preventScroll: true }); } } }, n);
   const days = Math.max(0, Math.round((Date.now() - new Date(j.posted)) / 864e5));
-  $("#sheet").replaceChildren(
+  const at = $(".sheet-in")?.scrollTop || 0;
+  $("#sheet").replaceChildren(holes(j), h("div", { class: "sheet-in" },
     h("div", { class: "sheet-top" }, h("button", { type: "button", class: "btn back", onclick: () => { $("#desk").classList.remove("reading"); document.querySelector(`.job[data-id="${CSS.escape(j.id)}"]`)?.focus(); } }, "Back to the list"), scoreTile(now(j), `sheet ${j.id}`, true), h("div", {}, h("h2", { tabindex: "-1" }, j.title), h("p", {}, [j.company, j.place, Number.isFinite(days) && (days ? `posted ${days} day${days > 1 ? "s" : ""} ago` : "posted today")].filter(Boolean).join(" · ")))),
     h("div", { class: "tabs", role: "tablist", "aria-label": "This job" }, names.map(tab)),
-    h("div", { class: "panel", id: "panel", role: "tabpanel", "aria-labelledby": `t-${S.tab}` }, TABS[S.tab](j)));
+    h("div", { class: "panel", id: "panel", role: "tabpanel", "aria-labelledby": `t-${S.tab}` }, TABS[S.tab](j)))); $(".sheet-in").scrollTop = at;
 }
 /** A button that asks Claude: shows it's working, then redraws; an error is said beside it. */
 function asks(label, j, run) {
@@ -192,4 +203,4 @@ $("#ask-top").addEventListener("click", async (e) => {
 });
 // Back from another page: the last run is still here
 const last = visit.get("run", null);
-if (last?.jobs?.length) { Object.assign(S, last); $("#results").hidden = false; summarize(); draw(); if (S.open) { const small = innerWidth <= 960; sheet(); $("#desk").classList.toggle("reading", false); if (small) S.open = null; } if (!resumeBox.value) resumeBox.value = S.resume; }
+if (last?.jobs?.length) { Object.assign(S, last); $("#results").hidden = false; summarize(); draw(); dealJobs(order(S.jobs).filter((j) => !j.blocked.length)); if (S.open) { const small = innerWidth <= 960; sheet(); $("#desk").classList.toggle("reading", false); if (small) S.open = null; } if (!resumeBox.value) resumeBox.value = S.resume; }

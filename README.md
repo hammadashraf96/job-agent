@@ -1,9 +1,8 @@
-<p align="center"><img src="docs/banner.webp" alt="Job Agent: finds, screens and applies to engineering jobs with Claude" width="100%"></p>
+<p align="center"><img src="docs/banner.webp" alt="The Job Agent website: a tray of job cards sorted by pushing needles through the skills they ask for" width="100%"></p>
 
 **[Run it in your browser →](https://hammadashraf96.github.io/job-agent)** Live openings from company job boards, scored against your resume. No install, no account.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
+**Use is by permission.** Visit and use the website freely. To run, copy or change the code, [ask me first](https://hammadashraf96.github.io/#contact) and say what it’s for. The terms are in [LICENSE](LICENSE).
 
 There are two ways to use it:
 
@@ -62,6 +61,7 @@ flowchart LR
 ## Quick Start
 
 ### 1. Clone and setup
+[Ask for permission](https://hammadashraf96.github.io/#contact) first, then:
 ```bash
 git clone https://github.com/hammadashraf96/job-agent.git
 cd job-agent
@@ -245,14 +245,19 @@ python test/test_agent.py   # form answers, confirmations and Claude's replies; 
 
 ---
 
+## The website
+
+Static HTML, CSS and JavaScript, no build step. It is built around an edge-notched card file, the way people sorted records before computers: every job is a card with a hole for each skill, and a hole is cut open into a notch when the job asks for that skill. Push a needle through a skill, lift, and the cards that ask for it stay in the tray. On your own results an open notch is a skill on your resume and a closed hole is one you’re missing.
+
+- `deck/` draws the cards, tray and needles in WebGL2, written for this site
+- `lib/sort.js` decides which cards stay
+- `hero.js`, `route.js`, `scenes.js` and `setup-steps.js` run the working models on each page
+
 ## License
 
-[MIT](LICENSE) — free to use, modify, and distribute.
+© 2026 Hammad Ashraf. All rights reserved; use is by permission. See [LICENSE](LICENSE).
 
-## Site design
+Parts made by others, under their own licenses:
 
-The site is static HTML, CSS and JavaScript with no build step. Its theme, "The commute", stands Linework's color drawings on a daylight sky with road colors: yellow is the thing to press, highway-sign green says where you are. Some drawings show the state of the page: the traffic light is yellow while a search runs, green with matches and red with none, and the mailbox opens once you have saved a job. The type is [Overpass](https://github.com/RedHatOfficial/Overpass), self-hosted (SIL Open Font License, `fonts/overpass.LICENSE`). The route takes its structure from [Process Stepper](https://21st.dev/@floodesign/components/process-stepper-line-art) on 21st.dev.
-
-## Drawings
-
-All 35 drawings come from [Linework](https://github.com/hammadashraf96/linework) v0.13.3 (MIT, `vendor/linework.LICENSE`), bundled in `vendor/linework.js`. Linework is drawn on the core of [Hairline](https://github.com/lucasmarkes/hairline) by Lucas Marques (MIT, `vendor/hairline.LICENSE`).
+- [Special Gothic](https://github.com/alistairmccready/Special-Gothic), the typeface (SIL Open Font License, `fonts/special-gothic-OFL.txt`)
+- [PDF.js](https://github.com/mozilla/pdf.js) reads PDF resumes (Apache 2.0) and the [Anthropic SDK](https://github.com/anthropics/anthropic-sdk-typescript) talks to Claude (MIT), both in `vendor/`
