@@ -2,7 +2,7 @@
 
 **[Run it in your browser →](https://hammadashraf96.github.io/job-agent)** Live openings from company job boards, scored against your resume. No install, no account.
 
-**Use is by permission.** Visit and use the website freely. To run, copy or change the code, [ask me first](https://hammadashraf96.github.io/#contact) and say what it’s for. The terms are in [LICENSE](LICENSE).
+**Free for people and small teams.** Companies of 4 or more [pay](#license).
 
 There are two ways to use it:
 
@@ -61,7 +61,6 @@ flowchart LR
 ## Quick Start
 
 ### 1. Clone and setup
-[Ask for permission](https://hammadashraf96.github.io/#contact) first, then:
 ```bash
 git clone https://github.com/hammadashraf96/job-agent.git
 cd job-agent
@@ -255,7 +254,7 @@ Static HTML, CSS and JavaScript, no build step. It is built around an edge-notch
 
 ## License
 
-© 2026 Hammad Ashraf. All rights reserved; use is by permission. See [LICENSE](LICENSE).
+© 2026 Hammad Ashraf. Free for a person or freelancer (paid work included), a company of 3 people or fewer, and a nonprofit. A company of 4 or more needs a license: $25 a month for each person who uses it, no minimum. [Write to buy one](https://hammadashraf96.github.io/#contact). The full terms are in [LICENSE](LICENSE).
 
 Parts made by others, under their own licenses:
 
